@@ -19,7 +19,6 @@ export class OngoingGameStoreEventHandlers {
       store.summoner = {}
       store.matchHistory = {}
       store.rankedStats = {}
-      store.championMastery = {}
       store.savedInfo = {}
       store.cachedGames = {}
       store.gameDetails = {}
@@ -29,7 +28,6 @@ export class OngoingGameStoreEventHandlers {
       delete store.summoner[puuid]
       delete store.matchHistory[puuid]
       delete store.rankedStats[puuid]
-      delete store.championMastery[puuid]
       delete store.savedInfo[puuid]
     })
 
@@ -39,10 +37,6 @@ export class OngoingGameStoreEventHandlers {
 
     ipc.onEvent(ONGOING_GAME_MAIN_NAMESPACE, 'ranked-stats-removed', (puuid: string) => {
       delete store.rankedStats[puuid]
-    })
-
-    ipc.onEvent(ONGOING_GAME_MAIN_NAMESPACE, 'champion-mastery-removed', (puuid: string) => {
-      delete store.championMastery[puuid]
     })
 
     ipc.onEvent(ONGOING_GAME_MAIN_NAMESPACE, 'match-history-removed', (puuid: string) => {
@@ -80,10 +74,6 @@ export class OngoingGameStoreEventHandlers {
       store.rankedStats[puuid] = markRaw(data)
     })
 
-    ipc.onEvent(ONGOING_GAME_MAIN_NAMESPACE, 'champion-mastery-loaded', (puuid: string, data) => {
-      store.championMastery[puuid] = markRaw(data)
-    })
-
     ipc.onEvent(ONGOING_GAME_MAIN_NAMESPACE, 'saved-info-loaded', (puuid: string, data) => {
       store.savedInfo[puuid] = markRaw(data)
     })
@@ -91,17 +81,8 @@ export class OngoingGameStoreEventHandlers {
 
   async loadInitialData(data: OngoingGameAllData) {
     const store = useOngoingGameStore()
-    const {
-      championMastery,
-      matchHistory,
-      rankedStats,
-      savedInfo,
-      summoner,
-      additionalGames,
-      gameDetails
-    } = data
+    const { matchHistory, rankedStats, savedInfo, summoner, additionalGames, gameDetails } = data
 
-    store.championMastery = this._toShallowedMarkRaw(championMastery)
     store.matchHistory = this._toShallowedMarkRaw(matchHistory)
     store.rankedStats = this._toShallowedMarkRaw(rankedStats)
     store.savedInfo = this._toShallowedMarkRaw(savedInfo)

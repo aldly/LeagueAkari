@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { defineConfig, swcPlugin } from 'electron-vite'
+import { execFileSync } from 'node:child_process'
 import { resolve } from 'path'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
@@ -51,7 +52,34 @@ const LC_CUSTOM_TAGS = new Set([
 
 export default defineConfig({
   main: {
-    plugins: [swcPlugin(), yaml()],
+    plugins: [
+      swcPlugin(),
+      yaml(),
+      {
+        name: 'hextech-observer',
+        buildStart() {
+          if (process.platform !== 'win32') return
+          for (const file of [
+            'Observer.cs',
+            'GameInput.cs',
+            'ControlPointer.cs',
+            'ScoreboardProbe.cs',
+            'Recognition.cs',
+            'Vision.cs',
+            'FestivalBadge.cs',
+            'festival-badge.png'
+          ])
+            this.addWatchFile(resolve('native/win32-x64/hextech/' + file))
+        },
+        writeBundle() {
+          if (process.platform === 'win32')
+            execFileSync(process.execPath, [resolve('scripts/build-hextech-observer.cjs')], {
+              windowsHide: true,
+              stdio: 'inherit'
+            })
+        }
+      }
+    ],
     build: {
       minify,
       rollupOptions: {
@@ -86,8 +114,7 @@ export default defineConfig({
       alias: {
         '@main-window': resolve('src/renderer/src-main-window'),
         '@secondary-window': resolve('src/renderer/src-secondary-window'),
-        '@ongoing-game-window': resolve('src/renderer/src-ongoing-game-window'),
-        '@cd-timer-window': resolve('src/renderer/src-cd-timer-window'),
+        '@hextech-overlay': resolve('src/renderer/src-hextech-overlay'),
         '@shared': resolve('src/shared'),
         '@renderer-shared': resolve('src/renderer-shared')
       }
@@ -109,9 +136,8 @@ export default defineConfig({
       rollupOptions: {
         input: {
           mainWindow: resolve(__dirname, 'src/renderer/main-window.html'),
-          secondaryWindow: resolve(__dirname, 'src/renderer/secondary-window.html'),
-          ongoingGameWindow: resolve(__dirname, 'src/renderer/ongoing-game-window.html'),
-          cdTimerWindow: resolve(__dirname, 'src/renderer/cd-timer-window.html')
+          hextechOverlay: resolve(__dirname, 'src/renderer/hextech-overlay.html'),
+          secondaryWindow: resolve(__dirname, 'src/renderer/secondary-window.html')
         }
       }
     }

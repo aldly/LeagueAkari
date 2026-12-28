@@ -70,7 +70,6 @@ class NativeWindow extends EventEmitter {
   setContentProtection = vi.fn()
   setOpacity = vi.fn()
   setAlwaysOnTop = vi.fn()
-  setProgressBar = vi.fn()
   setVibrancy = vi.fn()
   setBackgroundMaterial = vi.fn()
   loadFile = vi.fn()
@@ -157,7 +156,6 @@ function createContext(stored: Map<string, unknown>) {
       settings: { backgroundMaterial: 'none', contentProtection: false },
       state: { setSystemBackgroundMaterialActive: vi.fn() }
     },
-    selfUpdate: { state: { updateProgressInfo: null } },
     appCommon: {},
     keyboardShortcuts: {},
     leagueClient: {},

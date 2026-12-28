@@ -2,7 +2,6 @@ import { AxiosInstance } from 'axios'
 
 import { ChallengesHttpApi } from './challenges'
 import { ChampSelectHttpApi } from './champ-select'
-import { ChampionMasteryHttpApi } from './champion-mastery'
 import { ChatHttpApi } from './chat'
 import { EndOfGameHttpApi } from './end-of-game'
 import { EntitlementsHttpApi } from './entitlements'
@@ -32,7 +31,6 @@ import { ReplaysHttpApi } from './replays'
 import { RewardTrackHttpApi } from './reward-track'
 import { RewardsHttpApi } from './rewards'
 import { RiotClientHttpApi } from './riotclient'
-import { SpectatorHttpApi } from './spectator'
 import { StoreHttpApi } from './store'
 import { SummonerHttpApi } from './summoner'
 
@@ -41,7 +39,6 @@ import { SummonerHttpApi } from './summoner'
  */
 export class LeagueClientHttpApiAxiosHelper {
   public readonly champSelect: ChampSelectHttpApi
-  public readonly championMastery: ChampionMasteryHttpApi
   public readonly chat: ChatHttpApi
   public readonly entitlements: EntitlementsHttpApi
   public readonly gameData: GameDataHttpApi
@@ -74,11 +71,9 @@ export class LeagueClientHttpApiAxiosHelper {
   public readonly lobbyTeamBuilder: LobbyTeamBuilderHttpApi
   public readonly playerReportSender: PlayerReportSenderHttpApi
   public readonly gameQueues: GameQueuesHttpApi
-  public readonly spectator: SpectatorHttpApi
 
   constructor(private _http: AxiosInstance) {
     this.champSelect = new ChampSelectHttpApi(this._http)
-    this.championMastery = new ChampionMasteryHttpApi(this._http)
     this.chat = new ChatHttpApi(this._http)
     this.entitlements = new EntitlementsHttpApi(this._http)
     this.gameData = new GameDataHttpApi(this._http)
@@ -111,6 +106,5 @@ export class LeagueClientHttpApiAxiosHelper {
     this.lobbyTeamBuilder = new LobbyTeamBuilderHttpApi(this._http)
     this.playerReportSender = new PlayerReportSenderHttpApi(this._http)
     this.gameQueues = new GameQueuesHttpApi(this._http)
-    this.spectator = new SpectatorHttpApi(this._http)
   }
 }

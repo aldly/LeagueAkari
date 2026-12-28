@@ -64,27 +64,17 @@
           </NCheckbox>
         </div>
 
-        <MaskedComponent :show-mask="showMask">
-          <template #mask>
-            <div class="flex h-full w-full flex-col items-center justify-center gap-4">
-              <span>{{ t('settings.taggedPlayers.streamerModeWarning') }}</span>
-              <NButton type="warning" size="small" @click="showMask = false">{{
-                t('settings.taggedPlayers.showButton')
-              }}</NButton>
-            </div>
-          </template>
-          <NDataTable
-            size="small"
-            remote
-            :data="tableData"
-            :single-line="false"
-            :columns="columns"
-            :loading="isLoading"
-            :pagination="pagination"
-            class="h-full"
-            flex-height
-          />
-        </MaskedComponent>
+        <NDataTable
+          size="small"
+          remote
+          :data="tableData"
+          :single-line="false"
+          :columns="columns"
+          :loading="isLoading"
+          :pagination="pagination"
+          class="min-h-0 flex-1"
+          flex-height
+        />
       </div>
     </div>
   </SettingsSection>
@@ -92,11 +82,9 @@
 
 <script lang="tsx" setup>
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
-import MaskedComponent from '@renderer-shared/components/MaskedComponent.vue'
 import { useComponentName } from '@renderer-shared/composables/useComponentName'
 import { useSgpServerQuery } from '@renderer-shared/composables/useSgpServerQuery'
 import { useInstance } from '@renderer-shared/shards'
-import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { LeagueClientRenderer } from '@renderer-shared/shards/league-client'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { profileIconUri } from '@renderer-shared/shards/league-client/game-data-assets'
@@ -159,7 +147,6 @@ const sgp = useInstance(SgpRenderer)
 const rc = useInstance(RiotClientRenderer)
 const logger = useInstance(LoggerRenderer)
 
-const as = useAppCommonStore()
 const lcs = useLeagueClientStore()
 
 const { navigateToTabByPuuidAndSgpServerId } = pt.useNavigateToTab()
@@ -464,18 +451,6 @@ const inputEl = useTemplateRef('input')
 const currentEditing = shallowRef<MappedRecordType | null>(null)
 const showEditModal = ref(false)
 const currentEditingTag = ref('')
-
-const showMask = ref(false)
-
-watch(
-  () => as.settings.streamerMode,
-  (value) => {
-    showMask.value = value
-  },
-  {
-    immediate: true
-  }
-)
 
 const handleExportTaggedPlayers = async () => {
   try {

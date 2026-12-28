@@ -4,7 +4,6 @@
 
 <script setup lang="ts">
 import {
-  ArrowSync24Filled,
   DataUsage24Filled,
   DocumentText24Filled,
   Flag24Regular,
@@ -19,7 +18,6 @@ import GameDataTest from './GameDataTest.vue'
 import KeyboardShortcutsTest from './KeyboardShortcutsTest.vue'
 import MarkdownTest from './MarkdownTest.vue'
 import MatchHistoryFiltersTest from './MatchHistoryFiltersTest.vue'
-import SelfUpdateTest from './SelfUpdateTest.vue'
 
 const featureGateOverridesTest = import.meta.env.DEV
   ? defineAsyncComponent(() => import('./feature-gate-overrides/FeatureGateOverridesTest.vue'))
@@ -31,12 +29,6 @@ const tabs = computed<TabConfig[]>(() => [
     name: 'Markdown 测试',
     icon: DocumentText24Filled,
     component: MarkdownTest
-  },
-  {
-    key: 'self-update',
-    name: '自动更新测试',
-    icon: ArrowSync24Filled,
-    component: SelfUpdateTest
   },
   {
     key: 'game-data',

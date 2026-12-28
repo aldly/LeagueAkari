@@ -314,38 +314,6 @@ toolkit:
     queue: 队列
     tier: 段位
     division: 分段
-  spectate:
-    title: 观战
-    leaveButton: 离开房间
-    needToLeaveLobby: 你需要离开当前房间才能观战
-    spectate:
-      label: 召唤师观战
-      description: 通过 PUUID 或召唤师名称观战当前大区玩家，前提是玩家正在可观战的对局中
-      button: 调起观战
-      placeholder: 召唤师名称 / PUUID
-      errorNoPlayer: 玩家不存在
-      notFoundNotification:
-        title: 观战
-        description: 目标玩家 {{name}} 未找到
-      failedNotification:
-        title: 观战
-        description: 尝试观战失败，该玩家可能不在对局中或目标模式不可观战 {{reason}}
-      successNotification:
-        title: 观战
-        description: 已拉起观战
-    token:
-      label: 口令观战
-      description: 通过符合格式的特殊口令，调起游戏端观战进程
-      button: 调起观战
-      placeholder: 令牌
-      successNotification:
-        title: 观战
-        description: 已拉起观战
-        useRememberedInstallLocation: 已拉起观战，使用检测到的客户端位置
-      failedNotification:
-        title: 观战
-        description: 观战失败 {{reason}}
-    failedToLoadFriends: 无法加载好友列表
   inGameSend:
     settings:
       title: 发送设置

@@ -13,7 +13,7 @@
     <NScrollbar class="h-0 min-h-0 flex-1">
       <div class="flex flex-col gap-6 px-3 pb-2" :class="stage ? 'pt-2' : 'pt-6'">
         <KeepAlive>
-          <ChampSelect v-if="stage === 'champ-select'" />
+          <ChampionBenchPanel v-if="stage === 'champ-select'" />
         </KeepAlive>
         <ActivityQuickSettings :in-champ-select="stage === 'champ-select'" />
       </div>
@@ -27,7 +27,7 @@ import { useTranslation } from 'i18next-vue'
 import { NScrollbar } from 'naive-ui'
 import { computed } from 'vue'
 
-import ChampSelect from './ChampSelect.vue'
+import ChampionBenchPanel from './champion-bench/ChampionBenchPanel.vue'
 import ActivityHeader from './activity-header/ActivityHeader.vue'
 import ActivityHeaderStatus from './activity-header/ActivityHeaderStatus.vue'
 import ActivityQuickSettings from './quick-settings/ActivityQuickSettings.vue'

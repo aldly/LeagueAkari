@@ -21,14 +21,6 @@ export class LeagueClientIpcHandlers {
       return leagueClient.disconnect()
     })
 
-    ipc.onCall(
-      namespace,
-      'writeItemSetsToDisk',
-      async (_, itemSets: any[] | null, clearPrevious: boolean) => {
-        await leagueClient.writeItemSetsToDisk(itemSets, clearPrevious)
-      }
-    )
-
     ipc.onCall(namespace, 'fixWindowMethodA', async (_, config) => {
       await leagueClient.fixWindowMethodA(config)
     })

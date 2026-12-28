@@ -21,7 +21,6 @@ export type MatchCardContext = {
   puuid: Ref<string | undefined>
   details: Ref<LcuOrSgpGameDetails | null | undefined>
   summary: Ref<LcuOrSgpGameSummary>
-  hidePrivacy: Ref<boolean>
   loadingDetails: Ref<boolean>
   replayState: Ref<ReplayDownloadProgress | null | undefined>
   canDryRunOngoingGame: Ref<boolean>
@@ -59,7 +58,6 @@ export function provideMatchCard(props: {
   summary: MaybeRefOrGetter<LcuOrSgpGameSummary>
   puuid: MaybeRefOrGetter<string | undefined>
   details: MaybeRefOrGetter<LcuOrSgpGameDetails | null | undefined>
-  hidePrivacy: MaybeRefOrGetter<boolean>
   loadingDetails: MaybeRefOrGetter<boolean>
   replayState: MaybeRefOrGetter<ReplayDownloadProgress | null>
   canDryRunOngoingGame: MaybeRefOrGetter<boolean>
@@ -137,7 +135,6 @@ export function provideMatchCard(props: {
     puuid: toRef(props.puuid),
     loadingDetails: toRef(props.loadingDetails),
     replayState: toRef(props.replayState),
-    hidePrivacy: toRef(props.hidePrivacy),
     canDryRunOngoingGame: toRef(props.canDryRunOngoingGame),
 
     // computed states

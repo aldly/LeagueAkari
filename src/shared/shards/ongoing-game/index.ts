@@ -10,15 +10,6 @@ export interface OngoingGameAnalysis {
   teams: Record<string, AggregatedTeamAnalysis>
 }
 
-export interface OngoingGameSimplifiedChampMastery {
-  championId: number
-  championLevel: number
-  championPoints: number
-  championSeasonMilestone: number
-  highestGrade: string
-  lastPlayTime: number
-}
-
 export interface OngoingGamePositionAssignment {
   position: string
   role: ParsedRole | null

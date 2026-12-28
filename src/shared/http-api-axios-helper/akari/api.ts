@@ -4,8 +4,6 @@ import {
   type AkariApiLanguage,
   type AkariContactChannels,
   type AkariNotice,
-  type AkariRelease,
-  type AkariStatisticsRecordCreated,
   DEFAULT_AKARI_API_BASE_URL,
   DEFAULT_AKARI_API_LANGUAGE
 } from '@shared/shards/akari-api'
@@ -43,23 +41,5 @@ export class AkariApiHttpApiAxiosHelper {
     return this._http.get<AkariApiConfigResourceMap[Resource]>(`/config/v1/${resource}`, {
       signal: options.signal
     })
-  }
-
-  getLatestRelease(
-    language: AkariApiLanguage = DEFAULT_AKARI_API_LANGUAGE,
-    options: HttpApiRequestOptions = {}
-  ) {
-    return this._http.get<AkariRelease>('/releases/v1/latest', {
-      params: { lang: language },
-      signal: options.signal
-    })
-  }
-
-  postStatisticsRecord(version: string, options: HttpApiRequestOptions = {}) {
-    return this._http.post<AkariStatisticsRecordCreated>(
-      '/statistics/v1/records',
-      { version },
-      { signal: options.signal }
-    )
   }
 }

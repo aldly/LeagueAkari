@@ -81,11 +81,3 @@ activity:
       members_other: '{{count}} players'
       autoMatchmaking:
         label: Auto Matchmaking
-  skinSelection:
-    skins_one: '{{count}} available skin'
-    skins_other: '{{count}} available skins'
-    chromas_one: '{{count}} chroma'
-    chromas_other: '{{count}} chromas'
-    baseColor: Original
-    success: Skin applied successfully
-    failed: Skin application failed

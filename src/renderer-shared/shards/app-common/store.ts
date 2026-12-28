@@ -10,8 +10,6 @@ export const useAppCommonStore = defineStore('shard:app-common-renderer', () => 
     showFreeSoftwareDeclaration: false,
     locale: 'zh-CN',
     theme: DEFAULT_THEME,
-    streamerMode: false,
-    streamerModeUseAkariStyledName: false,
     preferredLolSource: 'sgp' as 'sgp' | 'lcu'
   })
 

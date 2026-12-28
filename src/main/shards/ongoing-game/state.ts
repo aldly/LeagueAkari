@@ -9,8 +9,7 @@ import type {
   OngoingGamePanelChampionUsage,
   OngoingGamePanelOrderPlayerBy,
   OngoingGamePanelPlayerCardTagSettings,
-  OngoingGameSettingsData,
-  OngoingGameSimplifiedChampMastery
+  OngoingGameSettingsData
 } from '@shared/shards/ongoing-game'
 import { createDefaultOngoingGamePanelPlayerCardTagSettings } from '@shared/shards/ongoing-game/settings'
 import type { SavedInfo } from '@shared/shards/saved-player'
@@ -249,8 +248,6 @@ export class OngoingGameState {
   summonerLoadingState: Record<string, string> = {}
   rankedStats: Record<string, RankedStats> = {}
   rankedStatsLoadingState: Record<string, string> = {}
-  championMastery: Record<string, Record<number, OngoingGameSimplifiedChampMastery>> = {}
-  championMasteryLoadingState: Record<string, string> = {}
   savedInfo: Record<string, SavedInfo> = {}
   savedInfoLoadingState: Record<string, string> = {}
   gameDetails: Record<number, LcuOrSgpGameDetails> = {}
@@ -274,12 +271,10 @@ export class OngoingGameState {
     this.summoner = {}
     this.savedInfo = {}
     this.rankedStats = {}
-    this.championMastery = {}
     this.matchHistoryLoadingState = {}
     this.summonerLoadingState = {}
     this.savedInfoLoadingState = {}
     this.rankedStatsLoadingState = {}
-    this.championMasteryLoadingState = {}
     this.gameDetailsLoadingState = {}
     this.gameDetails = {}
     this.additionalGame = {}
@@ -381,7 +376,6 @@ export class OngoingGameState {
       summoner: observableShallow,
       rankedStats: observableShallow,
       savedInfo: observableShallow,
-      championMastery: observableShallow,
       gameDetails: observableShallow,
       additionalGame: observableShallow,
       matchHistoryLoadingState: observableRef,

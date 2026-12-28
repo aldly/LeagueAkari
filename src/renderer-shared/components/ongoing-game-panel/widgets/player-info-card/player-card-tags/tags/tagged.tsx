@@ -80,12 +80,7 @@ const PlayerCardTaggedTag = defineComponent({
     const isDetailShowing = ref(false)
     const isEditing = ref(false)
 
-    const canEdit = computed(
-      () =>
-        !props.ctx.isStandaloneOngoingGameWindow &&
-        !!props.ctx.selfPuuid &&
-        props.ctx.puuid !== props.ctx.selfPuuid
-    )
+    const canEdit = computed(() => !!props.ctx.selfPuuid && props.ctx.puuid !== props.ctx.selfPuuid)
     const summoner = computed(() => ongoingGame.value.summoner[props.ctx.puuid] ?? null)
 
     const handleDetailShowUpdate = (show: boolean) => {
@@ -179,19 +174,6 @@ export const TAGGED_TAG: PlayerCardTagDefinition = {
 
     if (sortedTags.length === 0) {
       return null
-    }
-
-    if (ctx.isStandaloneOngoingGameWindow) {
-      return {
-        label: (
-          <div class={STATIC_TAGGED_LABEL_CLASS}>{ctx.t('ongoingGame.playerCard.tagged')}</div>
-        ),
-        popover: {
-          content: renderTaggedPopover(ctx, sortedTags),
-          keepAliveOnHover: true,
-          scrollable: true
-        }
-      }
     }
 
     return {

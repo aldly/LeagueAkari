@@ -30,7 +30,7 @@
             <NInput
               v-model:value="draftKey"
               :disabled="saving || keyLocked"
-              placeholder="例如 champion-data.opgg"
+              placeholder="例如 extra-assets.gtimg"
               @blur="keyTouched = true"
             />
           </NFormItem>
@@ -420,7 +420,7 @@ const keyError = computed(() => {
 
   return AkariFeatureGateKeySchema.safeParse(normalizedKey.value).success
     ? ''
-    : 'Key 必须是合法的点分名称，例如 champion-data.opgg。'
+    : 'Key 必须是合法的点分名称，例如 extra-assets.gtimg。'
 })
 
 const visibleKeyError = computed(() => {

@@ -6,7 +6,6 @@ import {
   parseAkariApiBootstrapDocument
 } from '@shared/shards/akari-api'
 import type { AxiosInstance } from 'axios'
-import { app } from 'electron'
 
 import type { AkariLogger } from '../logger-factory'
 import type { NetworkMain } from '../network'
@@ -42,16 +41,14 @@ export class AkariApiBootstrapController {
       timeout: AKARI_API_REQUEST_TIMEOUT,
       headers: {
         Accept: 'application/json',
-        'User-Agent': `LeagueAkari/${app.getVersion()}`,
-        'x-akari-version': app.getVersion()
+        'User-Agent': 'LeagueAkari'
       }
     })
     this.staticHttp = network.createAxiosClient({
       baseURL: DEFAULT_AKARI_SERVICE_BASE_URLS.static,
       timeout: AKARI_API_REQUEST_TIMEOUT,
       headers: {
-        'User-Agent': `LeagueAkari/${app.getVersion()}`,
-        'x-akari-version': app.getVersion()
+        'User-Agent': 'LeagueAkari'
       }
     })
     this.api = new AkariApiHttpApiAxiosHelper(this.apiHttp)
@@ -62,7 +59,7 @@ export class AkariApiBootstrapController {
       network.createAxiosClient({
         timeout: AKARI_API_REQUEST_TIMEOUT,
         headers: {
-          'User-Agent': `LeagueAkari/${app.getVersion()}`
+          'User-Agent': 'LeagueAkari'
         }
       })
   }

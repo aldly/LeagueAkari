@@ -289,9 +289,6 @@ export function createStoryOngoingGameProviderValue(
     get rankedStats() {
       return {}
     },
-    get championMastery() {
-      return {}
-    },
     get savedInfo() {
       return {}
     },
@@ -320,9 +317,6 @@ export function createStoryOngoingGameProviderValue(
       return variant !== 'disconnected'
     },
     get isSpectating() {
-      return false
-    },
-    get streamerMode() {
       return false
     },
     get selfPuuid() {

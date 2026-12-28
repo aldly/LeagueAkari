@@ -45,8 +45,7 @@ export class AkariSecondaryWindow extends BaseAkariWindow<
           default: settings.autoShowStages,
           schema: z.array(z.enum(SECONDARY_WINDOW_AUTO_SHOW_STAGES))
         },
-        showShortcut: { default: settings.showShortcut, schema: z.string().nullable() },
-        showSkinSelector: { default: settings.showSkinSelector, schema: z.boolean() }
+        showShortcut: { default: settings.showShortcut, schema: z.string().nullable() }
       },
       browserWindowOptions: {
         icon: icon,
@@ -164,6 +163,6 @@ export class AkariSecondaryWindow extends BaseAkariWindow<
   }
 
   protected override getSettingPropKeys() {
-    return ['enabled', 'autoShowStages', 'showShortcut', 'showSkinSelector'] as const
+    return ['enabled', 'autoShowStages', 'showShortcut'] as const
   }
 }

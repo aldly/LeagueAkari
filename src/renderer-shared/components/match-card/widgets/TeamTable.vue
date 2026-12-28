@@ -184,24 +184,16 @@
                 </NIcon>
 
                 <div class="truncate">
-                  <template v-if="hidePrivacy">
-                    {{ resources.champions.name(participant.championId) }}
-                  </template>
-                  <template v-else>
-                    {{ participant.gameName }}
-                    <template v-if="participant.tagLine">#{{ participant.tagLine }}</template>
-                  </template>
+                  {{ participant.gameName }}
+                  <template v-if="participant.tagLine">#{{ participant.tagLine }}</template>
                 </div>
               </div>
             </template>
-            <div class="flex items-center gap-1 text-xs" v-if="!hidePrivacy">
+            <div class="flex items-center gap-1 text-xs">
               <span class="font-bold">{{ participant.gameName }}</span>
               <span v-if="participant.tagLine" class="text-white/80"
                 >#{{ participant.tagLine }}</span
               >
-            </div>
-            <div class="flex items-center gap-1 text-xs" v-else>
-              <span class="font-bold">{{ resources.champions.name(participant.championId) }}</span>
             </div>
           </NTooltip>
           <div
@@ -353,8 +345,7 @@ const { teamIdentifier, augmentSlots, hasRoleBoundItems } = defineProps<{
   hasRoleBoundItems: boolean
 }>()
 
-const { basicInfo, teams, participants, puuid, hidePrivacy, navigateToSummonerByPuuid } =
-  useMatchCard()
+const { basicInfo, teams, participants, puuid, navigateToSummonerByPuuid } = useMatchCard()
 
 const team = computed(() => {
   return teams.value.teamStatMap[teamIdentifier]

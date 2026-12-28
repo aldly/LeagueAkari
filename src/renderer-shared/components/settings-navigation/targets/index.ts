@@ -1,11 +1,8 @@
-import type { AkariNavigationRequest } from '@shared/shards/akari-navigation'
-
 import {
   type MainWindowNavigationOptions,
   type MainWindowTargetId,
   mainWindowTargets
 } from './main-window'
-import { type SecondaryWindowTargetId, secondaryWindowTargets } from './secondary-window'
 import type { NavigationTargetGroup } from './types'
 
 export type MainWindowTarget = {
@@ -14,21 +11,15 @@ export type MainWindowTarget = {
   payload?: MainWindowNavigationOptions
 }
 
-export type NavigationTargetAddress =
-  | MainWindowTarget
-  | { window: 'secondary-window'; targetId: SecondaryWindowTargetId; payload?: never }
+export type NavigationTargetAddress = MainWindowTarget
 
-function searchableTargets<TWindow extends AkariNavigationRequest['window'], TId extends string>(
-  window: TWindow,
-  groups: readonly NavigationTargetGroup<TId>[],
-  windowLabelKey?: string
-) {
+function searchableTargets(groups: readonly NavigationTargetGroup<MainWindowTargetId>[]) {
   return groups.flatMap(({ groupKeys, targets }) =>
     targets
       .filter((target) => target.searchable !== false)
       .map((target) => ({
-        address: { window, targetId: target.id },
-        groupKeys: windowLabelKey ? [windowLabelKey, ...groupKeys] : groupKeys,
+        address: { window: 'main-window' as const, targetId: target.id },
+        groupKeys,
         labelKey: target.labelKey,
         descriptionKey: target.descriptionKey,
         keywordKeys: target.keywordKeys
@@ -36,19 +27,10 @@ function searchableTargets<TWindow extends AkariNavigationRequest['window'], TId
   )
 }
 
-const mainWindowSearchTargets = searchableTargets('main-window', mainWindowTargets)
-const secondaryWindowSearchTargets = searchableTargets(
-  'secondary-window',
-  secondaryWindowTargets,
-  'settings.multiWindow.secondaryWindow.title'
-)
+const mainWindowSearchTargets = searchableTargets(mainWindowTargets)
 
-export function getSearchableNavigationTargets(secondaryWindowEnabled: boolean) {
-  if (secondaryWindowEnabled) {
-    return [...mainWindowSearchTargets, ...secondaryWindowSearchTargets]
-  }
-
+export function getSearchableNavigationTargets() {
   return mainWindowSearchTargets
 }
 
-export type { MainWindowNavigationOptions, MainWindowTargetId, SecondaryWindowTargetId }
+export type { MainWindowNavigationOptions, MainWindowTargetId }

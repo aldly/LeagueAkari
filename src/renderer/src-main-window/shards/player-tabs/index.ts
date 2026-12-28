@@ -11,9 +11,6 @@ import {
   type InitParams,
   type MatchHistoryInitParams,
   PLAYER_TABS_RENDERER_NAMESPACE,
-  SEARCH_HISTORY_KEY,
-  SEARCH_HISTORY_MAX_LENGTH,
-  type SearchHistoryItem,
   type SearchResult
 } from './context'
 import { hasInitParams, serializeInitParamsToQuery } from './init-params'
@@ -23,7 +20,6 @@ import {
   usePageSizeOptions
 } from './page-size-options'
 import { watchPlayerTabs } from './player-tabs-watcher'
-import { PlayerTabsSearchHistoryService } from './search-history-service'
 import { syncPlayerTabsSettings } from './settings-sync'
 import { usePlayerTabsStore } from './store'
 
@@ -31,7 +27,6 @@ export {
   usePageSizeOptions,
   useMatchHistoryPageSizeOptions,
   MATCH_HISTORY_MAX_REGULAR_PAGE_SIZE,
-  type SearchHistoryItem,
   type SearchResult,
   type InitParams,
   type MatchHistoryInitParams,
@@ -49,17 +44,10 @@ function toStoredInitParams(initParams?: InitParams): InitParams | null {
 export class PlayerTabsRenderer implements IAkariShardInitDispose {
   static id = PLAYER_TABS_RENDERER_NAMESPACE
 
-  static SEARCH_HISTORY_KEY = SEARCH_HISTORY_KEY
-  static SEARCH_HISTORY_MAX_LENGTH = SEARCH_HISTORY_MAX_LENGTH
-
-  private readonly _searchHistoryService: PlayerTabsSearchHistoryService
-
   constructor(
     @Dep(SettingUtilsRenderer) private readonly _settingUtils: SettingUtilsRenderer,
     @Dep(SetupInAppScopeRenderer) private readonly _setupInAppScope: SetupInAppScopeRenderer
-  ) {
-    this._searchHistoryService = new PlayerTabsSearchHistoryService(this._settingUtils)
-  }
+  ) {}
 
   async onInit() {
     await syncPlayerTabsSettings(this._settingUtils)
@@ -69,25 +57,6 @@ export class PlayerTabsRenderer implements IAkariShardInitDispose {
   }
 
   async onDispose() {}
-
-  /**
-   * 获取搜索历史, 有数量限制
-   */
-  getSearchHistory() {
-    return this._searchHistoryService.getSearchHistory()
-  }
-
-  saveSearchHistory(item: SearchHistoryItem) {
-    return this._searchHistoryService.saveSearchHistory(item)
-  }
-
-  deleteSearchHistory(puuid: string) {
-    return this._searchHistoryService.deleteSearchHistory(puuid)
-  }
-
-  pinSearchHistory(puuid: string) {
-    return this._searchHistoryService.pinSearchHistory(puuid)
-  }
 
   // 如果直接引用 router, 在热更新的时候会失效
   useNavigateToTab() {

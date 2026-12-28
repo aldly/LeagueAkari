@@ -3,6 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({
   wait: vi.fn(),
   lock: vi.fn(),
+  configurePaths: vi.fn(),
   bootstrap: vi.fn(),
   quit: vi.fn(),
   exit: vi.fn(),
@@ -10,6 +11,7 @@ const mocks = vi.hoisted(() => ({
 }))
 vi.mock('@main/administrator-relaunch', () => ({ waitForAdministratorRelaunchParent: mocks.wait }))
 vi.mock('../bootstrap', () => ({ bootstrap: mocks.bootstrap }))
+vi.mock('../bootstrap/portable-data', () => ({ configureWindowsDataPaths: mocks.configurePaths }))
 vi.mock('electron', () => ({
   app: {
     setAppUserModelId: vi.fn(),
@@ -29,8 +31,26 @@ beforeEach(() => {
 it('waits for the predecessor before taking the lock and bootstrapping the app', async () => {
   await import('../main.js')
   expect(mocks.wait).toHaveBeenCalledBefore(mocks.lock)
+  if (process.platform === 'win32') {
+    expect(mocks.wait).toHaveBeenCalledBefore(mocks.configurePaths)
+    expect(mocks.configurePaths).toHaveBeenCalledBefore(mocks.lock)
+  }
   expect(mocks.lock).toHaveBeenCalledBefore(mocks.bootstrap)
 })
+
+it.runIf(process.platform === 'win32')(
+  'stops if the portable directory is unavailable',
+  async () => {
+    mocks.configurePaths.mockImplementation(() => {
+      throw new Error('not writable')
+    })
+    await import('../main.js')
+    expect(mocks.showErrorBox).toHaveBeenCalledTimes(1)
+    expect(mocks.exit).toHaveBeenCalledWith(1)
+    expect(mocks.lock).not.toHaveBeenCalled()
+    expect(mocks.bootstrap).not.toHaveBeenCalled()
+  }
+)
 
 it('does not initialize another app or open its database after a failed handoff', async () => {
   mocks.wait.mockImplementation(() => {

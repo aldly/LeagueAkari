@@ -276,15 +276,12 @@
                   @mousedown="handleMouseDown"
                   @mouseup="handleMouseUp($event, player.puuid)"
                 >
-                  {{ hidePrivacy ? resources.champions.name(player.championId) : player.gameName }}
+                  {{ player.gameName }}
                 </div>
               </template>
-              <div class="flex items-center gap-1 text-xs" v-if="!hidePrivacy">
+              <div class="flex items-center gap-1 text-xs">
                 <span class="font-bold">{{ player.gameName }}</span>
                 <span v-if="player.tagLine" class="text-white/80">#{{ player.tagLine }}</span>
-              </div>
-              <div class="flex items-center gap-1 text-xs" v-else>
-                <span class="font-bold">{{ resources.champions.name(player.championId) }}</span>
               </div>
             </NTooltip>
           </div>
@@ -336,15 +333,12 @@
                   @mousedown="handleMouseDown"
                   @mouseup="handleMouseUp($event, player.puuid)"
                 >
-                  {{ hidePrivacy ? resources.champions.name(player.championId) : player.gameName }}
+                  {{ player.gameName }}
                 </div>
               </template>
-              <div class="flex items-center gap-1 text-xs" v-if="!hidePrivacy">
+              <div class="flex items-center gap-1 text-xs">
                 <span class="font-bold">{{ player.gameName }}</span>
                 <span v-if="player.tagLine" class="text-white/80">#{{ player.tagLine }}</span>
-              </div>
-              <div class="flex items-center gap-1 text-xs" v-else>
-                <span class="font-bold">{{ resources.champions.name(player.championId) }}</span>
               </div>
             </NTooltip>
           </div>
@@ -390,12 +384,9 @@
                 </NIcon>
               </div>
             </template>
-            <div class="flex items-center gap-1 text-xs" v-if="!hidePrivacy">
+            <div class="flex items-center gap-1 text-xs">
               <span class="font-bold">{{ player.gameName }}</span>
               <span v-if="player.tagLine" class="text-white/80">#{{ player.tagLine }}</span>
-            </div>
-            <div class="flex items-center gap-1 text-xs" v-else>
-              <span class="font-bold">{{ resources.champions.name(player.championId) }}</span>
             </div>
           </NTooltip>
         </div>
@@ -459,15 +450,8 @@ defineEmits<{
   'toggle-expand': []
 }>()
 
-const {
-  puuid,
-  basicInfo,
-  teams,
-  participants,
-  isExpanded,
-  hidePrivacy,
-  navigateToSummonerByPuuid
-} = useMatchCard()
+const { puuid, basicInfo, teams, participants, isExpanded, navigateToSummonerByPuuid } =
+  useMatchCard()
 
 const { formatExtremeNumber } = useNumberFormatter()
 

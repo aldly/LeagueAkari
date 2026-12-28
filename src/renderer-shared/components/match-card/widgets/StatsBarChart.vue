@@ -43,7 +43,7 @@ const { title = '', chartData = [] } = defineProps<{
   }[]
 }>()
 
-const { participants, hidePrivacy } = useMatchCard()
+const { participants } = useMatchCard()
 
 const height = computed(() => {
   return chartData.length * 28
@@ -106,9 +106,7 @@ const options = computed<ChartOptions<'bar'>>(() => ({
         label: (item) => {
           const d = sortedData.value[item.dataIndex]
           const p = participantMap.value[d.participantId]
-          const name = hidePrivacy.value
-            ? resources.champions.name(p.championId)
-            : `${p.gameName}#${p.tagLine}`
+          const name = `${p.gameName}#${p.tagLine}`
           return `${name}: ${d.value}`
         }
       }

@@ -1,25 +1,5 @@
 <template>
   <div class="sidebar-fixed">
-    <!-- respawn timer -->
-    <RespawnTimerItem
-      v-if="rts.settings.enabled && rts.info.isDead"
-      :time-left="rts.info.timeLeft"
-      :total-time="rts.info.totalTime"
-      :is-collapsed="isCollapsed"
-    />
-
-    <!-- self update -->
-    <UpdateStatusItem
-      v-if="updateStatus"
-      :status="updateStatus"
-      :release="sus.releaseInfo"
-      :update-progress-info="sus.updateProgressInfo"
-      :is-collapsed="isCollapsed"
-      @start="handleStartUpdate"
-      @cancel="handleCancelUpdate"
-      @restart="handleRestartUpdate"
-    />
-
     <!-- connection hub -->
     <NPopover placement="right-end" ref="popover-connection" :duration="250">
       <template #trigger>
@@ -60,14 +40,13 @@
               }"
               :playing="!isCollapsed && connectionHovered"
             >
-              <StreamerModeMaskedText v-if="lcs.isConnected">
-                <template #masked>{{ t('summoner', { ns: 'common' }) }}</template>
+              <template v-if="lcs.isConnected">
                 <template v-if="lcs.summoner.me">
                   <span class="menu-item__label-game-name">{{ lcs.summoner.me.gameName }}</span>
                   <span class="menu-item__label-tag-line">#{{ lcs.summoner.me.tagLine }}</span>
                 </template>
                 <template v-else>{{ t('navigation.sidebar.status.unknown') }}</template>
-              </StreamerModeMaskedText>
+              </template>
               <template v-else-if="lcs.isInConnectionLoop">
                 {{ t('navigation.sidebar.status.inConnectionLoop') }}
               </template>
@@ -103,16 +82,10 @@
 <script setup lang="ts">
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
 import MarqueeText from '@renderer-shared/components/MarqueeText.vue'
-import StreamerModeMaskedText from '@renderer-shared/components/StreamerModeMaskedText.vue'
 import { useInstance } from '@renderer-shared/shards'
 import { useLeagueClientUxStore } from '@renderer-shared/shards/league-client-ux/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { profileIconUri } from '@renderer-shared/shards/league-client/game-data-assets'
-import { useRespawnTimerStore } from '@renderer-shared/shards/respawn-timer/store'
-import { SelfUpdateRenderer } from '@renderer-shared/shards/self-update'
-import { useSelfUpdateStore } from '@renderer-shared/shards/self-update/store'
-import { WindowManagerRenderer } from '@renderer-shared/shards/window-manager'
-import { useMainWindowStore } from '@renderer-shared/shards/window-manager/store'
 import { SummonerInfo } from '@shared/types/league-client/summoner'
 import {
   PlugDisconnected20Filled as PlugDisconnected20FilledIcon,
@@ -120,15 +93,13 @@ import {
 } from '@vicons/fluent'
 import { useElementHover, useElementSize } from '@vueuse/core'
 import { useTranslation } from 'i18next-vue'
-import { NBadge, NIcon, NPopover, NProgress, NTooltip, useNotification } from 'naive-ui'
+import { NBadge, NIcon, NPopover, NProgress, NTooltip } from 'naive-ui'
 import { computed, useTemplateRef, watch } from 'vue'
 
 import { useMainWindowAppContext } from '@main-window/context'
 import { PlayerTabsRenderer } from '@main-window/shards/player-tabs'
 
 import ClientConnection from './ClientConnection.vue'
-import { RespawnTimerItem } from './respawn-timer-item'
-import { UpdateStatusItem, resolveUpdateStatusDisplay } from './update-status-item'
 
 const { isCollapsed = false } = defineProps<{
   isCollapsed?: boolean
@@ -141,49 +112,8 @@ const settingsHovered = useElementHover(useTemplateRef<HTMLElement>('settings-it
 
 const lcs = useLeagueClientStore()
 const lcuxs = useLeagueClientUxStore()
-const rts = useRespawnTimerStore()
-const mws = useMainWindowStore()
-const sus = useSelfUpdateStore()
 
 const pt = useInstance(PlayerTabsRenderer)
-const su = useInstance(SelfUpdateRenderer)
-const wm = useInstance(WindowManagerRenderer)
-
-const updateStatus = computed(() =>
-  resolveUpdateStatusDisplay(sus.releaseInfo, sus.updateProgressInfo, sus.settings.ignoreVersion)
-)
-
-const handleCancelUpdate = () => {
-  void su.cancelUpdate()
-}
-
-const handleRestartUpdate = () => {
-  wm.mainWindow.closeForce()
-}
-
-const handleStartUpdate = () => {
-  if (import.meta.env.DEV) {
-    void su.forceStartUpdate()
-  } else {
-    void su.startUpdate()
-  }
-}
-
-const notification = useNotification()
-
-watch(
-  () => rts.info.isDead,
-  (isDead, prevIsDead) => {
-    if (!isDead && prevIsDead && mws.focus === 'focused') {
-      notification.success({
-        title: () => t('navigation.sidebar.status.respawned'),
-        content: () => t('navigation.sidebar.status.respawnedContent'),
-        duration: 4000
-      })
-    }
-  }
-)
-
 const { navigateToTabByPuuid } = pt.useNavigateToTab()
 
 const handleSummonerClick = (summoner: SummonerInfo) => {

@@ -5,7 +5,6 @@
       v-model:show="showPreviewModal"
       :game-id="previewingGameId || 0"
       :source="as.settings.preferredLolSource"
-      :hide-privacy="as.settings.streamerMode"
       can-dry-run-ongoing-game
       @navigate-to-summoner-by-puuid="navigateToTabByPuuid"
       @dry-run-ongoing-game="handleDryRunOngoingGame"

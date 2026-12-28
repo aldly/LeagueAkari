@@ -41,7 +41,7 @@ const { puuid } = defineProps<{
   puuid?: string
 }>()
 
-const { teams, participants, hidePrivacy } = useMatchCard()
+const { teams, participants } = useMatchCard()
 const { t } = useTranslation()
 
 const resources = useAkariResourceProvider()
@@ -70,8 +70,6 @@ const participant = computed(() => {
 
 const selfName = computed(() => {
   if (!participant.value) return null
-
-  if (hidePrivacy.value) return resources.champions.name(participant.value.championId)
 
   return `${participant.value.gameName} #${participant.value.tagLine}`
 })

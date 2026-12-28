@@ -211,7 +211,6 @@ function createContext(
 
       return key
     }) as PlayerCardTagContext['t'],
-    masked: (text) => text,
     navigateToSummonerByPuuid: () => {},
     previewEncounteredGame: () => {},
     ...overrides

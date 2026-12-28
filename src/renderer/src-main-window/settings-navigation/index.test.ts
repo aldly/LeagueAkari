@@ -12,15 +12,17 @@ describe('Settings navigation', () => {
     const navigation = { navigate } satisfies AkariNavigation
 
     await expect(
-      activateRegisteredTarget(navigation, 'app.misc.http-proxy.host')
+      activateRegisteredTarget(navigation, 'app.lcu-connection.use-wmi')
     ).resolves.toMatchObject({
       status: 'completed'
     })
 
     expect(navigate).toHaveBeenCalledTimes(2)
-    expect(navigate.mock.calls[0]?.[0].at(-1)?.key).toBe('settings-target:app.misc.http-proxy.host')
+    expect(navigate.mock.calls[0]?.[0].at(-1)?.key).toBe(
+      'settings-target:app.lcu-connection.use-wmi'
+    )
     expect(navigate.mock.calls[1]?.[0].at(-1)?.key).toBe(
-      'settings-target:app.misc.http-proxy.strategy'
+      'settings-target:app.lcu-connection.auto-connect'
     )
     expect(navigate.mock.calls[0]?.[1].deadlineAt).toBe(navigate.mock.calls[1]?.[1].deadlineAt)
   })
@@ -30,7 +32,7 @@ describe('Settings navigation', () => {
     const navigation = { navigate } satisfies AkariNavigation
 
     await expect(
-      activateRegisteredTarget(navigation, 'app.misc.http-proxy.host')
+      activateRegisteredTarget(navigation, 'app.lcu-connection.use-wmi')
     ).resolves.toMatchObject({
       status: 'cancelled'
     })

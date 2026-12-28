@@ -10,7 +10,7 @@ import { isAxiosError } from 'axios'
 import { useTranslation } from 'i18next-vue'
 import { computed, markRaw, reactive, readonly, ref } from 'vue'
 
-import { SearchResult } from './use-summoner-search-history'
+import type { SearchResult } from '@main-window/shards/player-tabs'
 
 export function isPuuid(puuid: string) {
   return /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(

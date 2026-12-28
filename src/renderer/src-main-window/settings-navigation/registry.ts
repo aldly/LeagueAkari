@@ -12,8 +12,6 @@ import type { RouteLocationRaw } from 'vue-router'
 import {
   APP_SETTINGS_NAVIGATION_STEP_KEY,
   type AppSettingsNavigationPayload,
-  MISC_SETTINGS_NAVIGATION_STEP_KEY,
-  type MiscSettingsNavigationPayload,
   SETTINGS_MODAL_NAVIGATION_STEP_KEY,
   type SettingsTabName
 } from '@main-window/components/settings-modal/navigation'
@@ -70,10 +68,6 @@ const destinations = {
   'app.basic.locale': { route: { tab: 'basic' } },
   'app.basic.preferred-lol-source': { route: { tab: 'basic' } },
   'app.basic.theme': { route: { tab: 'basic' } },
-  'app.self-update': { route: { tab: 'basic' } },
-  'app.self-update.auto-check': { route: { tab: 'basic' } },
-  'app.self-update.auto-download': { route: { tab: 'basic' } },
-  'app.self-update.check': { route: { tab: 'basic' } },
   'app.main-window-ui': { route: { tab: 'basic' } },
   'app.main-window-ui.background': { route: { tab: 'basic' } },
   'app.main-window-ui.custom-background': {
@@ -96,24 +90,6 @@ const destinations = {
     prepareStep: {
       key: APP_SETTINGS_NAVIGATION_STEP_KEY,
       payload: 'windows-only' satisfies AppSettingsNavigationPayload
-    }
-  },
-  'app.http-proxy': { route: { tab: 'basic' } },
-  'app.misc.http-proxy.strategy': { route: { tab: 'basic' } },
-  'app.misc.http-proxy.host': {
-    route: { tab: 'basic' },
-    fallbackId: 'app.misc.http-proxy.strategy',
-    prepareStep: {
-      key: APP_SETTINGS_NAVIGATION_STEP_KEY,
-      payload: 'forced-http-proxy' satisfies AppSettingsNavigationPayload
-    }
-  },
-  'app.misc.http-proxy.port': {
-    route: { tab: 'basic' },
-    fallbackId: 'app.misc.http-proxy.strategy',
-    prepareStep: {
-      key: APP_SETTINGS_NAVIGATION_STEP_KEY,
-      payload: 'forced-http-proxy' satisfies AppSettingsNavigationPayload
     }
   },
   'app.misc': { route: { tab: 'basic' } },
@@ -142,30 +118,8 @@ const destinations = {
   'multi-window.secondary.auto-show-stages': { route: { tab: 'multi-window' } },
   'multi-window.secondary.shortcut': { route: { tab: 'multi-window' } },
   'multi-window.secondary.opacity': { route: { tab: 'multi-window' } },
-  'multi-window.secondary.skin-selector': { route: { tab: 'multi-window' } },
   'multi-window.secondary.reset-position': { route: { tab: 'multi-window' } },
-  'multi-window.ongoing-game': { route: { tab: 'multi-window' } },
-  'multi-window.ongoing-game.enabled': { route: { tab: 'multi-window' } },
-  'multi-window.ongoing-game.shortcut': { route: { tab: 'multi-window' } },
-  'multi-window.cd-timer': { route: { tab: 'multi-window' } },
-  'multi-window.cd-timer.enabled': { route: { tab: 'multi-window' } },
-  'multi-window.cd-timer.shortcut': { route: { tab: 'multi-window' } },
-  'multi-window.cd-timer.reset-position': { route: { tab: 'multi-window' } },
-  'multi-window.cd-timer.type': { route: { tab: 'multi-window' } },
-  'multi-window.cd-timer.reverse-adjustment': { route: { tab: 'multi-window' } },
-  'misc.respawn-timer': { route: { tab: 'misc' } },
-  'misc.respawn-timer.enabled': { route: { tab: 'misc' } },
-  'misc.streamer-mode': { route: { tab: 'misc' } },
-  'misc.streamer-mode.enabled': { route: { tab: 'misc' } },
-  'misc.streamer-mode.akari-name': {
-    route: { tab: 'misc' },
-    fallbackId: 'misc.streamer-mode.enabled',
-    prepareStep: {
-      key: MISC_SETTINGS_NAVIGATION_STEP_KEY,
-      payload: 'streamer-mode-enabled' satisfies MiscSettingsNavigationPayload
-    }
-  },
-  'misc.streamer-mode.content-protection': { route: { tab: 'misc' } },
+  'misc.content-protection': { route: { tab: 'misc' } },
   'storage.tagged-players': { route: { tab: 'storage', subTab: 'tagged-players' } },
   'storage.saved-settings': { route: { tab: 'storage', subTab: 'settings' } },
   'storage.saved-settings.export': { route: { tab: 'storage', subTab: 'settings' } },

@@ -7,56 +7,17 @@
       class="w-(--la-mac-titlebar-safe-left) shrink-0 [-webkit-app-region:no-drag]"
     />
     <div class="flex min-w-0 flex-1 items-stretch gap-4 px-2">
-      <NTooltip v-for="tab in tabs" :key="tab.id" placement="bottom" :disabled="tab.enabled">
-        <template #trigger>
+      <div class="text-la-secondary-titlebar-active-tab flex items-center gap-1.5 text-xs">
+        <HorizontalExpand :show="lcs.gameflow.phase === 'ChampSelect'">
           <span
-            class="flex min-w-0 [-webkit-app-region:no-drag]"
-            :class="{ 'cursor-not-allowed': !tab.enabled }"
-          >
-            <button
-              type="button"
-              :aria-pressed="tab.id === activeTab"
-              :disabled="!tab.enabled"
-              class="group relative m-0 flex h-full min-w-0 cursor-pointer appearance-none items-center border-0 bg-transparent p-0 font-[inherit] text-xs leading-normal transition-colors focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-35"
-              :class="
-                tab.id === activeTab
-                  ? 'text-la-secondary-titlebar-active-tab'
-                  : 'text-la-fg/48 enabled:hover:text-la-fg/80 dark:enabled:hover:text-la-fg/82'
-              "
-              @click="$emit('select', tab.id)"
-            >
-              <HorizontalExpand
-                v-if="tab.id === 'activity'"
-                :show="lcs.gameflow.phase === 'ChampSelect'"
-              >
-                <span class="flex pr-1.5">
-                  <span
-                    role="img"
-                    :aria-label="t('activity.champSelect.operations.title')"
-                    class="bg-la-secondary-tab-status-dot size-1.5 shrink-0 rounded-full"
-                  />
-                </span>
-              </HorizontalExpand>
-              <NIcon v-if="tab.id === 'activity'" :size="16" class="shrink-0"><Pulse /></NIcon>
-              <OpggIcon v-else-if="tab.id === 'opgg'" class="size-4 shrink-0" />
-              <span
-                v-else
-                class="flex h-4 min-w-5 shrink-0 items-center justify-center rounded-sm border border-current px-0.5 text-[9px] leading-none font-bold"
-              >
-                101
-              </span>
-              <MarqueeText class="ml-1.5 underline-offset-4 group-focus-visible:underline">{{
-                tab.label
-              }}</MarqueeText>
-              <span
-                v-if="tab.id === activeTab"
-                class="absolute right-0 bottom-0 left-0 h-0.5 rounded-t bg-current"
-              />
-            </button>
-          </span>
-        </template>
-        {{ t('opgg.sources.disabled') }}
-      </NTooltip>
+            role="img"
+            :aria-label="t('activity.champSelect.operations.title')"
+            class="bg-la-secondary-tab-status-dot block size-1.5 rounded-full"
+          />
+        </HorizontalExpand>
+        <NIcon :size="16"><Pulse /></NIcon>
+        <span>{{ t('activity.title') }}</span>
+      </div>
     </div>
 
     <div
@@ -94,7 +55,7 @@
               quaternary
               :aria-label="t('secondaryWindow.settings')"
               class="h-7! w-7! p-0!"
-              @click="$emit('settings')"
+              @click="navigateToTarget('multi-window.secondary.enabled')"
             >
               <template #icon
                 ><NIcon :size="16"><Settings /></NIcon
@@ -139,9 +100,9 @@
 </template>
 
 <script setup lang="ts">
-import OpggIcon from '@renderer-shared/assets/icon/OpggIcon.vue'
+import type { MainWindowTarget } from '@renderer-shared/components/settings-navigation/targets'
+import { useNavigateToTarget } from '@renderer-shared/composables/useNavigateToTarget'
 import HorizontalExpand from '@renderer-shared/components/HorizontalExpand.vue'
-import MarqueeText from '@renderer-shared/components/MarqueeText.vue'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
@@ -149,37 +110,17 @@ import { WindowManagerRenderer } from '@renderer-shared/shards/window-manager'
 import { useSecondaryWindowStore } from '@renderer-shared/shards/window-manager/store'
 import { Pin, PinFilled } from '@vicons/carbon'
 import { DividerShort20Regular } from '@vicons/fluent'
-import type { ChampionDataSourceId } from '@shared/types/champion-data'
 import { Close, Pulse, Settings } from '@vicons/ionicons5'
 import { useTranslation } from 'i18next-vue'
 import { NButton, NIcon, NTooltip } from 'naive-ui'
 import { computed } from 'vue'
 
-import type { ChampionDataSourceOption } from '../sources/use-champion-data-sources'
-
-const props = defineProps<{
-  sources: readonly ChampionDataSourceOption[]
-  activeTab: ChampionDataSourceId | 'activity' | null
-}>()
-
-defineEmits<{
-  select: [tab: ChampionDataSourceId | 'activity']
-  settings: []
-}>()
-
 const { t } = useTranslation()
+const navigateToTarget = useNavigateToTarget<MainWindowTarget>('main-window')
 const appCommon = useAppCommonStore()
 const lcs = useLeagueClientStore()
 const windowStore = useSecondaryWindowStore()
 const windowManager = useInstance(WindowManagerRenderer)
-
-const tabs = computed(() => [
-  { id: 'activity' as const, label: t('activity.title'), enabled: true },
-  ...props.sources.map((source) => ({
-    ...source,
-    label: t(`opgg.filters.sources.${source.id}`)
-  }))
-])
 
 const pinLabel = computed(() =>
   windowStore.settings.pinned ? t('secondaryWindow.unpin') : t('secondaryWindow.pin')

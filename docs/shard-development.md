@@ -25,8 +25,8 @@ fallbacks or null checks.
   timers and pending work in `onDispose`, which runs in reverse order.
 - Register persisted settings, call `applyToState()` and then expose the selected fields through
   [state sync](architecture.md#state-and-ipc). Add renderer wrappers and a store only where
-  consumers need them. See [main](../src/main/shards/self-update/index.ts) and
-  [renderer](../src/renderer-shared/shards/self-update/state-sync.ts) examples.
+  consumers need them. See [main](../src/main/shards/app-common/index.ts) and
+  [renderer](../src/renderer-shared/shards/app-common/settings-sync.ts) examples.
 - Call Vue composables inside setup or callbacks registered through
   `setupInAppScope.addSetupFn(...)`. Keep module initialization free of Vue scope dependencies.
   Use TSX for complex VNode trees and preserve Vue event names such as `onUpdate:show`.

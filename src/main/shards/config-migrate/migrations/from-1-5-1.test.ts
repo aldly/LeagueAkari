@@ -115,7 +115,6 @@ describe('from 1.5.1 migration', () => {
       {
         [`${SECONDARY}/enabled`]: true,
         [`${SECONDARY}/autoShowStages`]: ['champ-select', 'in-game'],
-        [`${SECONDARY}/showSkinSelector`]: true,
         [`${SECONDARY}/trackedBounds`]: bounds,
         [`${SECONDARY}/opacity`]: 0.8,
         [`${SECONDARY}/pinned`]: false,
@@ -142,37 +141,17 @@ describe('from 1.5.1 migration', () => {
     expect(settings.get(`${SECONDARY}/autoShowStages`)?.value).toEqual(stages)
   })
 
-  it('moves the actual released OP.GG preferences and removes retired automation settings', async () => {
-    const { settings, context } = setup({
-      'opgg-renderer/savedPreferences': {
-        mode: 'aram',
-        position: 'none',
-        region: 'kr',
-        tier: 'diamond_plus',
-        flashPosition: 'f'
-      },
+  it('keeps inactive legacy preferences without enabling retired services', async () => {
+    const { context, settings } = setup({
       'opgg-renderer/autoApplyRunes': true,
-      'opgg-renderer/autoApplySpells': true,
-      'opgg-renderer/autoApplyItems': true,
-      'auto-select-main/enabled': true
+      'app-common-main/httpProxy': { strategy: 'force', host: 'localhost', port: 1080 }
     })
 
     await migrateFrom151(context)
 
-    expect(settings.get('champion-data-main/opggPreferences')?.value).toEqual({
-      mode: 'aram',
-      position: 'top',
-      region: 'kr',
-      tier: 'diamond_plus'
-    })
-    expect(settings.get('champion-data-main/flashPosition')?.value).toBe('f')
-    expect(settings.get('champion-data-main/automation')?.value).toEqual({
-      enabled: true,
-      opgg: { region: 'kr', tier: 'diamond_plus' },
-      qq101: { tier: 255 }
-    })
-    expect([...settings.keys()].some((key) => key.startsWith('opgg-renderer/'))).toBe(false)
-    expect(settings.get('auto-select-main/enabled')?.value).toBe(true)
+    expect(settings.has('network-main/httpProxy')).toBe(false)
+    expect(settings.has('champion-data-main/automation')).toBe(false)
+    expect(settings.get('opgg-renderer/autoApplyRunes')?.value).toBe(true)
   })
 
   it('leaves fresh-install defaults alone and does not overwrite later changes on restart', async () => {
@@ -196,22 +175,5 @@ describe('from 1.5.1 migration', () => {
     await migrateFrom151(context)
 
     expect(settings.get(BACKGROUND_MATERIAL_SETTING_KEY)?.value).toBe('system')
-  })
-
-  it.each([
-    ['auto', 'system'],
-    ['force', 'fixed-servers'],
-    ['disable', 'direct']
-  ])('migrates proxy strategy %s to %s', async (strategy, migratedStrategy) => {
-    const proxy = { strategy, host: 'localhost', port: 1080 }
-    const { settings, context } = setup({ 'app-common-main/httpProxy': proxy })
-
-    await migrateFrom151(context)
-
-    expect(settings.get('network-main/httpProxy')?.value).toEqual({
-      ...proxy,
-      strategy: migratedStrategy
-    })
-    expect(settings.has('app-common-main/httpProxy')).toBe(false)
   })
 })

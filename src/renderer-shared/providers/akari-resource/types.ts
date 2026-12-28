@@ -17,7 +17,6 @@ export interface AkariResourceProviderValue {
     icon(id: number): ChampionIconResource | null
     baseSplash(id: number): string | null
     searchKeywords(id: number): readonly string[]
-    aramBalance(id: number): ChampionAramBalanceResource | null
   }
 
   queues: {
@@ -60,19 +59,6 @@ export interface MapNameContext {
 export interface ChampionIconResource {
   id: number
   iconPath: string
-}
-
-export interface ChampionAramBalanceResource {
-  championId: number
-  attackSpeed: number
-  damageDealt: number
-  damageTaken: number
-  abilityHaste: number
-  healing: number
-  tenacity: number
-  shieldAmount: number
-  energyRegen: number
-  areaOfEffectDamage: number
 }
 
 export interface ItemInlineResource {

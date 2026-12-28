@@ -23,7 +23,7 @@
 
     <StoryPanel
       title="LCU arena match"
-      description="Raw summary/details come from existing LCU match-history fixtures: q_1700 game and timeline. This scene keeps streamer privacy enabled and covers arena team placement, augments, and special queue/map labels."
+      description="Raw summary/details come from existing LCU match-history fixtures: q_1700 game and timeline. This scene covers arena team placement, augments, and special queue/map labels."
     >
       <div class="match-card-story-frame">
         <MatchCard
@@ -31,7 +31,6 @@
           :summary="storyLcuArenaMatchCard.summary"
           :details="storyLcuArenaMatchCard.details"
           :puuid="storyLcuArenaMatchCard.puuid"
-          hide-privacy
           @navigate-to-summoner-by-puuid="handleNavigate"
           @load-details="handleLoadDetails"
         />

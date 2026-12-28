@@ -1,5 +1,4 @@
 import { IAkariShardInitDispose, Shard } from '@shared/akari-shard'
-import type { AkariApiLanguage } from '@shared/shards/akari-api'
 
 import { AkariProtocolMain } from '../akari-protocol'
 import { AppCommonMain } from '../app-common'
@@ -14,7 +13,6 @@ import { AKARI_API_MAIN_NAMESPACE } from './context'
 import type { AkariApiMainContext } from './context'
 import { AkariApiNoticeLoader } from './notice-loader'
 import { AkariApiProtocolController } from './protocol-controller'
-import { AkariApiReleaseLoader } from './release-loader'
 import { AkariApiState } from './state'
 
 @Shard(AkariApiMain.id)
@@ -30,7 +28,6 @@ export class AkariApiMain implements IAkariShardInitDispose {
   private readonly _protocolController: AkariApiProtocolController
   private readonly _configLoader: AkariApiConfigLoader
   private readonly _noticeLoader: AkariApiNoticeLoader
-  private readonly _releaseLoader: AkariApiReleaseLoader
 
   get api() {
     return this._bootstrapController.api
@@ -71,7 +68,6 @@ export class AkariApiMain implements IAkariShardInitDispose {
     }
     this._configLoader = new AkariApiConfigLoader(this._context)
     this._noticeLoader = new AkariApiNoticeLoader(this._context)
-    this._releaseLoader = new AkariApiReleaseLoader(this._context)
   }
 
   async onInit() {
@@ -93,10 +89,6 @@ export class AkariApiMain implements IAkariShardInitDispose {
     this._configLoader.dispose()
     this._noticeLoader.dispose()
     this._protocolController.unregister()
-  }
-
-  updateLatestRelease(language: AkariApiLanguage) {
-    return this._releaseLoader.updateLatestRelease(language)
   }
 
   private _setupState() {

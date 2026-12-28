@@ -129,10 +129,6 @@ titlebar:
     open: 搜索
     summoner: 召唤师搜索
     settings: 设置项搜索
-    streamerModeTitle: 直播模式
-    streamerModeWarning: 当前位于直播模式，搜索玩家将暴露敏感信息，是否继续？
-    continue: 继续
-    cancel: 取消
   actions:
     notice: 公告
     noticeSummary: 公告摘要
@@ -167,8 +163,6 @@ navigation:
       toolkit: 工具集
       test: 测试
     status:
-      respawned: 已复活
-      respawnedContent: 你在游戏内已复活，祝你游戏愉快！
       currentConnected: 当前已连接
       launchedClients: 已启动的客户端
       launchedClientPlaceholder: 已启动的客户端 {{index}}
@@ -179,13 +173,6 @@ navigation:
       unknown: 未知
       inConnectionLoop: 连接中...
       connectedClient: 已连接的客户端
-      update:
-        available: 下载更新
-        downloading: 下载中 {{progress}}%
-        retry: 重试下载
-        ready: 重启更新
-      respawnTimer:
-        detail: 距离重生 {{seconds}} s（{{totalSeconds}} s）
 startup:
   launcher:
     tcls: TCLS 客户端
@@ -193,27 +180,11 @@ startup:
     riotClient: Riot 客户端
     successMessage: 已启动进程：{{name}}
     failedMessage: 无法启动进程 {{name}}：{{reason}}
-    newVersionAvailable: 新版本
 backgroundTasks:
   taskTitle: 正在进行 ({{count}})
   emptyPlaceholder: 无后台任务
 
 secondaryWindow:
-  championData: 英雄数据
-  backToActivity: 返回「$t(activity.title)」
-  itemSet:
-    import: 导入
-    description: 导入整套装备方案
-    connect: 连接客户端后可导入整套装备方案
-    success: 已导入装备方案
-    failed: '导入装备方案失败：{{reason}}'
-    writtenToChat: '[$t(common:appName)] 已导入装备方案：{{name}}'
-  sectionNavigation: 章节导航
-  itemProgression:
-    kind: 出装统计类型
-    single: 单件装备
-    singleStage: 第 {{order}} 件
-    combinedStage: '{{order}} 件套'
   settings: 设置
   close: 关闭
   minimize: 最小化

@@ -19,7 +19,6 @@ import { z } from 'zod'
 import type { WindowManagerMain } from '.'
 import { AkariProtocolMain } from '../akari-protocol'
 import { AppCommonMain } from '../app-common'
-import { GameClientMain } from '../game-client'
 import { AkariIpcMain } from '../ipc'
 import { KeyboardShortcutsMain } from '../keyboard-shortcuts'
 import { LeagueClientMain } from '../league-client'
@@ -126,9 +125,6 @@ export abstract class BaseAkariWindow<
   /** an alias for this._context.leagueClient */
   protected readonly _leagueClient: LeagueClientMain
 
-  /** an alias for this._context.gameClient */
-  protected readonly _gameClient: GameClientMain
-
   /** an alias for this._context.windowManager */
   protected readonly _windowManager: WindowManagerMain
 
@@ -172,7 +168,6 @@ export abstract class BaseAkariWindow<
     this._ipc = _context.ipc
     this._mobxUtils = _context.mobxUtils
     this._leagueClient = _context.leagueClient
-    this._gameClient = _context.gameClient
     this._windowManager = _context.windowManager
     this._loggerFactory = _context.loggerFactory
     this._protocol = _context.protocol

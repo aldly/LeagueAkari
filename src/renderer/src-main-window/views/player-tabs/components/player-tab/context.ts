@@ -18,8 +18,6 @@ import {
 
 import { PlayerTabsRenderer } from '@main-window/shards/player-tabs'
 
-import { provideChallengesPlayerData } from './data/challenges'
-import { provideChampionMastery } from './data/champion-mastery'
 import { provideEncounteredGames } from './data/encountered-games'
 import { provideMatchHistory } from './data/match-history'
 import { provideMatchHistoryFilters } from './data/match-history-filters'
@@ -177,11 +175,6 @@ export function providePlayerTab(props: {
     isSelfTab
   })
 
-  provideChampionMastery({
-    puuid,
-    isCrossRegion
-  })
-
   provideEncounteredGames({
     puuid,
     preferredSource,
@@ -198,11 +191,5 @@ export function providePlayerTab(props: {
   provideSummonerProfile({
     puuid,
     isCrossRegion
-  })
-
-  provideChallengesPlayerData({
-    puuid,
-    sgpServerId,
-    sgpApiStatus
   })
 }

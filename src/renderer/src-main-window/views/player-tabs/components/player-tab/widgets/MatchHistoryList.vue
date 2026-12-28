@@ -49,7 +49,6 @@
           @dry-run-ongoing-game="handleDryRunOngoingGame"
           :details="page.details[g.gameId]"
           :loading-details="page.detailsLoading[g.gameId]"
-          :hide-privacy="as.settings.streamerMode"
           :replay-state="page.replayMetadata[g.gameId]"
           :can-dry-run-ongoing-game="canDryRunOngoingGame"
         />
@@ -70,7 +69,6 @@
 <script setup lang="ts">
 import type { MatchPreviewPayload } from '@renderer-shared/components/match-preview'
 import { useInstance } from '@renderer-shared/shards'
-import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { OngoingGameRenderer } from '@renderer-shared/shards/ongoing-game'
 import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
@@ -88,7 +86,6 @@ import { useMatchHistory } from '../data/match-history'
 import { useMatchHistoryFilters } from '../data/match-history-filters'
 import { MatchHistoryCard, type MatchHistoryCardOptimizationMode } from './match-history-card'
 
-const as = useAppCommonStore()
 const lcs = useLeagueClientStore()
 const pts = usePlayerTabsStore()
 const ogs = useOngoingGameStore()

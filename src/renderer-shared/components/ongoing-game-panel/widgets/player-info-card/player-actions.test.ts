@@ -26,15 +26,4 @@ describe('getPlayerInfoCardActionKeys', () => {
       })
     ).toEqual([])
   })
-
-  it('omits all full-feature actions in the standalone ongoing-game window', () => {
-    expect(
-      getPlayerInfoCardActionKeys({
-        isStandaloneOngoingGameWindow: true,
-        canCollectByChampion: true,
-        canCollectByPosition: true,
-        canEditTag: true
-      })
-    ).toEqual([])
-  })
 })

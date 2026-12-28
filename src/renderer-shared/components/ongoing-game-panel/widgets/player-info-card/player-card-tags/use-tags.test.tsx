@@ -19,10 +19,8 @@ const createContext = (overrides: Partial<PlayerCardTagContext> = {}): PlayerCar
     positionAssignment: undefined,
     spells: undefined,
     cachedGames: {},
-    isStandaloneOngoingGameWindow: false,
     locale: 'zh-CN',
     t: ((key: string) => key) as PlayerCardTagContext['t'],
-    masked: (text: string) => text,
     navigateToSummonerByPuuid: () => {},
     previewEncounteredGame: () => {},
     ...overrides
@@ -81,13 +79,12 @@ describe('PLAYER_CARD_TAGS', () => {
     expect(tags.value[0].popover).toBeUndefined()
   })
 
-  it('renders tagged tag as hover-only in standalone ongoing-game window', () => {
+  it('renders the editable tagged player label', () => {
     const taggedTag = PLAYER_CARD_TAGS.find((tag) => tag.id === 'tagged')
     expect(taggedTag).toBeDefined()
 
     const rendered = taggedTag!.render(
       createContext({
-        isStandaloneOngoingGameWindow: true,
         savedInfo: createSavedInfo({
           tags: [
             {
@@ -104,9 +101,6 @@ describe('PLAYER_CARD_TAGS', () => {
         })
       } as Partial<PlayerCardTagContext>)
     )
-
-    expect(rendered?.label.props?.onClick).toBeUndefined()
-    expect(rendered?.popover?.keepAliveOnHover).toBe(true)
-    expect(rendered?.popover?.scrollable).toBe(true)
+    expect(isVNode(rendered?.label)).toBe(true)
   })
 })

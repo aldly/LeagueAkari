@@ -5,20 +5,12 @@
 
       <template v-if="summoner">
         <LcuImage class="size-6 shrink-0 rounded" :src="profileIconUri(summoner.profileIconId)" />
-        <StreamerModeMaskedText>
-          <template #masked>
-            <div class="flex min-w-0 items-baseline gap-1">
-              <span class="max-w-40 truncate text-xs font-bold">{{ maskedSummonerName }}</span>
-              <span class="text-la-fg/60 text-[11px]"> #{{ maskedTagLine }} </span>
-            </div>
-          </template>
-          <div class="flex min-w-0 items-baseline gap-1">
-            <span class="max-w-40 truncate text-xs font-bold">{{ summoner.gameName }}</span>
-            <span class="text-la-fg/60 text-[11px]">
-              {{ `#${summoner.tagLine}` }}
-            </span>
-          </div>
-        </StreamerModeMaskedText>
+        <div class="flex min-w-0 items-baseline gap-1">
+          <span class="max-w-40 truncate text-xs font-bold">{{ summoner.gameName }}</span>
+          <span class="text-la-fg/60 text-[11px]">
+            {{ `#${summoner.tagLine}` }}
+          </span>
+        </div>
       </template>
 
       <template v-else>
@@ -33,7 +25,7 @@
       v-model:value="text"
       :placeholder="
         t('playerTags.editModal.placeholder', {
-          name: masked(displayName, t('summoner', { ns: 'common' }))
+          name: displayName
         })
       "
       type="textarea"
@@ -78,9 +70,7 @@
 
 <script setup lang="ts">
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
-import StreamerModeMaskedText from '@renderer-shared/components/StreamerModeMaskedText.vue'
 import { useComponentName } from '@renderer-shared/composables/useComponentName'
-import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
@@ -126,8 +116,6 @@ const log = useInstance(LoggerRenderer)
 const componentName = useComponentName()
 const message = useMessage()
 
-const { masked, summonerName: streamerSummonerName } = useStreamerModeMaskedText()
-
 const displayName = computed(() => {
   if (!props.summoner) {
     return t('summoner', { ns: 'common' })
@@ -135,13 +123,6 @@ const displayName = computed(() => {
 
   return `${props.summoner.gameName} #${props.summoner.tagLine}`
 })
-
-const maskedSummonerName = computed(() => {
-  const seed = props.summoner?.gameName || props.summoner?.puuid || props.puuid
-  return streamerSummonerName(seed, 0)
-})
-
-const maskedTagLine = computed(() => masked(props.summoner?.tagLine || '', '#####'))
 
 const isReady = computed(() => hasLoadedTag.value && !isLoadingTag.value && !isSaving.value)
 

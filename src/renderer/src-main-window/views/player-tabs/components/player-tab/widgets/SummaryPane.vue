@@ -184,7 +184,6 @@
             </template>
             <ChampionAnalysisContent
               :analysis="c"
-              :mastery="championMasteryById[c.championId]"
               :collecting="isLoading"
               :on-collect-matches="() => collectChampionMatches(c.championId)"
             />
@@ -210,7 +209,6 @@ import {
   createInitParamCollectFilterState,
   createInitParamCollectSettings
 } from '../data/match-history-init-param-collect'
-import { useChampionMastery } from '../data/champion-mastery'
 import { useMatchHistory } from '../data/match-history'
 import { usePlayerTab } from '../context'
 
@@ -220,7 +218,6 @@ const { t } = useTranslation()
 const ogs = useOngoingGameStore()
 
 const { page, analysis: analysis, collectMatchHistory, isLoading } = useMatchHistory()
-const { championMastery } = useChampionMastery()
 const { puuid, sgpServerId } = usePlayerTab()
 
 const currentStreak = computed(() => {
@@ -280,10 +277,4 @@ const frequentlyUsedChampions = computed(() => {
       return b.winLoss.all.wins - a.winLoss.all.wins
     })
 })
-
-const championMasteryById = computed(() =>
-  Object.fromEntries(
-    (championMastery.value?.masteries ?? []).map((mastery) => [mastery.championId, mastery])
-  )
-)
 </script>

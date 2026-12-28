@@ -47,10 +47,8 @@ if tracing a symptom leads to a different subsystem.
   [LCU and SGP](docs/sgp-data-source.md) for League Servers configuration, token types,
   Tencent cross-region support, endpoint capabilities and proxy or network failures.
   For captured responses and their coverage, see [API fixtures](src/shared/test-fixtures/api/README.md).
-- **Changing OP.GG, QQ101 or GTIMG data** — [Champion data](docs/champion-data.md) for raw
-  responses, adapters, projections, units, rankings, recommendations and empty results.
-  Check [query behavior](docs/champion-data.md#查询与空数据) for patch selection, daily snapshots,
-  Mayhem comparisons and cancellation.
+- **Changing champion or item resources** — [Champion data](docs/champion-data.md) for GTIMG
+  responses, adapters, shared assets, cancellation and missing data.
 - **Reproducing a UI bug or verifying behavior in Electron** — [Debugging](docs/debugging.md)
   for Playwright MCP/CDP attachment, window selection, renderer globals and HMR.
   Use [events and logs](docs/debugging.md#events-and-logs) for LCU subscriptions and runtime

@@ -16,7 +16,6 @@
 </template>
 
 <script setup lang="ts">
-import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
@@ -38,7 +37,6 @@ const playerTabsRenderer = useInstance(PlayerTabsRenderer)
 const appCommon = useAppCommonStore()
 
 const { navigateToTab } = playerTabsRenderer.useNavigateToTab()
-const { summonerName } = useStreamerModeMaskedText()
 
 const contextMenuOffsetY =
   Number.parseInt(
@@ -52,9 +50,8 @@ const showSgpServer = computed(() => {
 })
 
 const tabItems = computed<PlayerTabStripItem[]>(() =>
-  playerTabs.tabs.map((tab, index) => {
+  playerTabs.tabs.map((tab) => {
     const summoner = tab.summoner
-    const masked = appCommon.settings.streamerMode
 
     return {
       id: tab.id,
@@ -65,12 +62,8 @@ const tabItems = computed<PlayerTabStripItem[]>(() =>
         ? sgp.leagueServers.serverNames[appCommon.settings.locale]?.[tab.sgpServerId] ||
           tab.sgpServerId
         : undefined,
-      gameName: summoner
-        ? masked
-          ? summonerName(tab.puuid, index)
-          : summoner.gameName
-        : undefined,
-      tagLine: summoner && !masked ? summoner.tagLine : undefined
+      gameName: summoner?.gameName,
+      tagLine: summoner?.tagLine
     }
   })
 )

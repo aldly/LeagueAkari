@@ -6,7 +6,6 @@ export const useClientInstallationStore = defineStore('shard:client-installation
   const tencentInstallationPath = ref<string | null>(null)
   const weGameExecutablePath = ref<string | null>(null)
   const officialRiotClientExecutablePath = ref<string | null>(null)
-  const detectedLiveStreamingClients = shallowRef<string[]>([])
 
   const tclsExecutablePath = ref<string | null>(null)
   const weGameLauncherExecutablePath = ref<string | null>(null)
@@ -17,7 +16,6 @@ export const useClientInstallationStore = defineStore('shard:client-installation
     weGameExecutablePath,
     officialRiotClientExecutablePath,
     tclsExecutablePath,
-    weGameLauncherExecutablePath,
-    detectedLiveStreamingClients
+    weGameLauncherExecutablePath
   }
 })

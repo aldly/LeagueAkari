@@ -8,13 +8,6 @@
     <!-- app name -->
     <div class="text-la-fg/90 relative mb-1 font-['Comfortaa',sans-serif] text-2xl">
       {{ t('appName', { ns: 'common' }) }}
-
-      <span
-        v-if="showNewVersionBadge"
-        class="bg-akari-500 absolute top-0 right-0 translate-x-[120%] -translate-y-1/6 cursor-pointer rounded px-1 py-px text-xs text-white transition-opacity hover:opacity-80"
-        @click.stop="handleShowUpdateModal"
-        >{{ t('startup.launcher.newVersionAvailable') }}</span
-      >
     </div>
 
     <!-- version -->
@@ -52,7 +45,7 @@
       <template v-if="!lcs.isConnected">
         <!-- other clients -->
         <div
-          v-for="(client, index) of otherClients"
+          v-for="client of otherClients"
           :key="client.pid"
           class="hover:bg-la-tint/10 flex cursor-pointer items-center gap-4 rounded p-2 transition-colors not-last:mb-2"
           @click="handleConnect(client)"
@@ -72,9 +65,7 @@
                   })
                 }}
               </span>
-              <span class="text-la-fg/80 text-xs font-bold">{{
-                otherClientName(client, index)
-              }}</span>
+              <span class="text-la-fg/80 text-xs font-bold">{{ otherClientName(client) }}</span>
             </div>
             <span class="text-la-fg/40 text-xs">{{ otherClientTagLine(client) }}</span>
           </div>
@@ -120,7 +111,6 @@ import riotClient from '@renderer-shared/assets/ico/riotclient.ico'
 import weGameIco from '@renderer-shared/assets/ico/wegame.ico'
 import AkariLogo from '@renderer-shared/assets/icon/AkariLogo.vue'
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
-import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { ClientInstallationRenderer } from '@renderer-shared/shards/client-installation'
@@ -129,7 +119,6 @@ import { LeagueClientRenderer } from '@renderer-shared/shards/league-client'
 import { useLeagueClientUxStore } from '@renderer-shared/shards/league-client-ux/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { profileIconUri } from '@renderer-shared/shards/league-client/game-data-assets'
-import { useSelfUpdateStore } from '@renderer-shared/shards/self-update/store'
 import { useSgpStore } from '@renderer-shared/shards/sgp/store'
 import { UxCommandLine } from '@shared/shards/league-client-ux'
 import { getSgpServerId } from '@shared/utils/sgp'
@@ -140,7 +129,6 @@ import { computed } from 'vue'
 
 import { useLeagueClientPeekStore } from '@main-window/shards/league-client-peek/store'
 import { PlayerTabsRenderer } from '@main-window/shards/player-tabs'
-import { SimpleNotificationsRenderer } from '@main-window/shards/simple-notifications'
 
 const { t } = useTranslation()
 
@@ -151,34 +139,13 @@ const lcuxs = useLeagueClientUxStore()
 const lcps = useLeagueClientPeekStore()
 const sgps = useSgpStore()
 
-const sus = useSelfUpdateStore()
-
 const lc = useInstance(LeagueClientRenderer)
 const ci = useInstance(ClientInstallationRenderer)
 const pt = useInstance(PlayerTabsRenderer)
-const sn = useInstance(SimpleNotificationsRenderer)
 
 const message = useMessage()
-const { masked, summonerName: streamerSummonerName } = useStreamerModeMaskedText()
 
 const { navigateToTabByPuuid } = pt.useNavigateToTab()
-
-const showNewVersionBadge = computed(() => {
-  const release = sus.releaseInfo
-  if (!release?.isNew || !release.isUpdateSupported) {
-    return false
-  }
-
-  if (sus.settings.ignoreVersion === release.version) {
-    return false
-  }
-
-  return true
-})
-
-const handleShowUpdateModal = () => {
-  sn.showNewReleaseModal()
-}
 
 const handleOpenSelfTab = () => {
   if (lcs.summoner.me) {
@@ -241,16 +208,15 @@ const otherClients = computed(() => {
   return lcuxs.launchedClients.filter((c) => c.pid !== lcs.auth?.pid)
 })
 
-const otherClientName = (client: UxCommandLine, index: number) => {
+const otherClientName = (client: UxCommandLine) => {
   const summoner = lcps.connectableClientExtraInfo[client.pid]?.summoner
   const name = summoner?.gameName || summoner?.displayName || '—'
-  const seed = summoner?.gameName || summoner?.puuid || String(client.pid)
-  return masked(name, () => streamerSummonerName(seed, index))
+  return name
 }
 
 const otherClientTagLine = (client: UxCommandLine) => {
   const summoner = lcps.connectableClientExtraInfo[client.pid]?.summoner
-  return masked(summoner ? `#${summoner.tagLine}` : '—', '#####')
+  return summoner ? `#${summoner.tagLine}` : '—'
 }
 
 const handleConnect = (cmd: UxCommandLine) => {

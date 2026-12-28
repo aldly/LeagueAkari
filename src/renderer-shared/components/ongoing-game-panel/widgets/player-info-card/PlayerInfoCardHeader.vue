@@ -40,11 +40,9 @@
                         ? premadeColors[premadeTeamId]?.foregroundColor
                         : undefined
                     }"
-                    >{{ masked(summonerName, championName) }}</span
+                    >{{ summonerName }}</span
                   >
-                  <span v-if="!ongoingGame.streamerMode" class="text-la-fg/60 ml-1 text-xs"
-                    >#{{ summoner?.tagLine || '—' }}</span
-                  >
+                  <span class="text-la-fg/60 ml-1 text-xs">#{{ summoner?.tagLine || '—' }}</span>
                 </template>
                 <NSkeleton v-else :sharp="false" text :height="22" :width="112" />
               </div>
@@ -142,7 +140,6 @@ import { PlayerTagEditPanel } from '@renderer-shared/components/player-tag-edit'
 import RankedTable from '@renderer-shared/components/RankedTable.vue'
 import PositionIcon from '@renderer-shared/components/icons/position-icons/PositionIcon.vue'
 import ChampionIcon from '@renderer-shared/components/widgets/ChampionIcon.vue'
-import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useAkariResourceProvider } from '@renderer-shared/providers/akari-resource'
 import { Edit20Filled } from '@vicons/fluent'
 import { MoreVertFilled as MoreVertFilledIcon } from '@vicons/material'
@@ -163,14 +160,8 @@ const { puuid } = defineProps<{
 }>()
 
 const { t } = useTranslation()
-const { masked } = useStreamerModeMaskedText()
 
-const {
-  ongoingGame,
-  mergedPremadeTeams,
-  navigateToSummonerByPuuid,
-  isStandaloneOngoingGameWindow
-} = useOngoingGamePanel()
+const { ongoingGame, mergedPremadeTeams, navigateToSummonerByPuuid } = useOngoingGamePanel()
 const resources = useAkariResourceProvider()
 
 const summoner = computed(() => ongoingGame.value.summoner[puuid])
@@ -208,15 +199,11 @@ const currentPositionName = computed(() => {
 })
 
 const canEditTag = computed(
-  () =>
-    !isStandaloneOngoingGameWindow.value &&
-    !!ongoingGame.value.selfPuuid &&
-    puuid !== ongoingGame.value.selfPuuid
+  () => !!ongoingGame.value.selfPuuid && puuid !== ongoingGame.value.selfPuuid
 )
 
 const playerActionKeys = computed(() =>
   getPlayerInfoCardActionKeys({
-    isStandaloneOngoingGameWindow: isStandaloneOngoingGameWindow.value,
     canEditTag: canEditTag.value,
     canCollectByChampion: hasCurrentChampion.value,
     canCollectByPosition: hasCurrentPosition.value

@@ -17,12 +17,25 @@
 Each window has a separate HTML entry, Vue app, Pinia instance and shard manager. A shard registered
 in one window is unavailable in the others unless they also register it.
 
-| Window       | Responsibilities                                            | Entry                                                      | Shard registration                                                |
-| ------------ | ----------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------- |
-| Main         | Player lookup, automation, toolkit, settings and Vue Router | [main.ts](../src/renderer/src-main-window/main.ts)         | [shards](../src/renderer/src-main-window/shards/index.ts)         |
-| Secondary    | Current activity, champion select and champion data         | [main.ts](../src/renderer/src-secondary-window/main.ts)    | [shards](../src/renderer/src-secondary-window/shards/index.ts)    |
-| Ongoing game | In-game player and match information                        | [main.ts](../src/renderer/src-ongoing-game-window/main.ts) | [shards](../src/renderer/src-ongoing-game-window/shards/index.ts) |
-| CD timer     | Floating cooldown tracker                                   | [main.ts](../src/renderer/src-cd-timer-window/main.ts)     | [shards](../src/renderer/src-cd-timer-window/shards/index.ts)     |
+| Window          | Responsibilities                                              | Entry                                                   | Shard registration                                             |
+| --------------- | ------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------- |
+| Main            | Player lookup, match analysis, automation, tools and settings | [main.ts](../src/renderer/src-main-window/main.ts)      | [shards](../src/renderer/src-main-window/shards/index.ts)      |
+| Secondary       | Activity, matchmaking and champion select controls            | [main.ts](../src/renderer/src-secondary-window/main.ts) | [shards](../src/renderer/src-secondary-window/shards/index.ts) |
+| Hextech overlay | In-game cards, scoreboard, shop and handbook on Windows       | [main.ts](../src/renderer/src-hextech-overlay/main.ts)  | [shards](../src/renderer/src-hextech-overlay/shards/index.ts)  |
+
+The [Hextech shard](../src/main/shards/hextech/) owns the live match, personal builds and data refresh.
+Its [overlay](../src/main/shards/window-manager/hextech-overlay/window.ts) uses two non-activating
+windows with the same entry and partition. The surface draws passive content and plays cues.
+The controls renderer publishes normalized hit regions for its visible buttons and panels.
+The main process converts these to a native window shape. Hide that window when no controls
+are present because an empty shape would restore a full rectangular window. Both windows
+follow the foreground game and close together at the end of the match.
+The controls window activates enabled buttons on primary press, since the game can take
+the release. The observer can also report a press on that exact window. Main checks the
+match generation, window and hit region before sending `control-press` to that renderer.
+The renderer pairs the two reports once and resolves the target against its current DOM.
+The main window preview and live overlay use the same [scene](../src/renderer-shared/components/hextech/OverlayScene.vue)
+and [guide rules](../src/shared/shards/hextech/). Preview commands only change the simulated match.
 
 A new window needs an HTML entry and app in [src/renderer](../src/renderer/), an input and aliases in
 [electron.vite.config.ts](../electron.vite.config.ts), matching paths in [tsconfig.web.json](../tsconfig.web.json)

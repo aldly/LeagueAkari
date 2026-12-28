@@ -17,41 +17,25 @@
 
             <div class="mr-3 flex w-0 flex-1 flex-col justify-center gap-1">
               <NEllipsis v-if="lcs.summoner.me" class="w-full">
-                <StreamerModeMaskedText>
-                  <template #masked>
-                    <span class="text-la-fg text-sm font-bold">
-                      {{ t('summoner', { ns: 'common' }) }}
-                    </span>
-                  </template>
-
-                  <span class="text-la-fg text-sm font-bold">
-                    {{ lcs.summoner.me.gameName }}
-                  </span>
-                  <span class="text-la-fg/70 dark:text-la-fg/90 ml-1 text-xs">
-                    #{{ lcs.summoner.me.tagLine }}
-                  </span>
-                </StreamerModeMaskedText>
+                <span class="text-la-fg text-sm font-bold">
+                  {{ lcs.summoner.me.gameName }}
+                </span>
+                <span class="text-la-fg/70 dark:text-la-fg/90 ml-1 text-xs">
+                  #{{ lcs.summoner.me.tagLine }}
+                </span>
               </NEllipsis>
 
               <div v-else class="text-la-fg/60 dark:text-la-fg/85 text-xs italic">
                 {{ $t('leagueClient.connection.noData') }}
               </div>
 
-              <StreamerModeMaskedText>
-                <template #masked>
-                  <div class="text-la-fg/60 dark:text-la-fg/85 text-[10px]">
-                    {{ t('region', { ns: 'common' }) }}
-                  </div>
-                </template>
-
-                <div class="text-la-fg/60 dark:text-la-fg/85 text-[10px]">
-                  {{
-                    sgps.leagueServers.serverNames[as.settings.locale]?.[
-                      sgps.availability.sgpServerId
-                    ] || sgps.availability.sgpServerId
-                  }}
-                </div>
-              </StreamerModeMaskedText>
+              <div class="text-la-fg/60 dark:text-la-fg/85 text-[10px]">
+                {{
+                  sgps.leagueServers.serverNames[as.settings.locale]?.[
+                    sgps.availability.sgpServerId
+                  ] || sgps.availability.sgpServerId
+                }}
+              </div>
             </div>
           </div>
 
@@ -132,20 +116,12 @@
 
               <div class="mr-3 flex w-0 flex-1 flex-col justify-center gap-1">
                 <NEllipsis v-if="clientExtraInfo[cmd.pid]" class="w-full">
-                  <StreamerModeMaskedText>
-                    <template #masked>
-                      <span class="text-la-fg text-sm font-bold">
-                        {{ t('summoner', { ns: 'common' }) }}
-                      </span>
-                    </template>
-
-                    <span class="text-la-fg text-sm font-bold">
-                      {{ clientExtraInfo[cmd.pid].summoner.gameName }}
-                    </span>
-                    <span class="text-la-fg/70 dark:text-la-fg/90 ml-1 text-xs">
-                      #{{ clientExtraInfo[cmd.pid].summoner.tagLine }}
-                    </span>
-                  </StreamerModeMaskedText>
+                  <span class="text-la-fg text-sm font-bold">
+                    {{ clientExtraInfo[cmd.pid].summoner.gameName }}
+                  </span>
+                  <span class="text-la-fg/70 dark:text-la-fg/90 ml-1 text-xs">
+                    #{{ clientExtraInfo[cmd.pid].summoner.tagLine }}
+                  </span>
                 </NEllipsis>
 
                 <div v-else class="text-la-fg/60 dark:text-la-fg/85 text-xs italic">
@@ -191,7 +167,6 @@
 
 <script setup lang="tsx">
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
-import StreamerModeMaskedText from '@renderer-shared/components/StreamerModeMaskedText.vue'
 import { useComponentName } from '@renderer-shared/composables/useComponentName'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'

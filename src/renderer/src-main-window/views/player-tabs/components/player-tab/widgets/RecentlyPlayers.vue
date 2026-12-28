@@ -8,7 +8,7 @@
     "
   >
     <div class="flex flex-col gap-1.5 p-3">
-      <div class="flex items-center gap-1.5" v-for="(p, index) of players" :key="p.targetPuuid">
+      <div class="flex items-center gap-1.5" v-for="p of players" :key="p.targetPuuid">
         <LcuImage
           class="size-4.5 shrink-0 rounded-sm"
           :src="profileIconUri(p.targetProfileIconId)"
@@ -19,25 +19,16 @@
           @mouseup.prevent="(event) => handleMouseUp(event, p.targetPuuid)"
           @mousedown="handleMouseDown"
         >
-          <StreamerModeMaskedText>
-            <template #masked>
-              <span
-                class="text-la-fg/95 dark:text-la-fg truncate text-xs transition-all group-hover:brightness-125"
-              >
-                {{ maskedSummonerName(p.targetPuuid, index) }}
-              </span>
-            </template>
-            <span
-              class="text-la-fg/95 dark:text-la-fg truncate text-xs transition-all group-hover:brightness-125"
-            >
-              {{ p.targetGameName }}
-            </span>
-            <span
-              class="text-la-fg/60 ml-0.5 shrink-0 text-[11px] transition-all group-hover:brightness-125"
-            >
-              #{{ p.targetTagLine }}
-            </span>
-          </StreamerModeMaskedText>
+          <span
+            class="text-la-fg/95 dark:text-la-fg truncate text-xs transition-all group-hover:brightness-125"
+          >
+            {{ p.targetGameName }}
+          </span>
+          <span
+            class="text-la-fg/60 ml-0.5 shrink-0 text-[11px] transition-all group-hover:brightness-125"
+          >
+            #{{ p.targetTagLine }}
+          </span>
         </div>
         <span class="text-la-fg/60 ml-auto shrink-0 text-xs tabular-nums">
           {{ p.win }} {{ t('playerTabs.recentPlayers.win') }} {{ p.lose }}
@@ -51,8 +42,6 @@
 <script setup lang="ts">
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
 import SettingsSection from '@renderer-shared/components/settings-navigation/SettingsSection.vue'
-import StreamerModeMaskedText from '@renderer-shared/components/StreamerModeMaskedText.vue'
-import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { profileIconUri } from '@renderer-shared/shards/league-client/game-data-assets'
 import { useTranslation } from 'i18next-vue'
 import { computed } from 'vue'
@@ -70,7 +59,6 @@ const { t } = useTranslation()
 
 const { navigateToSummonerByPuuid } = usePlayerTab()
 const { relationship } = useMatchHistory()
-const { summonerName: maskedSummonerName } = useStreamerModeMaskedText()
 
 const players = computed(() => {
   const isOpponent = props.side === 'enemy'

@@ -1,5 +1,4 @@
 import { useInstance } from '@renderer-shared/shards'
-import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { OngoingGameRenderer } from '@renderer-shared/shards/ongoing-game'
 import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
@@ -7,7 +6,6 @@ import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
 import type { OngoingGameProviderValue } from './types'
 
 export function createAkariOngoingGameProvider(): OngoingGameProviderValue {
-  const appCommon = useAppCommonStore()
   const leagueClient = useLeagueClientStore()
   const ongoingGame = useOngoingGameStore()
   const ongoingGameRenderer = useInstance(OngoingGameRenderer)
@@ -43,9 +41,6 @@ export function createAkariOngoingGameProvider(): OngoingGameProviderValue {
     get rankedStats() {
       return ongoingGame.rankedStats
     },
-    get championMastery() {
-      return ongoingGame.championMastery
-    },
     get savedInfo() {
       return ongoingGame.savedInfo
     },
@@ -69,9 +64,6 @@ export function createAkariOngoingGameProvider(): OngoingGameProviderValue {
     },
     get isSpectating() {
       return Boolean(leagueClient.champSelect.session?.isSpectating)
-    },
-    get streamerMode() {
-      return appCommon.settings.streamerMode
     },
     get selfPuuid() {
       return leagueClient.summoner.me?.puuid ?? null

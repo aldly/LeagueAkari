@@ -116,164 +116,6 @@
       </SettingsSection>
 
       <SettingsSection
-        setting-id="app.self-update"
-        :title="t('settings.app.selfUpdate.title')"
-        :footer="
-          sus.isUpdateSupportedOnCurrentPlatform
-            ? undefined
-            : t('settings.app.selfUpdate.temporarilyUnsupported')
-        "
-      >
-        <SettingsRow
-          setting-id="app.self-update.auto-check"
-          :label="t('settings.app.selfUpdate.autoCheckUpdates.label')"
-          :label-description="t('settings.app.selfUpdate.autoCheckUpdates.description')"
-          :label-width="400"
-          :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-        >
-          <NSwitch
-            size="small"
-            :value="sus.settings.autoCheckUpdates"
-            :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-            @update:value="(val: boolean) => su.setAutoCheckUpdates(val)"
-          />
-        </SettingsRow>
-        <SettingsRow
-          setting-id="app.self-update.auto-download"
-          :label="t('settings.app.selfUpdate.autoDownloadUpdates.label')"
-          :label-description="t('settings.app.selfUpdate.autoDownloadUpdates.description')"
-          :label-width="400"
-          :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-        >
-          <NSwitch
-            size="small"
-            :value="sus.settings.autoDownloadUpdates"
-            :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-            @update:value="(val: boolean) => su.setAutoDownloadUpdates(val)"
-          />
-        </SettingsRow>
-        <SettingsRow
-          setting-id="app.self-update.check"
-          :label="t('settings.app.selfUpdate.checkUpdates')"
-          :label-width="400"
-          :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-        >
-          <NFlex align="center" class="max-w-full justify-end">
-            <NButton
-              size="small"
-              :loading="sus.isCheckingUpdates"
-              :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-              secondary
-              type="primary"
-              @click="() => handleCheckUpdates()"
-              >{{ t('settings.app.selfUpdate.checkUpdates') }}</NButton
-            >
-            <NButton
-              size="small"
-              v-if="sus.releaseInfo"
-              :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-              secondary
-              @click="() => handleShowUpdateModal()"
-            >
-              <template v-if="sus.releaseInfo.isNew">
-                {{ t('settings.app.selfUpdate.newRelease') }}
-              </template>
-              <template v-else>
-                {{ t('settings.app.selfUpdate.currentRelease') }}
-              </template>
-            </NButton>
-            <NButton
-              size="small"
-              v-if="sus.releaseInfo?.isNew && sus.releaseInfo.isUpdateSupported"
-              :disabled="!sus.isUpdateSupportedOnCurrentPlatform || sus.updateProgressInfo !== null"
-              secondary
-              @click="() => su.startUpdate()"
-            >
-              {{ t('settings.app.selfUpdate.downloadRelease') }}
-            </NButton>
-            <NButton
-              size="small"
-              v-if="sus.updateProgressInfo"
-              :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-              secondary
-              type="warning"
-              @click="() => su.cancelUpdate()"
-            >
-              {{ t('settings.app.selfUpdate.cancelUpdate') }}
-            </NButton>
-          </NFlex>
-        </SettingsRow>
-        <SettingsRow
-          v-if="sus.updateProgressInfo"
-          :label="t('settings.app.selfUpdate.updateProgress.label')"
-          :label-description="t('settings.app.selfUpdate.updateProgress.description')"
-          :label-width="400"
-          align="start"
-          :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-        >
-          <NSteps
-            class="w-full"
-            :vertical="lessThan1024px"
-            size="small"
-            :current="processStatus.current"
-            :status="processStatus.status"
-          >
-            <NStep>
-              <template #title>
-                <span class="step-title">{{
-                  t('settings.app.selfUpdate.updateProgress.downloading')
-                }}</span>
-              </template>
-              <div class="step-description">
-                {{
-                  t('settings.app.selfUpdate.updateProgress.finished', {
-                    progress: (sus.updateProgressInfo.downloadingProgress * 100).toFixed()
-                  })
-                }}
-              </div>
-              <div class="step-description" v-if="sus.updateProgressInfo.phase === 'downloading'">
-                {{
-                  t('settings.app.selfUpdate.updateProgress.remain', {
-                    time: formatSeconds(sus.updateProgressInfo.downloadTimeLeft, 1)
-                  })
-                }}
-              </div>
-              <div
-                class="step-description"
-                v-if="sus.updateProgressInfo.phase === 'download-failed'"
-              >
-                {{ t('settings.app.selfUpdate.updateProgress.downloadFailed') }}
-              </div>
-            </NStep>
-            <NStep>
-              <template #title>
-                <span class="step-title">{{
-                  t('settings.app.selfUpdate.updateProgress.waitingForRestart')
-                }}</span>
-              </template>
-              <div class="step-description">
-                {{ t('settings.app.selfUpdate.updateProgress.waitingForRestartDescription') }}
-              </div>
-            </NStep>
-          </NSteps>
-        </SettingsRow>
-        <SettingsRow
-          :label="t('settings.app.selfUpdate.updateDir.label')"
-          :label-description="t('settings.app.selfUpdate.updateDir.description')"
-          :label-width="400"
-          v-if="processStatus.current === 1 && processStatus.status !== 'error'"
-          :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-        >
-          <NButton
-            size="small"
-            secondary
-            :disabled="!sus.isUpdateSupportedOnCurrentPlatform"
-            @click="() => su.openNewUpdatesDir()"
-            >{{ t('settings.app.selfUpdate.updateDir.open') }}</NButton
-          >
-        </SettingsRow>
-      </SettingsSection>
-      <SettingsSection
         setting-id="app.main-window-ui"
         :title="t('settings.app.mainWindowUi.title')"
       >
@@ -393,55 +235,6 @@
           </NButton>
         </SettingsRow>
       </SettingsSection>
-      <SettingsSection setting-id="app.http-proxy" :title="t('settings.app.httpProxy.title')">
-        <SettingsRow
-          setting-id="app.misc.http-proxy.strategy"
-          :label="t('settings.app.httpProxy.strategy.label')"
-          :label-description="t('settings.app.httpProxy.strategy.description')"
-          :label-width="400"
-        >
-          <NSelect
-            :options="httpProxyStrategies"
-            class="w-40!"
-            size="small"
-            :value="networkStore.settings.httpProxy.strategy"
-            @update:value="(val) => updateHttpProxySettings({ strategy: val })"
-          />
-        </SettingsRow>
-        <NCollapseTransition :show="networkStore.settings.httpProxy.strategy === 'fixed-servers'">
-          <SettingsRow
-            setting-id="app.misc.http-proxy.host"
-            :label="t('settings.app.httpProxy.host.label')"
-            :label-description="t('settings.app.httpProxy.host.description')"
-            :label-width="400"
-          >
-            <NInput
-              :value="networkStore.settings.httpProxy.host"
-              class="w-40!"
-              size="small"
-              placeholder="Host"
-              :status="networkStore.settings.httpProxy.host.trim() ? 'success' : 'warning'"
-              @update:value="(val) => updateHttpProxySettings({ host: val })"
-            />
-          </SettingsRow>
-          <SettingsRow
-            setting-id="app.misc.http-proxy.port"
-            :label="t('settings.app.httpProxy.port.label')"
-            :label-description="t('settings.app.httpProxy.port.description')"
-            :label-width="400"
-          >
-            <NInputNumber
-              :show-button="false"
-              :min="1"
-              :max="65535"
-              :value="networkStore.settings.httpProxy.port"
-              class="w-40!"
-              size="small"
-              @update:value="(val) => updateHttpProxySettings({ port: val || 1 })"
-            />
-          </SettingsRow>
-        </NCollapseTransition>
-      </SettingsSection>
       <SettingsSection setting-id="app.misc" :title="t('settings.app.misc.title')">
         <SettingsRow
           setting-id="app.misc.log-level"
@@ -497,11 +290,6 @@ import { useLeagueClientUxStore } from '@renderer-shared/shards/league-client-ux
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { LoggerRenderer } from '@renderer-shared/shards/logger'
 import { useLoggerStore } from '@renderer-shared/shards/logger/store'
-import { NetworkRenderer } from '@renderer-shared/shards/network'
-import { useNetworkStore } from '@renderer-shared/shards/network/store'
-import type { HttpProxySetting } from '@shared/shards/network'
-import { SelfUpdateRenderer } from '@renderer-shared/shards/self-update'
-import { useSelfUpdateStore } from '@renderer-shared/shards/self-update/store'
 import { useSgpStore } from '@renderer-shared/shards/sgp/store'
 import { WindowManagerRenderer } from '@renderer-shared/shards/window-manager'
 import {
@@ -509,27 +297,21 @@ import {
   useWindowManagerStore
 } from '@renderer-shared/shards/window-manager/store'
 import ThemePicker from '@main-window/components/theme-picker/ThemePicker.vue'
-import { formatSeconds } from '@shared/utils/format'
-import { useMediaQuery } from '@vueuse/core'
 import { useTranslation } from 'i18next-vue'
 import {
   NButton,
   NCollapseTransition,
   NFlex,
   NInput,
-  NInputNumber,
   NPopover,
   NRadio,
   NRadioGroup,
   NScrollbar,
   NSelect,
   NSlider,
-  NStep,
-  NSteps,
   NSwitch,
   NTooltip,
-  useDialog,
-  useMessage
+  useDialog
 } from 'naive-ui'
 import { computed } from 'vue'
 
@@ -537,7 +319,6 @@ import {
   MainWindowUiRenderer,
   type MainWindowBackgroundMode
 } from '@main-window/shards/main-window-ui'
-import { SimpleNotificationsRenderer } from '@main-window/shards/simple-notifications'
 
 import { APP_SETTINGS_NAVIGATION_STEP_KEY, type AppSettingsNavigationPayload } from './navigation'
 
@@ -545,34 +326,23 @@ const { t } = useTranslation()
 
 const lcus = useLeagueClientUxStore()
 const lcs = useLeagueClientStore()
-const sus = useSelfUpdateStore()
 const sgps = useSgpStore()
 const wms = useWindowManagerStore()
 const as = useAppCommonStore()
-const networkStore = useNetworkStore()
 const mws = useMainWindowStore()
 const ls = useLoggerStore()
-const su = useInstance(SelfUpdateRenderer)
 const wm = useInstance(WindowManagerRenderer)
 const mui = useInstance(MainWindowUiRenderer)
 const app = useInstance(AppCommonRenderer)
-const network = useInstance(NetworkRenderer)
 const lcu = useInstance(LeagueClientUxRenderer)
 const lc = useInstance(LeagueClientRenderer)
 const lg = useInstance(LoggerRenderer)
-const sn = useInstance(SimpleNotificationsRenderer)
 
 useAkariNavigationStep<AppSettingsNavigationPayload>({
   key: APP_SETTINGS_NAVIGATION_STEP_KEY,
   activate: (payload) => {
     if (payload === 'windows-only' && !as.isWindows) {
       return { status: 'unavailable', reason: 'windows-only-setting' }
-    }
-    if (
-      payload === 'forced-http-proxy' &&
-      networkStore.settings.httpProxy.strategy !== 'fixed-servers'
-    ) {
-      return { status: 'unavailable', reason: 'http-proxy-fields-hidden' }
     }
 
     return undefined
@@ -666,87 +436,11 @@ const handleUninstallApp = () => {
     negativeText: t('settings.app.misc.uninstallApp.negativeText'),
     onPositiveClick: async () => {
       if (!import.meta.env.DEV) {
-        await su.uninstallApp()
+        await app.uninstallApp()
       }
     }
   })
 }
-
-const httpProxyStrategies = computed(() => {
-  return [
-    {
-      label: t('settings.app.httpProxy.strategy.options.system'),
-      value: 'system'
-    },
-    {
-      label: t('settings.app.httpProxy.strategy.options.direct'),
-      value: 'direct'
-    },
-    {
-      label: t('settings.app.httpProxy.strategy.options.fixed-servers'),
-      value: 'fixed-servers'
-    }
-  ]
-})
-
-const updateHttpProxySettings = (obj: Partial<HttpProxySetting>) => {
-  network.setHttpProxy({ ...networkStore.settings.httpProxy, ...obj })
-}
-
-const message = useMessage()
-
-const handleCheckUpdates = async () => {
-  const { result, reason } = await su.checkUpdates()
-  switch (result) {
-    case 'no-updates':
-      message.success(() => t('settings.app.selfUpdate.checkUpdatesResult.no-updates'))
-      break
-    case 'new-updates':
-      message.success(() => t('settings.app.selfUpdate.checkUpdatesResult.new-updates'))
-      break
-    case 'failed':
-      message.warning(() => t('settings.app.selfUpdate.checkUpdatesResult.failed', { reason }))
-      break
-  }
-}
-
-const handleShowUpdateModal = () => {
-  sn.showNewReleaseModal()
-}
-
-const processStatus = computed(() => {
-  if (!sus.updateProgressInfo) {
-    return {
-      current: 0,
-      status: 'wait' as const
-    }
-  }
-
-  switch (sus.updateProgressInfo.phase) {
-    case 'downloading':
-      return {
-        current: 1,
-        status: 'process' as const
-      }
-    case 'download-failed':
-      return {
-        current: 1,
-        status: 'error' as const
-      }
-    case 'waiting-for-restart':
-      return {
-        current: 2,
-        status: 'process' as const
-      }
-    default:
-      return {
-        current: 0,
-        status: 'wait' as const
-      }
-  }
-})
-
-const lessThan1024px = useMediaQuery('(max-width: 1024px)')
 </script>
 
 <style scoped>
@@ -755,14 +449,6 @@ const lessThan1024px = useMediaQuery('(max-width: 1024px)')
 @layer components {
   .hover-text {
     @apply text-la-fg/60 hover:text-la-fg cursor-pointer text-xs transition-[color] duration-300;
-  }
-
-  .step-title {
-    @apply text-xs;
-  }
-
-  .step-description {
-    @apply text-[11px];
   }
 }
 </style>

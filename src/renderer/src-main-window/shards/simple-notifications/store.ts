@@ -7,7 +7,6 @@ export const useSimpleNotificationsStore = defineStore(
     // need globally shared
     const showNoticeModal = ref(false)
     const noticeSummary = ref<string | null>(null)
-    const showNewReleaseModal = ref(false)
     const showDeclarationModal = ref(false)
 
     const lastNoticeRevision = ref<string | null>(null)
@@ -15,7 +14,6 @@ export const useSimpleNotificationsStore = defineStore(
     return {
       showNoticeModal,
       noticeSummary,
-      showNewReleaseModal,
       showDeclarationModal,
       lastNoticeRevision
     }

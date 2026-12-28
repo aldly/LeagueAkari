@@ -11,8 +11,6 @@ export class TrayStateWatcher {
 
   watch() {
     this._watchSecondaryWindow()
-    this._watchOngoingGameWindow()
-    this._watchCdTimerWindow()
     this._watchLocale()
   }
 
@@ -34,41 +32,6 @@ export class TrayStateWatcher {
         }
       },
       { fireImmediately: true, equals: compareShallow }
-    )
-  }
-
-  private _watchOngoingGameWindow() {
-    const { mobxUtils, windowManager } = this.context
-
-    mobxUtils.reaction(
-      () => [
-        windowManager.ongoingGameWindow.settings.enabled,
-        windowManager.ongoingGameWindow.state.ready
-      ],
-      ([enabled, ready]) => {
-        if (enabled && ready) {
-          this.menuController.ongoingGameWindowDevTrayItem.enabled = true
-        } else {
-          this.menuController.ongoingGameWindowDevTrayItem.enabled = false
-        }
-      },
-      { fireImmediately: true, equals: compareShallow }
-    )
-  }
-
-  private _watchCdTimerWindow() {
-    const { mobxUtils, windowManager } = this.context
-
-    mobxUtils.reaction(
-      () => [windowManager.cdTimerWindow.settings.enabled, windowManager.cdTimerWindow.state.ready],
-      ([enabled, ready]) => {
-        if (enabled && ready) {
-          this.menuController.cdTimerWindowDevTrayItem.enabled = true
-        } else {
-          this.menuController.cdTimerWindowDevTrayItem.enabled = false
-        }
-      },
-      { fireImmediately: true }
     )
   }
 

@@ -15,8 +15,6 @@ export default defineConfig({
     alias: {
       '@main-window': resolve('src/renderer/src-main-window'),
       '@secondary-window': resolve('src/renderer/src-secondary-window'),
-      '@ongoing-game-window': resolve('src/renderer/src-ongoing-game-window'),
-      '@cd-timer-window': resolve('src/renderer/src-cd-timer-window'),
       '@shared': resolve('src/shared'),
       '@renderer-shared': resolve('src/renderer-shared'),
       '@main': resolve('src/main')

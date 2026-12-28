@@ -92,31 +92,6 @@ export class AkariMainWindow extends BaseAkariWindow<MainWindowState, MainWindow
       },
       { fireImmediately: true, equals: compareShallow }
     )
-
-    this._mobxUtils.reaction(
-      () => this._context.selfUpdate.state.updateProgressInfo,
-      (info) => {
-        if (!this._window) {
-          return
-        }
-
-        if (!info) {
-          this._window.setProgressBar(-1)
-          return
-        }
-
-        switch (info.phase) {
-          case 'downloading':
-            this._window.setProgressBar(info.downloadingProgress)
-            break
-          case 'download-failed':
-            this._window.setProgressBar(info.downloadingProgress, { mode: 'error' })
-            break
-          default:
-            this._window.setProgressBar(-1)
-        }
-      }
-    )
   }
 
   private _applyBackgroundMaterial(material: BackgroundMaterialSetting) {

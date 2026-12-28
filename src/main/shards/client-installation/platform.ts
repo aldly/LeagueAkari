@@ -10,10 +10,6 @@ export function shouldRegisterJumpList(platform: NodeJS.Platform = process.platf
   return platform === 'win32'
 }
 
-export function shouldWatchLiveStreamingClients(platform: NodeJS.Platform = process.platform) {
-  return platform === 'win32'
-}
-
 export function shouldAllowWindowsOnlyLaunch(platform: NodeJS.Platform = process.platform) {
   return platform === 'win32'
 }

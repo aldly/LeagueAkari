@@ -1,34 +1,21 @@
-# 英雄数据
+# 英雄与装备资源
 
 ## 数据边界
 
-[HTTP 封装](../src/shared/http-api-axios-helper/) 负责路径、参数和取消信号，返回原始响应。
-用手写类型描述 [OP.GG](../src/shared/types/opgg/)、[QQ101](../src/shared/types/qq101.ts)
-和 [GTIMG](../src/shared/data-sources/gtimg/responses.ts) 的协议，在关键字段旁注明实测日期。
-上游格式变化时更新类型、转换和样本测试，不引入通用运行时校验、猜字段或丢弃异常行的逻辑。
+战绩、对局和个人配置页面通过[资源提供器](../src/renderer-shared/providers/akari-resource/akari.ts)获取英雄、装备、符文、召唤师技能和强化符文资料。资源提供器按字段选择客户端数据或 GTIMG 补充资源。个人符文及技能配置由[自动配置模块](../src/main/shards/auto-champ-config/)处理。
 
-- [QQ101 数据源](../src/shared/data-sources/qq101/) 调度请求，由 [适配器](../src/shared/data-adapter/qq101/)
-  解开内嵌 JSON、分隔记录和协议编码。按字段换算单位，百分数 `52.16` 转成比例 `0.5216`，
-  已是比例的值保持原样。`Rxxxxx` 等原始字段只在协议层使用。
-- [OP.GG 投影](../src/shared/data-adapter/opgg/projection.ts) 将 JSON 转为展示模型。
-  各模式保留独立类型，OP.GG 详情以 `kind` 区分，QQ101 详情以 `mode` 区分。
-- 页面保留来源给出的加点顺序和长度，不补齐到 18 级。富文本只展示支持的内容，过滤可执行属性。
+[GTIMG 数据源](../src/shared/data-sources/gtimg/)负责请求路径和取消信号，[响应类型](../src/shared/data-sources/gtimg/responses.ts)描述原始字段。[适配器](../src/shared/data-adapter/gtimg/)把列表和目录转换成应用使用的结构。上游格式变化时，一起检查原始类型、转换和样本测试。
 
 ## 查询与空数据
 
-协议约定的空载荷、`NC`（无法比较）和 `255`（汇总分类）有各自的业务含义。
-解码或投影异常进入请求失败状态，允许单独重试。取消或过期的请求不能覆盖其他页面或新查询。
+[主进程](../src/main/shards/extra-assets/asset-refresh-controller.ts)根据远程开关 `extra-assets.gtimg` 管理刷新任务。关闭开关或释放模块时，取消请求与定时器并清空缓存。等待中的请求完成后，先确认任务没有取消再发布数据。
 
-[QQ101 榜单](../src/renderer/src-secondary-window/shards/champion-data/qq101/data-loader.ts) 按模式选取数据。
+主窗口和副窗口通过[状态同步](../src/renderer-shared/shards/extra-assets/state-sync.ts)共用资源。某个目录加载失败时，其他目录仍可用。资源缺失时沿用资源提供器的名称、图标和 ID 回退逻辑。
 
-- 峡谷排位保留所选版本，最新版本无数据时展示空榜。
-- 极地大乱斗按北京时间查询前一日快照，未发布时不向前回溯。
-- 海克斯大乱斗的英雄、强化和装备榜按版本查询。未指定版本且没有缓存的默认版本时，
-  依次探测最近三个版本的英雄榜，选择首个有数据的版本，均为空时使用最新版。
-  上一版排名仅用于比较。拍档榜按筛选条件独立查询。
+## 海克斯大乱斗
 
-OP.GG 和 QQ101 的当前对局标签在选人时优先展示自己的 `championId`，没有正式英雄时跟随
-`championPickIntent`。切换英雄或分路时复用原标签，保留用户当前浏览的页面。
-亮出英雄只用于展示，自动符文等到英雄锁定或由系统分配后才应用。
+[海克斯数据源](../src/main/shards/hextech/data-source.ts)按版本和批次校验 [aramhex-data](https://github.com/czgreat/aramhex-data) 的普通模式统计、GTIMG 英雄目录和强化名称。单英雄持有胜率、全体持有率和 [arammayhem.com](https://arammayhem.com/data/) 的跨英雄选取率分别展示。只有统计范围相同、时间窗不重叠且英雄与强化身份一致时，才展示上期数值。统计组合按单项数据生成，没有整套胜率。
 
-应用推荐时使用来源的首套方案。窗口状态、模式支持、手动接管和任务取消由业务层处理。
+[加载器](../src/main/shards/hextech/data-loader.ts)从 `resources/hextech` 读取内置数据，在 `AkariConfig/hextech-main` 保存校验通过的更新。空闲时每小时检查一次，进入选人或对局时取消。个人套路保存在 Akari 设置库，版本变化时仅过滤展示内容，保留原稿。
+
+[发布流程](../.github/workflows/hextech-data.yml)默认只在手动触发时校验。选择 `publish` 可将公开统计和目录发布至 `hextech-data` 分支，仓库变量 `HEXTECH_PUBLISH=true` 可启用定时发布。客户端的自定义仓库填写可公开读取的 `所有者/仓库名`，留空则直接读取上游。旧版目录不兼容时保留原来的 `latest.json`。发布流程不包含本地攻略、图标文件或用户数据，数据许可与来源见 `revision.json`。

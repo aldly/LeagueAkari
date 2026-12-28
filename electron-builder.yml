@@ -3,6 +3,13 @@ productName: League Akari
 directories:
   buildResources: build
 files:
+  - '!dist{,/**}'
+  - '!backups{,/**}'
+  - '!.akari-dev{,/**}'
+  - '!**/LeagueAkari.db*'
+  - '!**/base-config.json'
+  - '!**/akari-profile.json'
+  - '!**/{AkariConfig,AkariCache}{,/**}'
   - '!**/.vscode/*'
   - '!src{,/**}'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
@@ -21,6 +28,7 @@ files:
   - '!rabi-*'
   - '!feedback-platform{,/**}'
   - '!native{,/**}'
+  - '!scripts/{build-hextech-observer.cjs,hextech-data.mjs,hextech-publication.mjs}'
   - '!**/.venv/**'
   - '!node_modules/electron{,/**}'
   - '!node_modules/**/*.map'
@@ -29,7 +37,7 @@ files:
   - '!node_modules/better-sqlite3/{deps,src}{,/**}'
   - '!node_modules/better-sqlite3/{binding.gyp,*.gypi}'
   - '!node_modules/better-sqlite3/build/Release/{.forge-meta,obj}{,/**}'
-  - '!node_modules/league-akari-native-win32/{build,lib,scripts,node_modules}{,/**}'
+  - '!node_modules/league-akari-native-win32/{build,lib,scripts,node_modules,hextech}{,/**}'
   - '!node_modules/league-akari-native-win32/{binding.gyp,tsconfig.json,*.tsbuildinfo}'
 
 electronLanguages:
@@ -37,12 +45,15 @@ electronLanguages:
   - zh-TW
   - en-US
 
+beforePack: ./scripts/windows-portable.cjs
 afterPack: ./scripts/trim-packaged-app.cjs
 afterSign: ./scripts/macos/ensure-codesign.cjs
 
 asarUnpack:
   - resources/**
+  - out/main/hextech-observer.exe
 win:
+  artifactName: LeagueAkari-Personal-${version}-${arch}.${ext}
   target:
     - 7z
   executableName: LeagueAkari

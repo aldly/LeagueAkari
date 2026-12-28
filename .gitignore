@@ -1,6 +1,12 @@
 node_modules
 dist
 out
+.akari-dev/
+backups/
+LeagueAkari.db*
+AkariConfig/
+AkariCache/
+base-config.json
 storybook-static
 bench-results/
 *.log*

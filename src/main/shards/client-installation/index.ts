@@ -7,8 +7,6 @@ import { MobxUtilsMain } from '../mobx-utils'
 import { ClientInstallationLauncher } from './client-launcher'
 import {
   CLIENT_INSTALLATION_MAIN_NAMESPACE,
-  LIVE_STREAMING_CLIENTS as CLIENT_LIVE_STREAMING_CLIENTS,
-  LIVE_STREAMING_CLIENT_POLL_INTERVAL as CLIENT_LIVE_STREAMING_CLIENT_POLL_INTERVAL,
   TENCENT_INSTALL_DIRNAME as CLIENT_TENCENT_INSTALL_DIRNAME,
   TENCENT_LOL_DIRNAME as CLIENT_TENCENT_LOL_DIRNAME,
   TENCENT_REG_INSTALL_PATH as CLIENT_TENCENT_REG_INSTALL_PATH,
@@ -19,7 +17,6 @@ import {
 import { ClientInstallationDetector } from './installation-detector'
 import { ClientInstallationIpcHandlers } from './ipc-handlers'
 import { ClientInstallationJumpListController } from './jump-list-controller'
-import { LiveStreamingDetector } from './live-streaming-detector'
 import { ClientInstallationState } from './state'
 
 /**
@@ -35,9 +32,6 @@ export class ClientInstallationMain implements IAkariShardInitDispose {
   static readonly TENCENT_LOL_DIRNAME = CLIENT_TENCENT_LOL_DIRNAME
   static readonly WEGAME_DEFAULTICON_PATH = CLIENT_WEGAME_DEFAULTICON_PATH
 
-  static readonly LIVE_STREAMING_CLIENTS = CLIENT_LIVE_STREAMING_CLIENTS
-  static readonly LIVE_STREAMING_CLIENT_POLL_INTERVAL = CLIENT_LIVE_STREAMING_CLIENT_POLL_INTERVAL
-
   public readonly state = new ClientInstallationState()
 
   private readonly _logger: AkariLogger
@@ -46,9 +40,6 @@ export class ClientInstallationMain implements IAkariShardInitDispose {
   private readonly _launcher: ClientInstallationLauncher
   private readonly _ipcHandlers: ClientInstallationIpcHandlers
   private readonly _jumpListController: ClientInstallationJumpListController
-  private readonly _liveStreamingDetector: LiveStreamingDetector
-
-  private _liveStreamingTimer: NodeJS.Timeout | null = null
 
   constructor(
     readonly _loggerFactory: LoggerFactoryMain,
@@ -75,7 +66,6 @@ export class ClientInstallationMain implements IAkariShardInitDispose {
       this._context,
       this._launcher
     )
-    this._liveStreamingDetector = new LiveStreamingDetector(this._context)
   }
 
   async onInit() {
@@ -83,7 +73,6 @@ export class ClientInstallationMain implements IAkariShardInitDispose {
     this._ipcHandlers.register()
     await this._installationDetector.runPlatformDetection()
     this._jumpListController.register()
-    this._liveStreamingTimer = this._liveStreamingDetector.watch()
   }
 
   private _setupState() {
@@ -93,14 +82,7 @@ export class ClientInstallationMain implements IAkariShardInitDispose {
       'weGameExecutablePath',
       'officialRiotClientExecutablePath',
       'tclsExecutablePath',
-      'weGameLauncherExecutablePath',
-      'detectedLiveStreamingClients'
+      'weGameLauncherExecutablePath'
     ])
-  }
-
-  async onDispose() {
-    if (this._liveStreamingTimer) {
-      clearInterval(this._liveStreamingTimer)
-    }
   }
 }

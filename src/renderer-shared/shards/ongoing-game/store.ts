@@ -7,7 +7,6 @@ import type {
   DraftOptions,
   OngoingGamePositionAssignment,
   OngoingGameSettingsData,
-  OngoingGameSimplifiedChampMastery,
   QueryStage
 } from '@shared/shards/ongoing-game'
 import { createDefaultOngoingGamePanelPlayerCardTagSettings } from '@shared/shards/ongoing-game/settings'
@@ -63,7 +62,6 @@ export const useOngoingGameStore = defineStore('shard:ongoing-game-renderer', ()
   const matchHistory = ref<Record<string, MatchHistoryPlayer>>({})
   const summoner = ref<Record<string, SummonerInfo>>({})
   const rankedStats = ref<Record<string, RankedStats>>({})
-  const championMastery = ref<Record<string, Record<number, OngoingGameSimplifiedChampMastery>>>({})
   const savedInfo = ref<Record<string, SavedInfo>>({})
 
   const cachedGames = ref<Record<number, LcuOrSgpGameSummary>>({})
@@ -74,7 +72,6 @@ export const useOngoingGameStore = defineStore('shard:ongoing-game-renderer', ()
   const summonerLoadingState = ref<Record<string, string>>({}) // 未实装
   const savedInfoLoadingState = ref<Record<string, string>>({}) // 未实装
   const rankedStatsLoadingState = ref<Record<string, string>>({}) // 未实装
-  const championMasteryLoadingState = ref<Record<string, string>>({}) // 未实装
 
   const teamParticipantGroups = shallowRef<Record<string, string[]>>({})
   const mergedPremadeTeamMap = shallowRef<Record<string, number>>({})
@@ -103,7 +100,6 @@ export const useOngoingGameStore = defineStore('shard:ongoing-game-renderer', ()
     matchHistory,
     summoner,
     rankedStats,
-    championMastery,
     savedInfo,
 
     cachedGames,
@@ -113,7 +109,6 @@ export const useOngoingGameStore = defineStore('shard:ongoing-game-renderer', ()
     summonerLoadingState,
     savedInfoLoadingState,
     rankedStatsLoadingState,
-    championMasteryLoadingState,
     teamParticipantGroups,
     additional,
     draft,

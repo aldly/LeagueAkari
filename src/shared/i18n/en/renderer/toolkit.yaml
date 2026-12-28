@@ -316,38 +316,6 @@ toolkit:
     queue: Queue
     tier: Tier
     division: Division
-  spectate:
-    title: Spectate
-    leaveButton: Leave Lobby
-    needToLeaveLobby: You need to leave the current lobby to spectate.
-    spectate:
-      label: Summoner Spectate
-      description: Spectate a player on the current server by PUUID or summoner name, provided the player is in a spectatable game.
-      button: Start Spectating
-      placeholder: Summoner Name / PUUID
-      errorNoPlayer: Player does not exist.
-      notFoundNotification:
-        title: Spectate
-        description: Target player {{name}} not found.
-      failedNotification:
-        title: Spectate
-        description: 'Failed to start spectating. The player may not be in a game or the target mode is unspectatable: {{reason}}'
-      successNotification:
-        title: Spectate
-        description: Spectating has started.
-    token:
-      label: Token Spectate
-      description: Use a special token in the correct format to launch the spectate process in the game client.
-      button: Start Spectating
-      placeholder: Token
-      successNotification:
-        title: Spectate
-        description: Spectating has started.
-        useRememberedInstallLocation: Spectating has started, using the detected client location.
-      failedNotification:
-        title: Spectate
-        description: 'Failed to start spectating: {{reason}}'
-    failedToLoadFriends: Failed to load friends list
   inGameSend:
     settings:
       title: Settings

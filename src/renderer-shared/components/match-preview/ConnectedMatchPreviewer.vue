@@ -4,7 +4,6 @@
     :summary="summary"
     :details="details"
     :puuid="puuid"
-    :hide-privacy="hidePrivacy"
     :can-dry-run-ongoing-game="canDryRunOngoingGame"
     :loading-summary="isLoadingGameSummary"
     :loading-details="isLoadingDetails"
@@ -35,13 +34,11 @@ const {
   details: propDetails,
   source,
   puuid,
-  hidePrivacy = false,
   canDryRunOngoingGame = false
 } = defineProps<{
   gameId: number
   source: 'sgp' | 'lcu'
   puuid?: string
-  hidePrivacy?: boolean
   canDryRunOngoingGame?: boolean
   summary?: LcuOrSgpGameSummary
   details?: LcuOrSgpGameDetails

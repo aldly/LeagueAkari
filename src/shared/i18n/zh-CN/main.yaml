@@ -6,8 +6,6 @@ tray:
   dev:
     toggleMainWindowDevtools: Toggle DevTools - 主窗口
     toggleSecondaryWindowDevtools: Toggle DevTools - 副窗口
-    toggleOngoingGameWindowDevtools: Toggle DevTools - 对局窗口
-    toggleCdTimerWindowDevtools: Toggle DevTools - 计时器窗口
   adjustAllWindowPositions: 调整所有窗口的位置
 
 windowOpenHandler:
@@ -45,12 +43,6 @@ auto-select-main:
   complete-pick: 将在 {{seconds}} 秒后锁定 {{champion}}
   intent-pick: 将在 {{seconds}} 秒后预选 {{champion}}
   user-takeover: 用户干预了自动流程
-
-self-update-main:
-  title: 自动更新
-  start-update: $t(common:appName) 更新已开始
-  updateOnQuit: 更新已下载完成，关闭应用后执行更新流程
-  lastUpdateSuccess: 已成功更新到 {{version}}
 
 auto-champ-config-main:
   summonerSpells:

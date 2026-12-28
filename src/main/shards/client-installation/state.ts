@@ -25,8 +25,6 @@ export class ClientInstallationState {
    */
   officialRiotClientExecutablePath: string | null = null
 
-  detectedLiveStreamingClients: string[] = []
-
   setLeagueClientExecutablePaths(clients: string[]) {
     this.leagueClientExecutablePaths = clients
   }
@@ -51,14 +49,9 @@ export class ClientInstallationState {
     this.weGameLauncherExecutablePath = path
   }
 
-  setDetectedLiveStreamingClients(clients: string[]) {
-    this.detectedLiveStreamingClients = clients
-  }
-
   constructor() {
     makeAutoObservable(this, {
-      leagueClientExecutablePaths: observableStruct,
-      detectedLiveStreamingClients: observableStruct
+      leagueClientExecutablePaths: observableStruct
     })
   }
 }

@@ -34,17 +34,8 @@ describe('Settings navigation registry', () => {
     }
   })
 
-  test('adds secondary preferences to search only when their window is enabled', () => {
-    const main = getSearchableNavigationTargets(false)
-    const all = getSearchableNavigationTargets(true)
-    const flash = all.find(({ address }) => address.targetId === 'champion-data.flash-position')
-
-    expect(flash?.address.window).toBe('secondary-window')
-    expect(flash?.groupKeys).toEqual([
-      'settings.multiWindow.secondaryWindow.title',
-      'opgg.view.settings.sections.preferences'
-    ])
-    expect(all.filter(({ address }) => address.window === 'main-window')).toEqual(main)
+  test('keeps the activity window controls searchable in the main window', () => {
+    const main = getSearchableNavigationTargets()
     expect(main).toContainEqual(
       expect.objectContaining({
         address: { window: 'main-window', targetId: 'multi-window.secondary.enabled' },
@@ -96,14 +87,14 @@ describe('Settings navigation registry', () => {
   })
 
   test('keeps conditional preparation and virtual target fallback in the business path', () => {
-    const conditionalTarget = getSettingsNavigationTarget('app.misc.http-proxy.host')!
+    const conditionalTarget = getSettingsNavigationTarget('app.lcu-connection.use-wmi')!
     const virtualTarget = getSettingsNavigationTarget(
       'automation.gameflow.aram-team-side.visible-to-team'
     )!
 
     expect(createSettingsNavigationPath(conditionalTarget)).toContainEqual({
       key: APP_SETTINGS_NAVIGATION_STEP_KEY,
-      payload: 'forced-http-proxy'
+      payload: 'windows-only'
     })
     expect(createSettingsNavigationPath(virtualTarget).at(-1)).toEqual({
       key: createSettingsNavigationTargetStepKey('automation.gameflow.aram-team-side.enabled')

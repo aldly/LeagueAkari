@@ -12,7 +12,6 @@
         :details="details"
         :puuid="puuid"
         :loading-details="loadingDetails"
-        :hide-privacy="hidePrivacy"
         :can-dry-run-ongoing-game="canDryRunOngoingGame"
         is-expanded
         @navigate-to-summoner-by-puuid="emits('navigateToSummonerByPuuid', $event)"
@@ -47,7 +46,6 @@ const {
   summary = null,
   details = null,
   puuid,
-  hidePrivacy = false,
   canDryRunOngoingGame = false,
   loadingSummary = false,
   loadingDetails = false,
@@ -56,7 +54,6 @@ const {
   summary?: LcuOrSgpGameSummary | null
   details?: LcuOrSgpGameDetails | null
   puuid?: string
-  hidePrivacy?: boolean
   canDryRunOngoingGame?: boolean
   loadingSummary?: boolean
   loadingDetails?: boolean

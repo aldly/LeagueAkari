@@ -118,7 +118,6 @@ import {
   type NavigationTargetAddress,
   getSearchableNavigationTargets
 } from '@renderer-shared/components/settings-navigation/targets'
-import { useSecondaryWindowStore } from '@renderer-shared/shards/window-manager/store'
 
 interface SettingsNavigationSearchResult {
   address: NavigationTargetAddress
@@ -139,7 +138,6 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useTranslation()
-const secondaryWindow = useSecondaryWindowStore()
 const styles = useCssModule()
 const activeIndex = ref(0)
 const searchInput = useTemplateRef<InputInst>('search-input')
@@ -159,7 +157,7 @@ const {
 const normalizeSearchText = (value: string) => value.trim().toLocaleLowerCase()
 
 const allResults = computed<SettingsNavigationSearchResult[]>(() =>
-  getSearchableNavigationTargets(secondaryWindow.settings.enabled).map((target) => {
+  getSearchableNavigationTargets().map((target) => {
     const routeParts: string[] = []
 
     for (const key of target.groupKeys) {

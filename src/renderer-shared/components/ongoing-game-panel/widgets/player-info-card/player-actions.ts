@@ -22,15 +22,10 @@ export function createCollectByChampionInitParams(
 }
 
 export function getPlayerInfoCardActionKeys(options: {
-  isStandaloneOngoingGameWindow?: boolean
   canEditTag: boolean
   canCollectByChampion: boolean
   canCollectByPosition: boolean
 }): PlayerInfoCardActionKey[] {
-  if (options.isStandaloneOngoingGameWindow) {
-    return []
-  }
-
   const keys: PlayerInfoCardActionKey[] = []
 
   if (options.canEditTag) {

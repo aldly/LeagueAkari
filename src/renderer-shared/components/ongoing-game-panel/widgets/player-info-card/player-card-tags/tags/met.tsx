@@ -384,7 +384,7 @@ const renderMetPopover = (
             </tr>
           </thead>
           <tbody>
-            {encounteredGames.map((item, index) => {
+            {encounteredGames.map((item) => {
               const gameTimestamp = getEncounteredGameTimestamp(item)
 
               return (
@@ -399,10 +399,7 @@ const renderMetPopover = (
                       onClick={() => ctx.previewEncounteredGame(item.gameId)}
                     >
                       {ctx.t('ongoingGame.playerCard.metPopover.inspectByGameId', {
-                        gameId: ctx.masked(
-                          item.gameId.toString(),
-                          (index + 1).toString().padStart(6, '●')
-                        )
+                        gameId: item.gameId.toString()
                       })}
                     </button>
                   </td>

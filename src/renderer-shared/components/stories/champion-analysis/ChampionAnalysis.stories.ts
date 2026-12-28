@@ -103,7 +103,6 @@ const meta = {
   },
   argTypes: {
     analysis: { control: false },
-    mastery: { control: false },
     onCollectMatches: { control: false }
   },
   render: (args) => ({

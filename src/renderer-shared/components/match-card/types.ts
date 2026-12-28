@@ -6,7 +6,6 @@ export type MatchCardProps = {
   summary: LcuOrSgpGameSummary
   details?: LcuOrSgpGameDetails | null
   puuid?: string
-  hidePrivacy?: boolean
   loadingDetails?: boolean
   replayState?: ReplayDownloadProgress | null
   canDryRunOngoingGame?: boolean

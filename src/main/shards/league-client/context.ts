@@ -12,7 +12,6 @@ export const LEAGUE_CLIENT_MAIN_NAMESPACE = 'league-client-main'
 export const LEAGUE_CLIENT_CONNECT_RETRY_INTERVAL = 2000
 export const LEAGUE_CLIENT_HTTP_PING_URL = '/riotclient/auth-token'
 export const LEAGUE_CLIENT_REQUEST_TIMEOUT_MS = 17500
-export const LEAGUE_CLIENT_ITEM_SET_PREFIX = 'akari1'
 export const LEAGUE_CLIENT_PROCESS_NAME = 'LeagueClient.exe'
 
 export interface LeagueClientMainContext {

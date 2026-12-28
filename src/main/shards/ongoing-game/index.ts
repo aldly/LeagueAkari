@@ -109,7 +109,7 @@ export class OngoingGameMain implements IAkariShardInitDispose {
         },
         showChampionUsage: {
           default: this.settings.showChampionUsage,
-          schema: z.enum(['recent', 'mastery', 'none'])
+          schema: z.enum(['recent', 'none'])
         },
         showMatchHistoryItemBorder: {
           default: this.settings.showMatchHistoryItemBorder,
@@ -206,7 +206,6 @@ export class OngoingGameMain implements IAkariShardInitDispose {
       'summonerLoadingState',
       'savedInfoLoadingState',
       'rankedStatsLoadingState',
-      'championMasteryLoadingState',
       'teamParticipantGroups',
       'matchHistoryTagParams',
       'draft',

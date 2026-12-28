@@ -157,9 +157,6 @@
               <NRadio value="recent">{{
                 t('settings.ongoingGame.showChampionUsage.options.recent')
               }}</NRadio>
-              <NRadio value="mastery">{{
-                t('settings.ongoingGame.showChampionUsage.options.mastery')
-              }}</NRadio>
             </div>
           </NRadioGroup>
         </SettingsRow>

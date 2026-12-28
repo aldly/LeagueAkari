@@ -5,7 +5,6 @@ import type {
   OngoingGamePanelSettings,
   OngoingGamePlayerReloadOptions,
   OngoingGamePositionAssignment,
-  OngoingGameSimplifiedChampMastery,
   QueryStage
 } from '@shared/shards/ongoing-game'
 import type { SavedInfo } from '@shared/shards/saved-player'
@@ -35,7 +34,6 @@ export interface OngoingGameProviderValue {
 
   readonly summoner: Record<string, SummonerInfo>
   readonly rankedStats: Record<string, RankedStats>
-  readonly championMastery: Record<string, Record<number, OngoingGameSimplifiedChampMastery>>
   readonly savedInfo: Record<string, SavedInfo>
 
   readonly cachedGames: Record<number, LcuOrSgpGameSummary>
@@ -46,7 +44,6 @@ export interface OngoingGameProviderValue {
   readonly spells: Record<string, OngoingGamePanelSummonerSpellSelection>
   readonly isConnected: boolean
   readonly isSpectating: boolean
-  readonly streamerMode: boolean
   readonly selfPuuid: string | null
 
   reloadPlayer(puuid: string, options?: OngoingGamePlayerReloadOptions): void

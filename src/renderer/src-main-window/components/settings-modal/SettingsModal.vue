@@ -255,11 +255,6 @@ onBeforeUnmount(() => {
   .icon {
     font-size: 18px;
   }
-
-  .opgg-icon {
-    width: 16px;
-    height: 16px;
-  }
 }
 </style>
 

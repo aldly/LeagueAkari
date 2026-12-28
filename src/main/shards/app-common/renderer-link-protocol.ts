@@ -52,18 +52,6 @@ export class RendererLinkProtocol {
         this._evaluateRendererProcess(target, windowManager.mainWindow.window?.webContents, code)
         break
 
-      case 'cd-timer-window':
-        this._evaluateRendererProcess(target, windowManager.cdTimerWindow.window?.webContents, code)
-        break
-
-      case 'ongoing-game-window':
-        this._evaluateRendererProcess(
-          target,
-          windowManager.ongoingGameWindow.window?.webContents,
-          code
-        )
-        break
-
       case 'secondary-window':
         this._evaluateRendererProcess(
           target,

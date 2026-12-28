@@ -20,9 +20,7 @@ export type MainWindowBackgroundMediaType = 'image' | 'video'
 interface MainWindowProfileBackgroundMediaCandidate {
   type: 'profile-skin'
   mediaType: 'image'
-  puuid: string | null
-  backgroundSkinId: number | null
-  scope: 'main' | 'tab'
+  backgroundSkinId: number
 }
 
 interface MainWindowCustomBackgroundMediaCandidate {
@@ -52,19 +50,16 @@ export class MainWindowBackgroundController {
 
     const selfBackgroundCandidate = computed<MainWindowProfileBackgroundMediaCandidate | null>(
       () => {
-        const puuid = leagueClientStore.summoner.me?.puuid ?? null
         const backgroundSkinId = leagueClientStore.summoner.profile?.backgroundSkinId ?? null
 
-        if (!puuid && !backgroundSkinId) {
+        if (!backgroundSkinId) {
           return null
         }
 
         return {
           type: 'profile-skin',
           mediaType: 'image',
-          puuid,
-          backgroundSkinId,
-          scope: 'main'
+          backgroundSkinId
         }
       }
     )
@@ -73,14 +68,12 @@ export class MainWindowBackgroundController {
       () => {
         if (
           router.currentRoute.value.name === 'player-tabs' &&
-          playerTabsStore.currentTab?.summonerProfile
+          playerTabsStore.currentTab?.summonerProfile?.backgroundSkinId
         ) {
           return {
             type: 'profile-skin',
             mediaType: 'image',
-            puuid: playerTabsStore.currentTab.puuid,
-            backgroundSkinId: playerTabsStore.currentTab.summonerProfile.backgroundSkinId ?? null,
-            scope: 'tab'
+            backgroundSkinId: playerTabsStore.currentTab.summonerProfile.backgroundSkinId
           }
         }
 
@@ -130,9 +123,7 @@ export class MainWindowBackgroundController {
 
       if (
         selfCandidate &&
-        (!tabCandidate ||
-          tabCandidate.puuid !== selfCandidate.puuid ||
-          tabCandidate.backgroundSkinId !== selfCandidate.backgroundSkinId)
+        (!tabCandidate || tabCandidate.backgroundSkinId !== selfCandidate.backgroundSkinId)
       ) {
         candidates.push(selfCandidate)
       }
@@ -307,11 +298,7 @@ export class MainWindowBackgroundController {
       url =
         candidate.type === 'custom-image'
           ? candidate.url
-          : await this._resolveSummonerBackgroundUrl(
-              candidate.puuid,
-              candidate.backgroundSkinId,
-              candidate.scope
-            )
+          : await this._resolveSummonerBackgroundUrl(candidate.backgroundSkinId)
 
       if (requestId !== this._backgroundRequestId) {
         return
@@ -400,67 +387,26 @@ export class MainWindowBackgroundController {
     return `akari://local/${encodedFilePath}?v=${revision}`
   }
 
-  private async _resolveSummonerBackgroundUrl(
-    puuid: string | null,
-    backgroundSkinId: number | null,
-    scope: 'main' | 'tab'
-  ) {
-    if (backgroundSkinId) {
-      try {
-        const url = await this._getChampionSkinUrl(backgroundSkinId)
+  private async _resolveSummonerBackgroundUrl(backgroundSkinId: number) {
+    try {
+      const url = await this._getChampionSkinUrl(backgroundSkinId)
 
-        if (url === null) {
-          this._context.logger.warn(
-            MAIN_WINDOW_UI_RENDERER_NAMESPACE,
-            `Skin ${backgroundSkinId} not found`
-          )
-        }
-
-        return url
-      } catch (error) {
+      if (url === null) {
         this._context.logger.warn(
           MAIN_WINDOW_UI_RENDERER_NAMESPACE,
-          'Failed to get skin details',
-          error
+          `Skin ${backgroundSkinId} not found`
         )
-        return null
-      }
-    }
-
-    if (!puuid) {
-      return null
-    }
-
-    try {
-      const { data } =
-        await this._context.leagueClient.api.championMastery.getPlayerChampionMasteryTopN(puuid, 1)
-      const topChampionId = data.masteries[0]?.championId
-
-      if (!topChampionId || topChampionId <= 0) {
-        return null
       }
 
-      return await this._getChampionDefaultSkinUrl(topChampionId)
+      return url
     } catch (error) {
       this._context.logger.warn(
         MAIN_WINDOW_UI_RENDERER_NAMESPACE,
-        `Failed to get fallback mastery skin (${scope})`,
+        'Failed to get skin details',
         error
       )
       return null
     }
-  }
-
-  private async _getChampionDefaultSkinUrl(championId: number) {
-    const { data } = await this._context.leagueClient.api.gameData.getChampDetails(championId)
-    const skin = data.skins.find((item) => item.id === championId * 1000) || data.skins[0]
-
-    if (!skin) {
-      return null
-    }
-
-    this._urlCache.set(skin.id, skin.splashPath)
-    return LeagueClientRenderer.url(skin.splashPath)
   }
 
   private async _getChampionSkinUrl(skinId: number) {

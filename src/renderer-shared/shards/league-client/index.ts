@@ -98,10 +98,6 @@ export class LeagueClientRenderer {
     return this._ipc.call(LEAGUE_CLIENT_MAIN_NAMESPACE, 'connect', auth)
   }
 
-  writeItemSetsToDisk(items: any[] | null, clearPrevious?: boolean) {
-    return this._ipc.call(LEAGUE_CLIENT_MAIN_NAMESPACE, 'writeItemSetsToDisk', items, clearPrevious)
-  }
-
   fixWindowMethodA(config?: { baseHeight: number; baseWidth: number }) {
     return this._ipc.call(LEAGUE_CLIENT_MAIN_NAMESPACE, 'fixWindowMethodA', config)
   }

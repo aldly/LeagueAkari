@@ -16,16 +16,6 @@ playerSearch:
   noResultHintFuzzyExample: Yui Fumani
   noResultHintExactExample: 'Akari #Akaza'
   noResultHintPuuidExample: deadbeef-cafe-5eed-babe-f00df00df00d
-  recentVisits: Recent Visits
-  pinned: Pinned ({{count}})
-  recent: Recent ({{count}})
-  noRecentVisits: No Recent Visits
-  friends: Friends ({{count}})
-  noFriends: No Friends
-  getFriendsFailed: Failed to get friend list
-  spectate: Spectate
-  spectateStarted: Starting spectate
-  spectateFailed: 'Failed to start spectate: {{reason}}'
 playerTags:
   editModal:
     title: Edit Player Tag
@@ -72,14 +62,6 @@ playerTabs:
     empty: No Content
     crossRegion: Cross Region
     unavailable: Unavailable
-  challenges:
-    titleAssets: Assets
-    champions: Champions
-    championSkins: Champion Skins
-    wardSkins: Ward Skins
-    summonerIcons: Summoner Icons
-    emotes: Emotes
-    chromaSkins: Chroma Skins
   titlebar:
     loading: Loading...
     refresh: Refresh
@@ -636,30 +618,6 @@ playerTabs:
     winningStreak_other: '{{count}} Win Streak'
     losingStreak_one: '{{count}} Loss Streak'
     losingStreak_other: '{{count}} Loss Streak'
-  championMastery:
-    title: Champion Mastery
-    viewAll: More
-    modalTitle: All Champion Mastery
-    filteredChampions: '{{count}} / {{total}} champions'
-    filterPlaceholder: Filter by champion name, pinyin, or ID
-    score: Score {{score}}
-    level: Lv. {{level}}
-    levelLabel: Level
-    points: '{{points}} mastery points'
-    pointsLabel: Mastery Points
-    highestGrade: Highest grade {{grade}}
-    highestGradeLabel: Highest Grade
-    seasonMilestone: Season milestone {{milestone}}
-    seasonMilestoneLabel: Season Milestone
-    lastPlayTime: Last played {{time}}
-    lastPlayTimeLabel: Last Played
-    progressLabel: Progress
-    progress: Progress {{since}} / +{{until}}
-    tokensEarnedLabel: Tokens
-    tokensEarned: '{{count}} tokens'
-    noData: No champion mastery data
-    noFilterResult: No matching champions
-    loadFailed: 'Failed to load champion mastery: {{reason}}'
   recentPlayers:
     teammatesTitle: Recent Teammates
     opponentsTitle: Recent Opponents

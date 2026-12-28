@@ -12,12 +12,7 @@
           round
         />
         <div class="text-la-fg min-w-0 truncate text-sm font-medium">
-          <template v-if="hidePrivacy">
-            {{ resources.champions.name(selectedParticipant.championId) }}
-          </template>
-          <template v-else>
-            {{ selectedParticipant.gameName }} #{{ selectedParticipant.tagLine }}
-          </template>
+          {{ selectedParticipant.gameName }} #{{ selectedParticipant.tagLine }}
         </div>
         <div
           v-if="
@@ -120,7 +115,7 @@ import MapPosition from '../../widgets/MapPosition.vue'
 const resources = useAkariResourceProvider()
 const { t } = useTranslation()
 
-const { basicInfo, details, frames, participants, team, loadingDetails, loadDetails, hidePrivacy } =
+const { basicInfo, details, frames, participants, team, loadingDetails, loadDetails } =
   useMatchCard()
 
 const currentFrameIndex = ref(0)

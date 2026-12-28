@@ -3,20 +3,17 @@ import { z } from 'zod'
 
 import { AkariProtocolMain } from '../akari-protocol'
 import { AppCommonMain } from '../app-common'
-import { GameClientMain } from '../game-client'
 import { AkariIpcMain } from '../ipc'
 import { KeyboardShortcutsMain } from '../keyboard-shortcuts'
 import { LeagueClientMain } from '../league-client'
 import { AkariLogger, LoggerFactoryMain } from '../logger-factory'
 import { MobxUtilsMain } from '../mobx-utils'
-import { SelfUpdateMain } from '../self-update'
 import { SettingFactoryMain } from '../setting-factory'
 import { SetterSettingService } from '../setting-factory/setter-setting-service'
-import { AkariCdTimerWindow } from './cd-timer-window/windows'
 import { WINDOW_MANAGER_MAIN_NAMESPACE, type WindowManagerMainContext } from './context'
+import { HextechOverlayWindow } from './hextech-overlay/window'
 import { WindowManagerLifecycleController } from './lifecycle-controller'
 import { AkariMainWindow } from './main-window/window'
-import { AkariOngoingGameWindow } from './ongoing-game-window/window'
 import { AkariSecondaryWindow } from './secondary-window/window'
 import { WindowManagerSettings, WindowManagerState } from './state'
 
@@ -34,8 +31,7 @@ export class WindowManagerMain implements IAkariShardInitDispose {
 
   public readonly mainWindow: AkariMainWindow
   public readonly secondaryWindow: AkariSecondaryWindow
-  public readonly ongoingGameWindow: AkariOngoingGameWindow
-  public readonly cdTimerWindow: AkariCdTimerWindow
+  public readonly hextechOverlay: HextechOverlayWindow
 
   constructor(
     private readonly _ipc: AkariIpcMain,
@@ -46,9 +42,7 @@ export class WindowManagerMain implements IAkariShardInitDispose {
     private readonly _shared: SharedGlobalShard,
     private readonly _protocol: AkariProtocolMain,
     private readonly _keyboardShortcuts: KeyboardShortcutsMain,
-    private readonly _appCommon: AppCommonMain,
-    private readonly _gameClient: GameClientMain,
-    private readonly _selfUpdate: SelfUpdateMain
+    private readonly _appCommon: AppCommonMain
   ) {
     this._logger = _loggerFactory.create(WindowManagerMain.id)
     this._settingService = _settingFactory.register(
@@ -66,13 +60,10 @@ export class WindowManagerMain implements IAkariShardInitDispose {
     this._context = this.getContext()
     this.mainWindow = new AkariMainWindow(this._context)
     this.secondaryWindow = new AkariSecondaryWindow(this._context)
-    this.ongoingGameWindow = new AkariOngoingGameWindow(this._context)
-    this.cdTimerWindow = new AkariCdTimerWindow(this._context)
+    this.hextechOverlay = new HextechOverlayWindow(this._context)
     this._lifecycleController = new WindowManagerLifecycleController(this._context, {
       mainWindow: this.mainWindow,
-      secondaryWindow: this.secondaryWindow,
-      ongoingGameWindow: this.ongoingGameWindow,
-      cdTimerWindow: this.cdTimerWindow
+      secondaryWindow: this.secondaryWindow
     })
   }
 
@@ -90,9 +81,7 @@ export class WindowManagerMain implements IAkariShardInitDispose {
       protocol: this._protocol,
       mobxUtils: this._mobxUtils,
       logger: this._logger,
-      gameClient: this._gameClient,
       keyboardShortcuts: this._keyboardShortcuts,
-      selfUpdate: this._selfUpdate,
       shared: this._shared
     }
   }
@@ -103,5 +92,9 @@ export class WindowManagerMain implements IAkariShardInitDispose {
 
   async onFinish() {
     this._lifecycleController.finish()
+  }
+
+  async onDispose() {
+    this.hextechOverlay.dispose()
   }
 }

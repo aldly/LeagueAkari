@@ -226,10 +226,6 @@ export function createAkariResourceProvider(): AkariResourceProviderValue {
         }
 
         return keywords
-      },
-
-      aramBalance(id: number) {
-        return extra.opggAramBalanceMap[id] ?? null
       }
     },
 

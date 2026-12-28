@@ -2,8 +2,7 @@ export const ONGOING_GAME_PLAYER_RELOAD_SCOPES = [
   'matchHistory',
   'summoner',
   'rankedStats',
-  'savedInfo',
-  'championMastery'
+  'savedInfo'
 ] as const
 
 export type OngoingGamePlayerReloadScope = (typeof ONGOING_GAME_PLAYER_RELOAD_SCOPES)[number]

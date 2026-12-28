@@ -7,12 +7,6 @@ import {
   AkariApiBootstrapController
 } from './bootstrap-controller'
 
-vi.mock('electron', () => ({
-  app: {
-    getVersion: () => '1.5.0'
-  }
-}))
-
 const bootstrap = (generation: number) => ({
   schemaVersion: 1 as const,
   generation,
@@ -60,6 +54,17 @@ function setup(localGeneration: number, remoteGeneration: number) {
 }
 
 describe('Akari API bootstrap controller', () => {
+  it('omits the local build version from service and bootstrap requests', () => {
+    const createAxiosClient = vi.fn(axios.create)
+    new AkariApiBootstrapController({} as never, {} as never, { createAxiosClient })
+
+    expect(createAxiosClient).toHaveBeenCalledTimes(3)
+    for (const [config] of createAxiosClient.mock.calls) {
+      expect(config?.headers?.['User-Agent']).toBe('LeagueAkari')
+      expect(config?.headers).not.toHaveProperty('x-akari-version')
+    }
+  })
+
   it('loads local cache first and persists a newer npm generation', async () => {
     const { controller, npmHttp, resolveRemote, settingService } = setup(1, 2)
 

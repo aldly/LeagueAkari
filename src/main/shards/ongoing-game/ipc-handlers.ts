@@ -27,7 +27,6 @@ export class OngoingGameIpcHandlers {
       const summoner = toJS(state.summoner)
       const rankedStats = toJS(state.rankedStats)
       const savedInfo = toJS(state.savedInfo)
-      const championMastery = toJS(state.championMastery)
       const gameDetails = toJS(state.gameDetails)
       const additionalGames = toJS(state.additionalGame)
 
@@ -36,7 +35,6 @@ export class OngoingGameIpcHandlers {
         summoner,
         rankedStats,
         savedInfo,
-        championMastery,
         gameDetails,
         additionalGames
       }
@@ -82,7 +80,6 @@ export class OngoingGameIpcHandlers {
     this._playerData.updateSummoners(puuids, true)
     this._playerData.updateRankedStats(puuids, true)
     this._playerData.updateSavedInfo(puuids, true)
-    this._playerData.updateChampionMasteries(puuids, true)
     this._matchHistory.updateMatchHistories(
       puuids,
       {

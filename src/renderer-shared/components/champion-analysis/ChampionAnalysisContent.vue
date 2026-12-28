@@ -155,18 +155,6 @@
           <JunglePathingContent :stats="analysis.jungle" />
         </StablePane>
       </NTabPane>
-
-      <NTabPane v-if="mastery" name="mastery">
-        <template #tab>
-          <span class="inline-flex items-center gap-1.5">
-            <NIcon size="14"><MilitaryTechRoundIcon /></NIcon>
-            <span>{{ t('championAnalysis.masteryTab') }}</span>
-          </span>
-        </template>
-        <StablePane>
-          <ChampionMasteryContent :mastery="mastery" />
-        </StablePane>
-      </NTabPane>
     </NTabs>
   </div>
 </template>
@@ -185,16 +173,13 @@ import {
   DonutSmallRound as DonutSmallRoundIcon,
   ForestRound as ForestRoundIcon,
   InsightsRound as InsightsRoundIcon,
-  ManageSearchFilled as ManageSearchFilledIcon,
-  MilitaryTechRound as MilitaryTechRoundIcon
+  ManageSearchFilled as ManageSearchFilledIcon
 } from '@vicons/material'
 import { useTranslation } from 'i18next-vue'
 import { NButton, NIcon, NTabPane, NTabs } from 'naive-ui'
 import { computed, defineComponent, type PropType } from 'vue'
 
-import ChampionMasteryContent from './ChampionMasteryContent.vue'
 import ChampionPositionChart from './ChampionPositionChart.vue'
-import type { ChampionAnalysisMastery } from './types'
 
 interface Metric {
   label: string
@@ -205,7 +190,6 @@ interface Metric {
 
 const props = defineProps<{
   analysis: AggregatedChampionAnalysis
-  mastery?: ChampionAnalysisMastery | null
   collecting?: boolean
   onCollectMatches?: () => void
 }>()

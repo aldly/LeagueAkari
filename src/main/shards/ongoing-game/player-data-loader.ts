@@ -1,6 +1,5 @@
 import {
   type OngoingGamePlayerReloadOptions,
-  OngoingGameSimplifiedChampMastery,
   resolveOngoingGamePlayerReloadScopes
 } from '@shared/shards/ongoing-game'
 import { isAbortError } from '@shared/utils/queue-keeper'
@@ -30,7 +29,6 @@ export class OngoingGamePlayerDataLoader {
         this.updateSummoners(puuids)
         this.updateRankedStats(puuids)
         this.updateSavedInfo(puuids)
-        this.updateChampionMasteries(puuids)
       },
       { delay: 300, fireImmediately: true }
     )
@@ -89,24 +87,6 @@ export class OngoingGamePlayerDataLoader {
     }
   }
 
-  updateChampionMasteries(puuids: string[], force = false) {
-    const { ipc, queueKeeper, state } = this._context
-
-    for (const puuid of Object.keys(state.championMastery)) {
-      if (!puuids.includes(puuid)) {
-        delete state.championMastery[puuid]
-        delete state.championMasteryLoadingState[puuid]
-
-        ipc.sendEvent(ONGOING_GAME_MAIN_NAMESPACE, 'champion-mastery-removed', puuid)
-      }
-    }
-
-    for (const puuid of puuids) {
-      queueKeeper.cancelByTags([puuid, 'champion-mastery'], 'and')
-      this.loadChampionMastery(puuid, { force })
-    }
-  }
-
   reloadPlayer(puuid: string, options?: OngoingGamePlayerReloadOptions) {
     const scopes = resolveOngoingGamePlayerReloadScopes(options)
     const { queueKeeper } = this._context
@@ -124,11 +104,6 @@ export class OngoingGamePlayerDataLoader {
     if (scopes.includes('savedInfo')) {
       queueKeeper.cancelByTags([puuid, 'saved-info'], 'and')
       this.loadSavedInfo(puuid, { force: true })
-    }
-
-    if (scopes.includes('championMastery')) {
-      queueKeeper.cancelByTags([puuid, 'champion-mastery'], 'and')
-      this.loadChampionMastery(puuid, { force: true })
     }
   }
 
@@ -279,67 +254,6 @@ export class OngoingGamePlayerDataLoader {
       }
 
       logger.warn('Error loading ranked stats', error, puuid)
-    }
-  }
-
-  async loadChampionMastery(puuid: string, options: { force?: boolean } = {}) {
-    const { force } = options
-    const { ipc, leagueClient, logger, queueKeeper, state } = this._context
-
-    if (!force && state.championMastery[puuid]) {
-      logger.debug('Champion mastery already exists', puuid)
-      return
-    }
-
-    if (queueKeeper.hasTask(`champion-mastery:${puuid}`)) {
-      logger.debug('Champion mastery already in queue', puuid)
-      return
-    }
-
-    try {
-      const { data } = await queueKeeper.add(
-        'misc',
-        `champion-mastery:${puuid}`,
-        () => leagueClient.api.championMastery.getPlayerChampionMastery(puuid),
-        {
-          priority: ONGOING_GAME_LOADING_PRIORITY.CHAMPION_MASTERY,
-          tags: [puuid, 'champion-mastery']
-        }
-      )
-
-      const simplifiedMastery = data
-        .map((m) => ({
-          championId: m.championId,
-          championLevel: m.championLevel,
-          championPoints: m.championPoints,
-          championSeasonMilestone: m.championSeasonMilestone,
-          highestGrade: m.highestGrade,
-          lastPlayTime: m.lastPlayTime
-        }))
-        .reduce(
-          (obj, cur) => {
-            obj[cur.championId] = cur
-            return obj
-          },
-          {} as Record<number, OngoingGameSimplifiedChampMastery>
-        )
-
-      runInAction(() => (state.championMastery[puuid] = simplifiedMastery))
-      ipc.sendEvent(
-        ONGOING_GAME_MAIN_NAMESPACE,
-        'champion-mastery-loaded',
-        puuid,
-        simplifiedMastery
-      )
-
-      logger.info('Load champion mastery completed', puuid)
-    } catch (error) {
-      if (isAbortError(error)) {
-        logger.info('Champion mastery loading aborted', puuid)
-        return
-      }
-
-      logger.warn('Error loading champion mastery', error, puuid)
     }
   }
 }

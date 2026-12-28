@@ -158,7 +158,6 @@ championAnalysis:
   overviewTab: Overview
   positionTab: Positions
   jungleTab: Jungle
-  masteryTab: Mastery
   games_one: '{{count}} game'
   games_other: '{{count}} games'
   winsLosses: '{{wins}}W {{losses}}L'

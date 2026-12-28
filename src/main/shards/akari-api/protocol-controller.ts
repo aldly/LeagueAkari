@@ -33,6 +33,8 @@ export class AkariApiProtocolController {
         headers[key] = value
       })
       delete headers[AKARI_PROXY_REQUEST_ID_HEADER]
+      delete headers['user-agent']
+      delete headers['x-akari-version']
 
       try {
         const config: AxiosRequestConfig = {

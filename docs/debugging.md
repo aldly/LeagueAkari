@@ -60,7 +60,22 @@ const stop = shard('league-client-renderer').onLcuEventVue('/lol-gameflow/v1/**'
 `shard('logger-renderer').debugRenderer(...)` writes to the selected console. Use
 `shard('logger-renderer').openLogsDir()` for Winston logs. Packaged builds use
 `app.getPath('logs')` on macOS and `logs/` beside the executable elsewhere.
-The SQLite database is `<userData>/LeagueAkari.db`.
+The SQLite database is `<userData>/LeagueAkari.db`. Windows builds set `userData` to the
+directory containing `LeagueAkari.exe` before taking the single-instance lock. The executable,
+`LeagueAkari.db`, `AkariConfig/` and any `base-config.json` move together. Quit the app before
+copying them. Chromium session data lives in `AkariCache/`. Development runs on Windows use
+`.akari-dev/` under the app root. Other platforms use the Electron default.
+
+To share one existing Windows profile between two portable builds, the additional build may
+have an `akari-profile.json` file beside its executable. Its `directory` field is a relative
+path to the original folder containing `LeagueAkari.db`. Both builds then share the profile,
+cache and single-instance lock. A missing target stops startup to avoid creating a blank
+database. Keep this machine-local file out of distribution archives. Back up both databases
+and reconcile any records in the secondary profile before linking it.
+
+Use `yarn build:win` to rebuild. It packages a clean tree in `dist/.win-build/` and merges the
+program files into `dist/win-unpacked/` after the archive is complete. Keep user data out of the
+staging directory.
 
 ## Side effects
 

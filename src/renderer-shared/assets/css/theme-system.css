@@ -25,7 +25,6 @@
     --la-secondary-titlebar-active-tab: var(--la-color-accent);
     --la-sidebar-indicator: var(--la-color-link);
     --la-sidebar-test-indicator: var(--la-color-brand);
-    --la-respawn-timer-progress: var(--la-color-brand-text);
     --la-update-status-progress: var(--la-color-brand-text);
     --la-sidebar-item-hover: var(--la-color-control-hover);
     --la-sidebar-item-active: var(--la-color-control-pressed);

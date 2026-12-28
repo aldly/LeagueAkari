@@ -2,12 +2,10 @@ import type {
   MainWindowTargetId,
   NavigationTargetAddress
 } from '@renderer-shared/components/settings-navigation/targets'
-import { AUTO_RUNES_TARGET_ID } from '@renderer-shared/components/settings-navigation/targets/secondary-window'
 import { useAutoChampConfigStore } from '@renderer-shared/shards/auto-champ-config/store'
 import { useAutoGameflowStore } from '@renderer-shared/shards/auto-gameflow/store'
 import { useAutoMiscStore } from '@renderer-shared/shards/auto-misc/store'
 import { useAutoSelectStore } from '@renderer-shared/shards/auto-select/store'
-import { useChampionDataAutomationStore } from '@renderer-shared/shards/champion-data-automation/store'
 import { useSgpStore } from '@renderer-shared/shards/sgp/store'
 import { useTranslation } from 'i18next-vue'
 import { computed } from 'vue'
@@ -30,7 +28,6 @@ export function useEnabledAutomations() {
   const autoChampConfig = useAutoChampConfigStore()
   const autoMisc = useAutoMiscStore()
   const sgp = useSgpStore()
-  const championDataAutomation = useChampionDataAutomationStore()
 
   return computed<EnabledAutomation[]>(() => {
     const automations: EnabledAutomation[] = []
@@ -146,14 +143,6 @@ export function useEnabledAutomations() {
       }),
       targetId: 'automation.champ-config.enabled'
     })
-
-    if (championDataAutomation.canAutoApplyRunes) {
-      automations.push({
-        id: 'champion-data-auto-runes',
-        label: t('opgg.automation.enabled'),
-        address: { window: 'secondary-window', targetId: AUTO_RUNES_TARGET_ID }
-      })
-    }
 
     add(autoMisc.settings.autoReplyEnabled, {
       id: 'auto-reply',

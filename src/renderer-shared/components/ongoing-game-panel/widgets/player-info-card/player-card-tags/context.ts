@@ -1,4 +1,3 @@
-import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useAkariResourceProvider } from '@renderer-shared/providers/akari-resource/context'
 import { useTranslation } from 'i18next-vue'
 import { computed } from 'vue'
@@ -8,15 +7,9 @@ import type { PlayerCardTagContext } from './types'
 
 export function usePlayerCardTagContext(puuid: string) {
   const { t } = useTranslation()
-  const {
-    ongoingGame,
-    mergedPremadeTeams,
-    previewGame,
-    navigateToSummonerByPuuid,
-    isStandaloneOngoingGameWindow
-  } = useOngoingGamePanel()
+  const { ongoingGame, mergedPremadeTeams, previewGame, navigateToSummonerByPuuid } =
+    useOngoingGamePanel()
   const resources = useAkariResourceProvider()
-  const { masked } = useStreamerModeMaskedText()
 
   const analysis = computed(() => {
     if (!ongoingGame.value.analysis?.players[puuid]) {
@@ -58,10 +51,8 @@ export function usePlayerCardTagContext(puuid: string) {
     positionAssignment: ongoingGame.value.positionAssignments[puuid],
     spells: ongoingGame.value.spells[puuid],
     cachedGames: ongoingGame.value.cachedGames,
-    isStandaloneOngoingGameWindow: isStandaloneOngoingGameWindow.value,
     locale: resources.runtime.locale,
     t,
-    masked,
     navigateToSummonerByPuuid,
     previewEncounteredGame
   }))

@@ -67,65 +67,13 @@ export const useSecondaryWindowStore = defineStore(
       autoShowStages: [...SECONDARY_WINDOW_AUTO_SHOW_STAGES],
       opacity: 0.9,
       pinned: true,
-      showShortcut: null as string | null,
-      showSkinSelector: false
+      showShortcut: null as string | null
     })
 
     const basicWindowState = useBasicWindowStates()
 
     return {
       settings,
-      ...basicWindowState
-    }
-  }
-)
-
-export const useOngoingGameWindowStore = defineStore(
-  'shard:window-manager-renderer/ongoing-game-window',
-  () => {
-    const settings = shallowReactive({
-      enabled: true,
-      showShortcut: null as string | null,
-      opacity: 1,
-      pinned: true
-    })
-
-    const basicWindowState = useBasicWindowStates()
-    const fakeShow = ref(false)
-
-    return {
-      settings,
-      ...basicWindowState,
-      fakeShow
-    }
-  }
-)
-
-export const useCdTimerWindowStore = defineStore(
-  'shard:window-manager-renderer/cd-timer-window',
-  () => {
-    const settings = shallowReactive({
-      enabled: false,
-      opacity: 1,
-      pinned: true,
-      showShortcut: null as string | null,
-      timerType: 'countdown' as 'countdown' | 'countup',
-      reverseAdjustmentDirection: false
-    })
-
-    const basicWindowState = useBasicWindowStates()
-    const supportedGameModes = ref<
-      {
-        gameMode: string
-        abilityHaste: number
-      }[]
-    >([])
-    const gameTime = ref<number | null>(null)
-
-    return {
-      settings,
-      supportedGameModes,
-      gameTime,
       ...basicWindowState
     }
   }

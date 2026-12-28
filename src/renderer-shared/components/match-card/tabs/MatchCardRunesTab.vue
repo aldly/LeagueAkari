@@ -146,7 +146,7 @@ import { useMatchCard } from '../context'
 import { usePosition } from '../utils/text'
 import { getTeamColor, useWinResultTagClass } from '../utils/theme'
 
-const { basicInfo, participants, team, hidePrivacy } = useMatchCard()
+const { basicInfo, participants, team } = useMatchCard()
 
 const resources = useAkariResourceProvider()
 const position = usePosition()
@@ -230,10 +230,6 @@ const playerPerks = computed(() => {
 type Participant = (typeof participants.value)[number]
 
 const participantName = (participant: Participant) => {
-  if (hidePrivacy.value) {
-    return resources.champions.name(participant.championId)
-  }
-
   return participant.tagLine
     ? `${participant.gameName} #${participant.tagLine}`
     : participant.gameName

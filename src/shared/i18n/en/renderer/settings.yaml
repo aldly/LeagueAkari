@@ -61,38 +61,6 @@ settings:
           mint: Mint Green
           aurora: Aurora Violet
           butter: Butter Yellow
-    selfUpdate:
-      title: Application Update
-      temporarilyUnsupported: In-app updates are not currently supported on this platform. Update checks and automatic updates are disabled.
-      autoCheckUpdates:
-        label: Auto Check Updates
-        description: Periodically check for new versions
-      autoDownloadUpdates:
-        label: Auto Download Updates
-        description: Automatically start the update process when a new release is detected
-      checkUpdates: Check Updates
-      currentRelease: Current Release
-      downloadRelease: Download Release
-      newRelease: New Release
-      cancelUpdate: Cancel Update
-      restartNow: Restart Now
-      updateProgress:
-        label: Update Process
-        description: The ongoing update process
-        downloading: Downloading update package
-        finished: Completed {{progress}}%
-        remain: Remaining {{time}}
-        downloadFailed: Download failed
-        waitingForRestart: Waiting for restart
-        waitingForRestartDescription: The auto-update process will be performed after closing the application
-      checkUpdatesResult:
-        no-updates: No new version available
-        new-updates: New version available
-        failed: Failed to check for updates {{reason}}
-      updateDir:
-        label: Update Directory
-        description: The current location of the downloaded update. If the complete auto-update process cannot be executed, manual update is required
-        open: Open
     mainWindowUi:
       title: Main Window UI
       background:
@@ -132,21 +100,6 @@ settings:
         label: Rebuild WMI
         description: If WMIC does not work properly, try this
         rebuildButton: Rebuild WMI
-    httpProxy:
-      title: Network Proxy
-      strategy:
-        label: HTTP Proxy
-        description: Configure the proxy for network requests throughout the app, including data, images, and update downloads. Local client connections are unaffected
-        options:
-          fixed-servers: Manual Proxy
-          system: Follow System
-          direct: Off
-      host:
-        label: Proxy Host
-        description: The host of the proxy server
-      port:
-        label: Proxy Port
-        description: The port of the proxy server
     misc:
       title: Misc
       logLevel:
@@ -226,7 +179,6 @@ settings:
       options:
         none: None
         recent: Recently Used
-        mastery: Mastery Level
     showJunglePathing:
       label: Enable Jungle Pathing
       description: Show jungle pathing analysis in ongoing-game player cards.
@@ -285,7 +237,7 @@ settings:
       title: Secondary Window
       enabled:
         label: Enable Secondary Window
-        description: View current activity, champion select controls, and champion data. Disabling this closes the secondary window.
+        description: View matchmaking progress, accept matches and use the champion bench. Disabling this closes the secondary window.
         descriptionWithIcon: Open it from the quick icon on the right side of the title bar ({icon}) or from "Secondary Window" in the tray menu.
       autoShowStages:
         label: Automatically Show Window
@@ -303,66 +255,11 @@ settings:
       showShortcut:
         label: Show Shortcut
         description: Use the shortcut key to show or hide the secondary window. If the game is in the foreground, it will automatically get pinned. Make sure the game is in borderless or windowed mode for this window to display correctly.
-      showSkinSelector:
-        label: Skin Selector
-        description: Display quick skin selection in the champion select assistant.
-    ongoingGameWindow:
-      title: Ongoing Game Overlay Window
-      titleRequireAdmin: Ongoing Game Overlay Window (Admin Required)
-      enabled:
-        label: Enable Ongoing Game Window
-        description: Display an overlay window during the game to show ongoing game information. This feature requires the game client to be in windowed or borderless mode.
-      showShortcut:
-        label: Show Shortcut
-        description: Hold the shortcut key to show the overlay window during the game
-    cdTimerWindow:
-      title: Timer Overlay Window
-      titleRequireAdmin: Timer Overlay Window (Admin Required)
-      description:
-        lineA: Enemy summoner spell timers are available only in supported modes
-        leftClick1: Left click
-        leftClick2: Start or stop this timer
-        rightDoubleClick1: Right double click
-        rightDoubleClick2: Send a started champion spell timer to in-game chat
-        wheel1: Wheel
-        wheel2: Adjust the time of a started timer
-      enabled:
-        label: Enable Timer Window
-        description: Display an overlay window during the game to show timers. This feature requires the game client to be in windowed or borderless mode.
-      showShortcut:
-        label: Show Shortcut
-        description: Use the shortcut key to show or hide the overlay window
-      resetWindowPosition:
-        label: Reset Window Position
-        description: Reset the timer window to the center of the main screen.
-        button: Reset
-      timerType:
-        label: Timer Type
-        description: Select the type of timer. The countdown mode will use the preset summoner spell time (has errors), while the count-up mode will start from 0. Note that the custom timers are always in countup mode.
-        options:
-          countdown: Countdown Mode
-          countup: Count-Up Mode
-      reverseAdjustmentDirection:
-        label: Reverse Adjustment Direction
-        description: Reverse the direction of the timer adjustment. When the wheel is moved up, the time decreases, and when the wheel is moved down, the time increases. This only takes effect when the timer type is count-up mode.
   misc:
     title: Misc
-    respawnTimer:
-      title: Respawn Timer
-      enabled:
-        label: Enable
-        description: Display an indicator in the side bar showing the remaining time until respawn.
-    streamerMode:
-      title: Streamer Mode
-      streamerMode:
-        label: Hide Sensitive Information
-        description: Hide sensitive information, such as the player's name, in the application interface.
-      useAkariStyledName:
-        label: Use Akari-Styled Name
-        description: Use the Akari-styled names in summoner placeholder.
-      contentProtection:
-        label: Content Protection
-        description: Enable content protection, which will prevent other applications from capturing the window content. Note that this may affect the normal use of some screen recording tools.
+    contentProtection:
+      label: Content Protection
+      description: Enable content protection, which will prevent other applications from capturing the window content. Note that this may affect the normal use of some screen recording tools.
   debug:
     title: Debug
     electron:
@@ -386,9 +283,8 @@ settings:
         popoverTrigger: Details
         button: Open Directory
         description:
-          full: Open the $t(common:appName) application data storage directory. This directory is created when the application is first launched. Deleting it will result in the loss of all stored content. {details}
+          full: On portable Windows builds, the database and settings are beside the executable. Quit the app before copying the whole folder. Deleting the folder removes your local data. {details}
           part2: Contains user settings, marked players, and other information.
-          part3: Temporary files for upcoming automatic updates.
           part4: Configurable setting files.
           part5: Special configuration files.
     lcuEvent:
@@ -478,8 +374,6 @@ settings:
     deleteButton: Delete
     importButton: Import
     exportButton: Export
-    streamerModeWarning: Some sensitive information will be exposed
-    showButton: Show
     deletePopconfirmContent: Confirm deletion? This operation cannot be undone
     updated: Updated
     updateFailed: Update failed {{reason}}

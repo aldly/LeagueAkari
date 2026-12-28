@@ -4,7 +4,6 @@ import { useAdministratorRelaunch } from '@renderer-shared/shards/app-common/adm
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientUxStore } from '@renderer-shared/shards/league-client-ux/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
-import { useSelfUpdateStore } from '@renderer-shared/shards/self-update/store'
 import { useSgpStore } from '@renderer-shared/shards/sgp/store'
 import { useStorageStore } from '@renderer-shared/shards/storage/store'
 import { useTranslation } from 'i18next-vue'
@@ -16,7 +15,6 @@ import {
   SIMPLE_NOTIFICATIONS_RENDERER_NAMESPACE,
   type SimpleNotificationsRendererContext
 } from './context'
-import { useSimpleNotificationsStore } from './store'
 
 export function watchAskUserToRunAsAdministrator() {
   const leagueClientUxStore = useLeagueClientUxStore()
@@ -126,45 +124,20 @@ export function watchCannotGetUxCommandLine() {
 
 export function watchHigherVersionDbWarning() {
   const storage = useStorageStore()
-  const selfUpdateStore = useSelfUpdateStore()
   const dialog = useDialog()
-  const simpleNotificationsStore = useSimpleNotificationsStore()
   const { t } = useTranslation(undefined, {
     keyPrefix: 'notifications.simple.higherVersionDb'
   })
-
-  const hasNewRelease = computed(
-    () => !!selfUpdateStore.releaseInfo?.isNew && selfUpdateStore.releaseInfo.isUpdateSupported
-  )
-
-  let inst: ReturnType<typeof dialog.warning> | null = null
-
-  watch(
-    () => hasNewRelease.value,
-    () => {
-      if (hasNewRelease.value && inst) {
-        inst.positiveButtonProps = { disabled: false }
-      }
-    }
-  )
 
   watch(
     () => storage.usingHigherVersionDb,
     (usingHigherVersionDb) => {
       if (usingHigherVersionDb) {
-        inst = dialog.warning({
+        dialog.warning({
           style: { width: '600px' },
           closable: true,
           title: () => t('title'),
-          content: () => t('content'),
-          positiveText: t('positiveText'),
-          positiveButtonProps: { disabled: !hasNewRelease.value },
-          onPositiveClick: () => {
-            if (hasNewRelease.value) {
-              simpleNotificationsStore.showNewReleaseModal = true
-            }
-            inst?.destroy()
-          }
+          content: () => t('content')
         })
       }
     },

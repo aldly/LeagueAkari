@@ -30,9 +30,6 @@ describe('ongoing-game player reload flow', () => {
     const loadSummoner = vi.spyOn(playerData, 'loadSummoner').mockResolvedValue(undefined)
     const loadRankedStats = vi.spyOn(playerData, 'loadRankedStats').mockResolvedValue(undefined)
     const loadSavedInfo = vi.spyOn(playerData, 'loadSavedInfo').mockResolvedValue(undefined)
-    const loadChampionMastery = vi
-      .spyOn(playerData, 'loadChampionMastery')
-      .mockResolvedValue(undefined)
 
     new OngoingGameIpcHandlers(context as any, matchHistory as any, playerData, {
       update: vi.fn()
@@ -45,7 +42,6 @@ describe('ongoing-game player reload flow', () => {
     expect(loadSavedInfo).toHaveBeenCalledWith('player-1', { force: true })
     expect(loadSummoner).not.toHaveBeenCalled()
     expect(loadRankedStats).not.toHaveBeenCalled()
-    expect(loadChampionMastery).not.toHaveBeenCalled()
     expect(matchHistory.loadMatchHistory).not.toHaveBeenCalled()
   })
 })

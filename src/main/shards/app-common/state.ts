@@ -75,10 +75,6 @@ export class AppCommonSettings {
    */
   theme = DEFAULT_THEME
 
-  streamerMode: boolean = false
-
-  streamerModeUseAkariStyledName: boolean = false
-
   /**
    * 这里用来记录应用偏向的数据源
    *
@@ -99,14 +95,6 @@ export class AppCommonSettings {
 
   setTheme(s: AppThemeSetting) {
     this.theme = s
-  }
-
-  setStreamerMode(s: boolean) {
-    this.streamerMode = s
-  }
-
-  setStreamerModeUseAkariStyledName(s: boolean) {
-    this.streamerModeUseAkariStyledName = s
   }
 
   setPreferredLolSource(s: 'sgp' | 'lcu') {

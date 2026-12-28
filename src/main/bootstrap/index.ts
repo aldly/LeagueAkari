@@ -10,12 +10,12 @@ import { AutoChampionConfigMain } from '@main/shards/auto-champ-config'
 import { AutoGameflowMain } from '@main/shards/auto-gameflow'
 import { AutoMiscMain } from '@main/shards/auto-misc'
 import { AutoSelectMain } from '@main/shards/auto-select'
-import { ChampionDataMain } from '@main/shards/champion-data'
 import { ClientInstallationMain } from '@main/shards/client-installation'
 import { ConfigMigrateMain } from '@main/shards/config-migrate'
 import { ExtraAssetsMain } from '@main/shards/extra-assets'
 import { FeatureGatingMain } from '@main/shards/feature-gating'
 import { GameClientMain } from '@main/shards/game-client'
+import { HextechMain } from '@main/shards/hextech'
 import { InGameSendMain } from '@main/shards/in-game-send'
 import { AkariIpcMain } from '@main/shards/ipc'
 import { KeyboardShortcutsMain } from '@main/shards/keyboard-shortcuts'
@@ -27,13 +27,10 @@ import { MobxUtilsMain } from '@main/shards/mobx-utils'
 import { NetworkMain } from '@main/shards/network'
 import { OngoingGameMain } from '@main/shards/ongoing-game'
 import { RendererDebugMain } from '@main/shards/renderer-debug'
-import { RespawnTimerMain } from '@main/shards/respawn-timer'
 import { RiotClientMain } from '@main/shards/riot-client'
 import { SavedPlayerMain } from '@main/shards/saved-player'
-import { SelfUpdateMain } from '@main/shards/self-update'
 import { SettingFactoryMain } from '@main/shards/setting-factory'
 import { SgpMain } from '@main/shards/sgp'
-import { StatisticsMain } from '@main/shards/statistics'
 import { StorageMain } from '@main/shards/storage'
 import { TrayMain } from '@main/shards/tray'
 import { WindowManagerMain } from '@main/shards/window-manager'
@@ -213,6 +210,7 @@ export function isWindows11_22H2_OrHigher() {
 export function bootstrap() {
   // transparent window 的 show 和 hide 会引起奇妙闪烁, 添加这个属性以禁用窗口动画
   app.commandLine.appendSwitch('wm-window-animations-disabled')
+  app.commandLine.appendSwitch('no-proxy-server')
 
   if (is.dev) {
     app.commandLine.appendSwitch('remote-debugging-port', '8944')
@@ -322,6 +320,7 @@ export function bootstrap() {
 
     manager.use(AkariProtocolMain)
     manager.use(GameClientMain)
+    manager.use(HextechMain)
     manager.use(LeagueClientMain)
     manager.use(LeagueClientUxMain)
     manager.use(RiotClientMain)
@@ -333,7 +332,6 @@ export function bootstrap() {
     manager.use(MainWindowUiMain)
     manager.use(TrayMain)
     manager.use(KeyboardShortcutsMain)
-    manager.use(SelfUpdateMain)
     manager.use(FeatureGatingMain)
 
     // functional shards
@@ -341,13 +339,10 @@ export function bootstrap() {
     manager.use(AutoGameflowMain)
     manager.use(AutoMiscMain)
     manager.use(AutoSelectMain)
-    manager.use(ChampionDataMain)
     manager.use(InGameSendMain)
     manager.use(OngoingGameMain)
-    manager.use(RespawnTimerMain)
     manager.use(SavedPlayerMain)
     manager.use(SgpMain)
-    manager.use(StatisticsMain)
 
     // other
     manager.use(ExtraAssetsMain)

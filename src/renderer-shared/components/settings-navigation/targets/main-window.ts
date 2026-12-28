@@ -41,30 +41,6 @@ export const mainWindowTargets = [
     ]
   },
   {
-    groupKeys: ['settings.app.title', 'settings.app.selfUpdate.title'],
-    targets: [
-      {
-        id: 'app.self-update',
-        labelKey: 'settings.app.selfUpdate.title',
-        searchable: false
-      },
-      {
-        id: 'app.self-update.auto-check',
-        labelKey: 'settings.app.selfUpdate.autoCheckUpdates.label',
-        descriptionKey: 'settings.app.selfUpdate.autoCheckUpdates.description'
-      },
-      {
-        id: 'app.self-update.auto-download',
-        labelKey: 'settings.app.selfUpdate.autoDownloadUpdates.label',
-        descriptionKey: 'settings.app.selfUpdate.autoDownloadUpdates.description'
-      },
-      {
-        id: 'app.self-update.check',
-        labelKey: 'settings.app.selfUpdate.checkUpdates'
-      }
-    ]
-  },
-  {
     groupKeys: ['settings.app.title', 'settings.app.mainWindowUi.title'],
     targets: [
       {
@@ -107,31 +83,6 @@ export const mainWindowTargets = [
         id: 'app.lcu-connection.rebuild-wmi',
         labelKey: 'settings.app.lcConnection.rebuildWmi.label',
         descriptionKey: 'settings.app.lcConnection.rebuildWmi.description'
-      }
-    ]
-  },
-  {
-    groupKeys: ['settings.app.title', 'settings.app.httpProxy.title'],
-    targets: [
-      {
-        id: 'app.http-proxy',
-        labelKey: 'settings.app.httpProxy.title',
-        searchable: false
-      },
-      {
-        id: 'app.misc.http-proxy.strategy',
-        labelKey: 'settings.app.httpProxy.strategy.label',
-        descriptionKey: 'settings.app.httpProxy.strategy.description'
-      },
-      {
-        id: 'app.misc.http-proxy.host',
-        labelKey: 'settings.app.httpProxy.host.label',
-        descriptionKey: 'settings.app.httpProxy.host.description'
-      },
-      {
-        id: 'app.misc.http-proxy.port',
-        labelKey: 'settings.app.httpProxy.port.label',
-        descriptionKey: 'settings.app.httpProxy.port.description'
       }
     ]
   },
@@ -288,11 +239,6 @@ export const mainWindowTargets = [
         descriptionKey: 'settings.multiWindow.secondaryWindow.opacity.description'
       },
       {
-        id: 'multi-window.secondary.skin-selector',
-        labelKey: 'settings.multiWindow.secondaryWindow.showSkinSelector.label',
-        descriptionKey: 'settings.multiWindow.secondaryWindow.showSkinSelector.description'
-      },
-      {
         id: 'multi-window.secondary.reset-position',
         labelKey: 'settings.multiWindow.secondaryWindow.resetWindowPosition.label',
         descriptionKey: 'settings.multiWindow.secondaryWindow.resetWindowPosition.description'
@@ -300,97 +246,12 @@ export const mainWindowTargets = [
     ]
   },
   {
-    groupKeys: ['settings.multiWindow.title', 'settings.multiWindow.ongoingGameWindow.title'],
+    groupKeys: ['settings.misc.title'],
     targets: [
       {
-        id: 'multi-window.ongoing-game',
-        labelKey: 'settings.multiWindow.ongoingGameWindow.title',
-        searchable: false
-      },
-      {
-        id: 'multi-window.ongoing-game.enabled',
-        labelKey: 'settings.multiWindow.ongoingGameWindow.enabled.label',
-        descriptionKey: 'settings.multiWindow.ongoingGameWindow.enabled.description'
-      },
-      {
-        id: 'multi-window.ongoing-game.shortcut',
-        labelKey: 'settings.multiWindow.ongoingGameWindow.showShortcut.label',
-        descriptionKey: 'settings.multiWindow.ongoingGameWindow.showShortcut.description'
-      }
-    ]
-  },
-  {
-    groupKeys: ['settings.multiWindow.title', 'settings.multiWindow.cdTimerWindow.title'],
-    targets: [
-      {
-        id: 'multi-window.cd-timer',
-        labelKey: 'settings.multiWindow.cdTimerWindow.title',
-        searchable: false
-      },
-      {
-        id: 'multi-window.cd-timer.enabled',
-        labelKey: 'settings.multiWindow.cdTimerWindow.enabled.label',
-        descriptionKey: 'settings.multiWindow.cdTimerWindow.enabled.description'
-      },
-      {
-        id: 'multi-window.cd-timer.shortcut',
-        labelKey: 'settings.multiWindow.cdTimerWindow.showShortcut.label',
-        descriptionKey: 'settings.multiWindow.cdTimerWindow.showShortcut.description'
-      },
-      {
-        id: 'multi-window.cd-timer.reset-position',
-        labelKey: 'settings.multiWindow.cdTimerWindow.resetWindowPosition.label',
-        descriptionKey: 'settings.multiWindow.cdTimerWindow.resetWindowPosition.description'
-      },
-      {
-        id: 'multi-window.cd-timer.type',
-        labelKey: 'settings.multiWindow.cdTimerWindow.timerType.label',
-        descriptionKey: 'settings.multiWindow.cdTimerWindow.timerType.description'
-      },
-      {
-        id: 'multi-window.cd-timer.reverse-adjustment',
-        labelKey: 'settings.multiWindow.cdTimerWindow.reverseAdjustmentDirection.label',
-        descriptionKey: 'settings.multiWindow.cdTimerWindow.reverseAdjustmentDirection.description'
-      }
-    ]
-  },
-  {
-    groupKeys: ['settings.misc.title', 'settings.misc.respawnTimer.title'],
-    targets: [
-      {
-        id: 'misc.respawn-timer',
-        labelKey: 'settings.misc.respawnTimer.title',
-        searchable: false
-      },
-      {
-        id: 'misc.respawn-timer.enabled',
-        labelKey: 'settings.misc.respawnTimer.enabled.label',
-        descriptionKey: 'settings.misc.respawnTimer.enabled.description'
-      }
-    ]
-  },
-  {
-    groupKeys: ['settings.misc.title', 'settings.misc.streamerMode.title'],
-    targets: [
-      {
-        id: 'misc.streamer-mode',
-        labelKey: 'settings.misc.streamerMode.title',
-        searchable: false
-      },
-      {
-        id: 'misc.streamer-mode.enabled',
-        labelKey: 'settings.misc.streamerMode.streamerMode.label',
-        descriptionKey: 'settings.misc.streamerMode.streamerMode.description'
-      },
-      {
-        id: 'misc.streamer-mode.akari-name',
-        labelKey: 'settings.misc.streamerMode.useAkariStyledName.label',
-        descriptionKey: 'settings.misc.streamerMode.useAkariStyledName.description'
-      },
-      {
-        id: 'misc.streamer-mode.content-protection',
-        labelKey: 'settings.misc.streamerMode.contentProtection.label',
-        descriptionKey: 'settings.misc.streamerMode.contentProtection.description'
+        id: 'misc.content-protection',
+        labelKey: 'settings.misc.contentProtection.label',
+        descriptionKey: 'settings.misc.contentProtection.description'
       }
     ]
   },

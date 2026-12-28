@@ -22,8 +22,6 @@ import {
   watch
 } from 'vue'
 
-import { PlayerTabsRenderer } from '@main-window/shards/player-tabs'
-
 import { type PlayerTabDataSourceDecision, toLoadStatus } from './source-selection'
 
 export type SummonerContext = {
@@ -58,7 +56,6 @@ export function provideSummoner(props: {
   const lc = useInstance(LeagueClientRenderer)
   const rc = useInstance(RiotClientRenderer)
   const log = useInstance(LoggerRenderer)
-  const pt = useInstance(PlayerTabsRenderer)
   const lcs = useLeagueClientStore()
 
   const isLoading = ref(false)
@@ -187,23 +184,6 @@ export function provideSummoner(props: {
 
       if (me && me.puuid === puuid.value && decision.type === 'load' && decision.source === 'lcu') {
         summoner.value = toSummoner({ source: 'lcu', data: me, puuid: me.puuid })
-      }
-    }
-  )
-
-  watch(
-    () => summoner.value,
-    (summoner) => {
-      if (summoner && summoner.puuid !== lcs.summoner.me?.puuid) {
-        pt.saveSearchHistory({
-          puuid: summoner.puuid,
-          sgpServerId: sgpServerId.value,
-          summoner: {
-            profileIconId: summoner.profileIconId,
-            gameName: summoner.gameName,
-            tagLine: summoner.tagLine
-          }
-        })
       }
     }
   )

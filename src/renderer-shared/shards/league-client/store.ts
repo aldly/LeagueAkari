@@ -3,8 +3,7 @@ import { UxCommandLine } from '@shared/shards/league-client-ux'
 import {
   ChampSelectSession,
   GridChamp,
-  OngoingChampionSwap,
-  SkinSelectorInfo
+  OngoingChampionSwap
 } from '@shared/types/league-client/champ-select'
 import { ChatPerson, Conversation } from '@shared/types/league-client/chat'
 import {
@@ -89,8 +88,7 @@ export const useLeagueClientStore = defineStore('shard:league-client-renderer', 
     currentBannableChampionIds: new Set() as Set<number>,
     disabledChampionIds: new Set() as Set<number>,
     ongoingChampionSwap: null as OngoingChampionSwap | null,
-    gridChampions: {} as Record<number, GridChamp>,
-    skinSelectorInfo: null as SkinSelectorInfo | null
+    gridChampions: {} as Record<number, GridChamp>
   })
 
   const chat = shallowReactive({

@@ -130,10 +130,6 @@ titlebar:
     open: Search
     summoner: Summoner Search
     settings: Settings Search
-    streamerModeTitle: Streamer Mode
-    streamerModeWarning: Searching for players will expose sensitive information, continue?
-    continue: Continue
-    cancel: Cancel
   actions:
     notice: Notice
     noticeSummary: Notice Summary
@@ -168,8 +164,6 @@ navigation:
       toolkit: Toolkit
       test: Test
     status:
-      respawned: Respawned
-      respawnedContent: You have respawned in the game, have fun!
       currentConnected: Connected
       launchedClients: Launched Clients
       noClientTitle: No Available Client
@@ -180,13 +174,6 @@ navigation:
       unknown: Unknown
       connectedClient: Connected Client
       launchedClientPlaceholder: Launched Client {{index}}
-      update:
-        available: Download update
-        downloading: Downloading {{progress}}%
-        retry: Retry download
-        ready: Restart to update
-      respawnTimer:
-        detail: Respawn in {{seconds}} s ({{totalSeconds}} s)
 startup:
   launcher:
     tcls: TCLS Client
@@ -194,27 +181,11 @@ startup:
     riotClient: Riot Client
     successMessage: 'Successfully launched: {{name}}'
     failedMessage: 'Failed to launch {{name}}: {{reason}}'
-    newVersionAvailable: New
 backgroundTasks:
   taskTitle: Ongoing Tasks ({{count}})
   emptyPlaceholder: No background tasks
 
 secondaryWindow:
-  championData: Champion Data
-  backToActivity: Back to $t(activity.title)
-  itemSet:
-    import: Import
-    description: Import the full item set
-    connect: Connect to the League client to import the full item set
-    success: Item set imported
-    failed: 'Could not import the item set: {{reason}}'
-    writtenToChat: '[$t(common:appName)] Imported item set: {{name}}'
-  sectionNavigation: On this page
-  itemProgression:
-    kind: Build statistics type
-    single: Items
-    singleStage: Item {{order}}
-    combinedStage: '{{order}} items'
   settings: Settings
   close: Close
   minimize: Minimize

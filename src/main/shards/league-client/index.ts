@@ -15,7 +15,6 @@ import { LeagueClientConnectionController } from './connection-controller'
 import {
   LEAGUE_CLIENT_CONNECT_RETRY_INTERVAL,
   LEAGUE_CLIENT_HTTP_PING_URL,
-  LEAGUE_CLIENT_ITEM_SET_PREFIX,
   LEAGUE_CLIENT_MAIN_NAMESPACE,
   LEAGUE_CLIENT_PROCESS_NAME,
   LEAGUE_CLIENT_REQUEST_TIMEOUT_MS,
@@ -36,7 +35,6 @@ export class LeagueClientMain implements IAkariShardInitDispose {
   static CONNECT_TO_LC_RETRY_INTERVAL = LEAGUE_CLIENT_CONNECT_RETRY_INTERVAL
   static HTTP_PING_URL = LEAGUE_CLIENT_HTTP_PING_URL
   static REQUEST_TIMEOUT_MS = LEAGUE_CLIENT_REQUEST_TIMEOUT_MS
-  static FIXED_ITEM_SET_PREFIX = LEAGUE_CLIENT_ITEM_SET_PREFIX
   static PROCESS_NAME = LEAGUE_CLIENT_PROCESS_NAME
 
   public readonly settings = new LeagueClientSettings()
@@ -150,10 +148,6 @@ export class LeagueClientMain implements IAkariShardInitDispose {
 
   async request<T = any, D = any>(config: AxiosRequestConfig<D>) {
     return this._connectionController.request<T, D>(config)
-  }
-
-  async writeItemSetsToDisk(itemSets: any[] | null, clearPrevious = true) {
-    return this._operationsExecutor.writeItemSetsToDisk(itemSets, clearPrevious)
   }
 
   async peekClient(auth: UxCommandLine) {

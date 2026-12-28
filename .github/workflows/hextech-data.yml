@@ -1,0 +1,57 @@
+name: Hextech statistics
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish validated public statistics to hextech-data
+        type: boolean
+        default: false
+  schedule:
+    - cron: '38 * * * *'
+
+concurrency: hextech-data
+permissions:
+  contents: read
+
+jobs:
+  statistics:
+    if: github.event_name == 'workflow_dispatch' || vars.HEXTECH_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the data processor dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/processor"
+          npm install --prefix "$RUNNER_TEMP/processor" --ignore-scripts --no-audit --no-fund zod@$(node -p "require('./package.json').dependencies.zod.slice(1)")
+          ln -s "$RUNNER_TEMP/processor/node_modules" node_modules
+      - name: Read the last published catalog and compatibility pointer
+        run: |
+          target="$RUNNER_TEMP/hextech-data"
+          if git ls-remote --exit-code origin refs/heads/hextech-data >/dev/null; then
+            git fetch --depth=1 origin refs/heads/hextech-data
+            git worktree add --detach "$target" FETCH_HEAD
+          else
+            git worktree add --orphan -b hextech-data "$target"
+          fi
+          echo "HEXTECH_PRIOR_FEED=$target" >> "$GITHUB_ENV"
+      - name: Build and verify the public snapshot
+        env:
+          HEXTECH_COMPAT_FEEDS: 'true'
+        run: node scripts/hextech-data.mjs
+      - name: Publish public statistics, catalog metadata and source notices
+        if: inputs.publish || github.event_name == 'schedule'
+        run: |
+          target="$HEXTECH_PRIOR_FEED"
+          cp -R dist/hextech-data/. "$target/"
+          cd "$target"
+          git add -- revision.json statistics.gz icons.json latest-v2.json releases
+          if test -f latest.json; then git add -- latest.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'data(hextech): refresh public statistics'
+          git push origin HEAD:refs/heads/hextech-data

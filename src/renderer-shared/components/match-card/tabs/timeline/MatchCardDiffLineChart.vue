@@ -130,16 +130,8 @@ const { t } = useTranslation()
 
 const teamName = useTeamName()
 
-const {
-  basicInfo,
-  details,
-  frames,
-  participants,
-  teams,
-  loadingDetails,
-  loadDetails,
-  hidePrivacy
-} = useMatchCard()
+const { basicInfo, details, frames, participants, teams, loadingDetails, loadDetails } =
+  useMatchCard()
 
 // damageDealt 和 damageTaken 只在 sgp 中可用
 type Metric = 'gold' | 'cs' | 'exp' | 'damageDealt' | 'damageTaken'
@@ -327,14 +319,8 @@ const chartData = computed(() => {
     }
   }
 
-  const getName = (
-    participantId: number,
-    participant?: MatchParticipant,
-    hidePrivacy: boolean = false
-  ) => {
+  const getName = (participantId: number, participant?: MatchParticipant) => {
     if (!participant) return t('matchCard.diffLineChart.playerLabel', { id: participantId })
-
-    if (hidePrivacy) return resources.champions.name(participant.championId)
 
     return `${participant.gameName} #${participant.tagLine}`
   }
@@ -345,7 +331,7 @@ const chartData = computed(() => {
     const participant = participants.value.find((p) => p.participantId === participantId)
 
     return {
-      label: getName(participantId, participant, hidePrivacy.value),
+      label: getName(participantId, participant),
       data: extractMetricData(participantId, selectedMetric.value),
       borderColor: playerColors[i % playerColors.length],
       backgroundColor: playerColors[i % playerColors.length] + '40', // 添加透明度

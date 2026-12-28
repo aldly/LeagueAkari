@@ -7,7 +7,6 @@
       :puuid="previewingGame.puuid"
       :summary="previewingGame.summary"
       :details="previewingGame.details"
-      :hide-privacy="as.settings.streamerMode"
       can-dry-run-ongoing-game
       @navigate-to-summoner-by-puuid="navigateToTabByPuuid"
       @dry-run-ongoing-game="handleDryRunOngoingGame"

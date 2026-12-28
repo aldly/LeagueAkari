@@ -14,7 +14,7 @@
             <div
               class="flex h-full items-center justify-center bg-black/20 font-bold dark:bg-black/30"
             >
-              Streamer mode mask
+              Content mask
             </div>
           </template>
         </MaskedComponent>
@@ -35,18 +35,6 @@
         </VerticalExpand>
       </div>
     </StoryPanel>
-
-    <StoryPanel title="Streamer text">
-      <div class="bg-la-tint/5 rounded p-3 text-sm">
-        <StreamerModeMaskedText>
-          Akari#2026
-          <template #masked>***#****</template>
-        </StreamerModeMaskedText>
-      </div>
-      <div class="text-la-fg/50 mt-2 text-xs">
-        默认 Storybook store 中 streamer mode 关闭，因此展示原文。
-      </div>
-    </StoryPanel>
   </div>
 </template>
 
@@ -56,7 +44,6 @@ import { ref } from 'vue'
 
 import HorizontalExpand from '../../HorizontalExpand.vue'
 import MaskedComponent from '../../MaskedComponent.vue'
-import StreamerModeMaskedText from '../../StreamerModeMaskedText.vue'
 import VerticalExpand from '../../VerticalExpand.vue'
 import StoryPanel from '../StoryPanel.vue'
 

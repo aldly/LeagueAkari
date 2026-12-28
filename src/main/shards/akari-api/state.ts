@@ -4,7 +4,6 @@ import type {
   AkariFeatureGateSnapshot,
   AkariLeagueServersConfig,
   AkariNotice,
-  AkariRelease,
   AkariSupportedQueuesConfig
 } from '@shared/shards/akari-api'
 import { makeAutoObservable, observableRef } from 'mobx'
@@ -23,15 +22,9 @@ export class AkariApiState {
 
   notice: AkariNotice | null = null
   contactChannels: AkariContactChannels | null = null
-  latestRelease: AkariRelease | null = null
-
-  setLatestRelease(value: AkariRelease | null) {
-    this.latestRelease = value
-  }
 
   isUpdatingNotice = false
   isUpdatingContactChannels = false
-  isUpdatingLatestRelease = false
   isUpdatingFeatureGates = false
   isUpdatingLeagueServers = false
   isUpdatingSupportedQueues = false
@@ -69,10 +62,6 @@ export class AkariApiState {
     this.isUpdatingContactChannels = value
   }
 
-  setUpdatingLatestRelease(value: boolean) {
-    this.isUpdatingLatestRelease = value
-  }
-
   setUpdatingFeatureGates(value: boolean) {
     this.isUpdatingFeatureGates = value
   }
@@ -96,8 +85,7 @@ export class AkariApiState {
       supportedQueues: observableRef,
       autoSelectGroups: observableRef,
       notice: observableRef,
-      contactChannels: observableRef,
-      latestRelease: observableRef
+      contactChannels: observableRef
     })
   }
 }

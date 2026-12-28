@@ -49,32 +49,11 @@ export interface AkariContactChannels {
   updatedAt: string
 }
 
-export interface AkariReleaseArtifact {
-  platform: string
-  arch: string
-  fileName: string
-  size: number
-  contentType: string
-  sha256: string | null
-  downloadUrl: string
-}
-
-export interface AkariRelease {
-  version: string
-  publishedAt: string
-  description: string
-  artifacts: AkariReleaseArtifact[]
-}
-
 export interface AkariApiErrorBody {
   error: {
     code: string
     message: string
   }
-}
-
-export interface AkariStatisticsRecordCreated {
-  id: number
 }
 
 export interface AkariConfigMetadata {

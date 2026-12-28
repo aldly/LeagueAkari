@@ -14,7 +14,6 @@
         :puuid="puuid"
         :details="details"
         :loading-details="loadingDetails"
-        :hide-privacy="hidePrivacy"
         :replay-state="replayState"
         :can-dry-run-ongoing-game="canDryRunOngoingGame"
         @navigate-to-summoner-by-puuid="handleNavigateToSummonerByPuuid"
@@ -51,7 +50,6 @@ const {
   summary,
   details = null,
   puuid,
-  hidePrivacy = false,
   loadingDetails = false,
   replayState = null,
   canDryRunOngoingGame = false,

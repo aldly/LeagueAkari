@@ -158,7 +158,6 @@ championAnalysis:
   overviewTab: 综合
   positionTab: 位置
   jungleTab: 打野
-  masteryTab: 熟练度
   games: '{{count}} 场对局'
   games_one: '{{count}} 场对局'
   games_other: '{{count}} 场对局'

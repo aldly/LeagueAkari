@@ -9,7 +9,7 @@
   </SettingsSection>
 
   <SettingsSection
-    v-for="(tagInfo, index) of tags"
+    v-for="tagInfo of tags"
     :key="tagInfo.selfPuuid"
     :title="t('playerTabs.taggedStatus.title')"
   >
@@ -30,14 +30,9 @@
           />
         </template>
         <span class="max-w-28 truncate">
-          <StreamerModeMaskedText>
-            <template #masked>
-              {{ maskedMarkerName(tagInfo.selfPuuid, index) }}
-            </template>
-            {{ cachedSummoners[tagInfo.selfPuuid].gameName }} #{{
-              cachedSummoners[tagInfo.selfPuuid].tagLine
-            }}
-          </StreamerModeMaskedText>
+          {{ cachedSummoners[tagInfo.selfPuuid].gameName }} #{{
+            cachedSummoners[tagInfo.selfPuuid].tagLine
+          }}
         </span>
       </NButton>
       <NPopconfirm
@@ -57,7 +52,7 @@
     </template>
     <NScrollbar class="max-h-25">
       <div class="text-la-fg/90 p-3 text-[13px] wrap-anywhere whitespace-pre-wrap">
-        {{ masked(tagInfo.tag || '') }}
+        {{ tagInfo.tag || '' }}
       </div>
     </NScrollbar>
   </SettingsSection>
@@ -66,9 +61,7 @@
 <script setup lang="ts">
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
 import SettingsSection from '@renderer-shared/components/settings-navigation/SettingsSection.vue'
-import StreamerModeMaskedText from '@renderer-shared/components/StreamerModeMaskedText.vue'
 import { useComponentName } from '@renderer-shared/composables/useComponentName'
-import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useSummonerFetch } from '@renderer-shared/composables/useSummonerFetch'
 import { useInstance } from '@renderer-shared/shards'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
@@ -98,7 +91,6 @@ const { preferredSource, isCrossRegion, sgpServerId, sgpApiStatus, navigateToSum
   usePlayerTab()
 const { summoner } = useSummoner()
 const { tags, removeTag, loadTags } = useTags()
-const { masked, summonerName: streamerSummonerName } = useStreamerModeMaskedText()
 
 const handleToSummoner = (puuid: string) => {
   navigateToSummonerByPuuid(puuid, true)
@@ -118,8 +110,6 @@ const handleRemoveTag = async (puuid: string, selfPuuid: string) => {
 const { getSummoners } = useSummonerFetch()
 
 const cachedSummoners = ref<Record<string, Summoner>>({})
-
-const maskedMarkerName = (puuid: string, index: number) => streamerSummonerName(puuid, index)
 
 const dataSourceDecision = computed(() =>
   toLoadStatus({

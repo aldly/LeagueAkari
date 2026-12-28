@@ -1,0 +1,21 @@
+{
+  "patch": "16.24",
+  "seq": 29,
+  "asOf": "2026-12-23T11:00:00+08:00",
+  "digest": "81eb112e4a128c60bf04948f68b7778bb090944dbd49fe18ad2080e9341be886",
+  "bytes": 240286,
+  "sha256": "639838fada694b543e1186ae063e575b77735e24b6ab0e1b149e61a4d8413070",
+  "license": "CC BY-NC 4.0",
+  "source": "https://github.com/czgreat/aramhex-data",
+  "terms": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "popularity": {
+    "attribution": "Data: arammayhem.com",
+    "source": "https://arammayhem.com/data/",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "asOf": "2026-12-27",
+    "patch": "26.24",
+    "changes": "Matched active augment names and rarities to CN IDs. Independent limited sample."
+  },
+  "changes": "Reduced normal-mode win and holding counts, ranked item suggestions, GTIMG catalog labels and paths."
+}

@@ -24,7 +24,6 @@ const {
   summary,
   puuid,
   details = null,
-  hidePrivacy = false,
   loadingDetails = false,
   replayState = null,
   canDryRunOngoingGame = false
@@ -42,7 +41,6 @@ provideMatchCard({
   summary: () => summary,
   puuid: () => puuid,
   details: () => details,
-  hidePrivacy: () => hidePrivacy,
   loadingDetails: () => loadingDetails,
   replayState: () => replayState,
   canDryRunOngoingGame: () => canDryRunOngoingGame,

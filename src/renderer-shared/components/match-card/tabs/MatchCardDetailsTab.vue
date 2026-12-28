@@ -5,7 +5,7 @@
     class="border-la-line/5 max-h-142 rounded border border-solid"
   >
     <div class="bg-la-tint/5 mb-1 flex items-center gap-4 px-2 py-1">
-      <div class="text-la-fg/80 dark:text-la-fg/60 text-[11px]" v-if="!hidePrivacy">
+      <div class="text-la-fg/80 dark:text-la-fg/60 text-[11px]">
         {{ t('matchCard.detailsTab.gameId') }}:
         <span class="select-text">{{ basicInfo.gameId }}</span> ({{ basicInfo.dataSource }})
       </div>
@@ -44,11 +44,7 @@
           >
             <div
               class="flex items-center justify-center"
-              :title="
-                hidePrivacy
-                  ? resources.champions.name(p.championId)
-                  : `${p.identity.gameName} #${p.identity.tagLine}`
-              "
+              :title="`${p.identity.gameName} #${p.identity.tagLine}`"
             >
               <ChampionIcon
                 :champion-id="p.championId"
@@ -117,7 +113,6 @@
 <script setup lang="tsx">
 import ChampionIcon from '@renderer-shared/components/widgets/ChampionIcon.vue'
 import { useCompositionAwareInput } from '@renderer-shared/composables/useCompositionAwareInput'
-import { useAkariResourceProvider } from '@renderer-shared/providers/akari-resource'
 import { refDebounced } from '@vueuse/core'
 import dayjs from 'dayjs'
 import { useTranslation } from 'i18next-vue'
@@ -136,7 +131,7 @@ import {
 import { getTeamColor } from '../utils/theme'
 import StatsBarChart from '../widgets/StatsBarChart.vue'
 
-const { basicInfo, hidePrivacy } = useMatchCard()
+const { basicInfo } = useMatchCard()
 
 const scrollbarRef = ref<InstanceType<typeof NScrollbar> | null>(null)
 
@@ -152,7 +147,6 @@ const handleHeaderWheel = (e: WheelEvent) => {
   })
 }
 
-const resources = useAkariResourceProvider()
 const rawStats = useRawDetails()
 const valueRenderer = useValueRenderer()
 const {

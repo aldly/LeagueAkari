@@ -16,16 +16,6 @@ playerSearch:
   noResultHintFuzzyExample: 船见结衣
   noResultHintExactExample: '岁纳京子 #12345'
   noResultHintPuuidExample: deadbeef-cafe-5eed-babe-f00df00df00d
-  recentVisits: 最近访问
-  pinned: 置顶 ({{count}})
-  recent: 近期 ({{count}})
-  noRecentVisits: 暂无最近访问
-  friends: 好友 ({{count}})
-  noFriends: 暂无好友
-  getFriendsFailed: 获取好友列表失败
-  spectate: 观战
-  spectateStarted: 正在启动观战
-  spectateFailed: 启动观战失败：{{reason}}
 playerTags:
   editModal:
     title: 编辑玩家标记
@@ -72,14 +62,6 @@ playerTabs:
     empty: 无内容
     crossRegion: 跨区环境
     unavailable: 无法获取排位队列信息
-  challenges:
-    titleAssets: 资产
-    champions: 英雄
-    championSkins: 皮肤
-    wardSkins: 守卫皮肤
-    summonerIcons: 召唤师图标
-    emotes: 表情
-    chromaSkins: 炫彩皮肤
   titlebar:
     loading: 加载中...
     refresh: 刷新
@@ -633,30 +615,6 @@ playerTabs:
     level4Short: 4 级抓
     winningStreak: '{{count}} 连胜'
     losingStreak: '{{count}} 连败'
-  championMastery:
-    title: 英雄点数
-    viewAll: 查看更多
-    modalTitle: 全部英雄点数
-    filteredChampions: '{{count}} / {{total}} 个英雄'
-    filterPlaceholder: 按英雄名、拼音或 ID 筛选
-    score: 总分 {{score}}
-    level: '{{level}} 级'
-    levelLabel: 等级
-    points: '{{points}} 英雄点数'
-    pointsLabel: 英雄点数
-    highestGrade: 最高评分 {{grade}}
-    highestGradeLabel: 最高评分
-    seasonMilestone: 本季里程碑 {{milestone}}
-    seasonMilestoneLabel: 本季里程碑
-    lastPlayTime: 最近使用 {{time}}
-    lastPlayTimeLabel: 最近使用
-    progressLabel: 进度
-    progress: 进度 {{since}} / +{{until}}
-    tokensEarnedLabel: 代币
-    tokensEarned: '{{count}} 枚代币'
-    noData: 暂无英雄点数数据
-    noFilterResult: 无匹配英雄
-    loadFailed: 加载英雄点数失败：{{reason}}
   recentPlayers:
     teammatesTitle: 最近队友
     opponentsTitle: 最近对手

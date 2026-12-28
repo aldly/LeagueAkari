@@ -51,7 +51,6 @@ const createContext = (overrides: Partial<PlayerCardTagContext> = {}): PlayerCar
     cachedGames: {},
     locale: 'zh-CN',
     t: ((key: string) => key) as PlayerCardTagContext['t'],
-    masked: (text: string) => text,
     navigateToSummonerByPuuid: () => {},
     previewEncounteredGame: () => {},
     ...overrides

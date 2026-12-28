@@ -30,6 +30,10 @@ export class AppCommonRenderer implements IAkariShardInitDispose {
     return this._ipc.call(APP_COMMON_MAIN_NAMESPACE, 'getVersion') as Promise<string>
   }
 
+  uninstallApp() {
+    return this._ipc.call(APP_COMMON_MAIN_NAMESPACE, 'uninstallApp')
+  }
+
   openUserDataDir() {
     return this._ipc.call(APP_COMMON_MAIN_NAMESPACE, 'openUserDataDir')
   }
@@ -48,14 +52,6 @@ export class AppCommonRenderer implements IAkariShardInitDispose {
 
   setTheme(s: AppThemeSetting) {
     return this._settingUtils.set(APP_COMMON_MAIN_NAMESPACE, 'theme', s)
-  }
-
-  setStreamerMode(s: boolean) {
-    return this._settingUtils.set(APP_COMMON_MAIN_NAMESPACE, 'streamerMode', s)
-  }
-
-  setStreamerModeUseAkariStyledName(s: boolean) {
-    return this._settingUtils.set(APP_COMMON_MAIN_NAMESPACE, 'streamerModeUseAkariStyledName', s)
   }
 
   setPreferredLolSource(s: 'sgp' | 'lcu') {

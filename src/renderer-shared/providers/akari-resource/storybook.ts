@@ -300,10 +300,6 @@ export function createStorybookAkariResourceProvider(
       searchKeywords(id) {
         const alias = state.value.champions.get(id)?.alias
         return alias ? [alias] : []
-      },
-
-      aramBalance() {
-        return null
       }
     },
 

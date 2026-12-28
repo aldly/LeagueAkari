@@ -6,8 +6,6 @@ tray:
   dev:
     toggleMainWindowDevtools: Toggle DevTools - Main Window
     toggleSecondaryWindowDevtools: Toggle DevTools - Secondary Window
-    toggleOngoingGameWindowDevtools: Toggle DevTools - Ongoing Game Window
-    toggleCdTimerWindowDevtools: Toggle DevTools - Cooldown Timer Window
   adjustAllWindowPositions: Adjust All Window Positions
 
 windowOpenHandler:
@@ -45,12 +43,6 @@ auto-select-main:
   complete-pick: Will complete pick {{champion}} in {{seconds}} seconds
   intent-pick: Will intent pick {{champion}} in {{seconds}} seconds
   user-takeover: User intervened in the automatic process
-
-self-update-main:
-  title: Self Update
-  start-update: Starting update $t(common:appName)
-  updateOnQuit: Updated Applied. Restart the application to apply the update
-  lastUpdateSuccess: Updated to {{version}}
 
 auto-champ-config-main:
   summonerSpells:

@@ -1,11 +1,9 @@
 import {
-  CarouselSkins,
   ChampSelectSession,
   ChampSelectSummoner,
   GridChamp,
   MySelection,
-  OngoingChampionSwap,
-  SkinSelectorInfo
+  OngoingChampionSwap
 } from '@shared/types/league-client/champ-select'
 import { AxiosInstance } from 'axios'
 
@@ -158,22 +156,6 @@ export class ChampSelectHttpApi {
     })
   }
 
-  setSkin(id: number, options: HttpApiRequestOptions = {}) {
-    return this._http.patch(
-      '/lol-champ-select/v1/session/my-selection',
-      {
-        selectedSkinId: id
-      },
-      { signal: options.signal }
-    )
-  }
-
-  getCarouselSkins(options: HttpApiRequestOptions = {}) {
-    return this._http.get<CarouselSkins[]>('/lol-champ-select/v1/skin-carousel-skins', {
-      signal: options.signal
-    })
-  }
-
   getMySelections(options: HttpApiRequestOptions = {}) {
     return this._http.get<MySelection>('/lol-champ-select/v1/session/my-selection', {
       signal: options.signal
@@ -185,12 +167,6 @@ export class ChampSelectHttpApi {
     options: HttpApiRequestOptions = {}
   ) {
     return this._http.patch<void>('/lol-champ-select/v1/session/my-selection', data, {
-      signal: options.signal
-    })
-  }
-
-  getSkinSelectorInfo(options: HttpApiRequestOptions = {}) {
-    return this._http.get<SkinSelectorInfo>('/lol-champ-select/v1/skin-selector-info', {
       signal: options.signal
     })
   }

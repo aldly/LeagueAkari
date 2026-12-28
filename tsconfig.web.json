@@ -6,10 +6,8 @@
     "src/renderer/src-main-window/**/*.vue",
     "src/renderer/src-secondary-window/**/*",
     "src/renderer/src-secondary-window/**/*.vue",
-    "src/renderer/src-ongoing-game-window/**/*",
-    "src/renderer/src-ongoing-game-window/**/*.vue",
-    "src/renderer/src-cd-timer-window/**/*",
-    "src/renderer/src-cd-timer-window/**/*.vue",
+    "src/renderer/src-hextech-overlay/**/*",
+    "src/renderer/src-hextech-overlay/**/*.vue",
     "src/preload/*.d.ts",
     "src/shared/**/*",
     "src/renderer-shared/**/*",
@@ -25,8 +23,7 @@
     "paths": {
       "@main-window/*": ["./src/renderer/src-main-window/*"],
       "@secondary-window/*": ["./src/renderer/src-secondary-window/*"],
-      "@ongoing-game-window/*": ["./src/renderer/src-ongoing-game-window/*"],
-      "@cd-timer-window/*": ["./src/renderer/src-cd-timer-window/*"],
+      "@hextech-overlay/*": ["./src/renderer/src-hextech-overlay/*"],
       "@shared/*": ["./src/shared/*"],
       "@renderer-shared/*": ["./src/renderer-shared/*"]
     },

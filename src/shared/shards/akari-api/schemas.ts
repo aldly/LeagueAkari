@@ -7,7 +7,6 @@ import type {
   AkariFeatureGateSnapshot,
   AkariLeagueServersConfig,
   AkariNotice,
-  AkariRelease,
   AkariSupportedQueuesConfig
 } from './types'
 
@@ -166,26 +165,5 @@ export const AkariSupportedQueuesConfigSchema: z.ZodType<AkariSupportedQueuesCon
   .object({
     ...ConfigMetadataShape,
     queues: z.array(z.number())
-  })
-  .passthrough()
-
-export const AkariReleaseSchema: z.ZodType<AkariRelease> = z
-  .object({
-    version: z.string(),
-    publishedAt: z.iso.datetime({ offset: true }),
-    description: z.string(),
-    artifacts: z.array(
-      z
-        .object({
-          platform: z.string(),
-          arch: z.string(),
-          fileName: z.string(),
-          size: z.number(),
-          contentType: z.string(),
-          sha256: z.string().nullable(),
-          downloadUrl: z.url()
-        })
-        .passthrough()
-    )
   })
   .passthrough()

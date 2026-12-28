@@ -2,6 +2,7 @@ import { app } from 'electron'
 
 import type { AppCommonMainContext } from './context'
 import type { AppCommonMain } from './index'
+import { uninstallApp } from './uninstall'
 
 export class AppCommonIpcHandlers {
   constructor(
@@ -35,6 +36,8 @@ export class AppCommonIpcHandlers {
     ipc.onCall(namespace, 'getRuntimeInfo', () => {
       return this.appCommon.getRuntimeInfo()
     })
+
+    ipc.onCall(namespace, 'uninstallApp', () => uninstallApp(this.context))
 
     ipc.onCall(namespace, 'exit', () => {
       app.exit()

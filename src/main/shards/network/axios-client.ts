@@ -40,11 +40,9 @@ function normalizeResponse(response: AxiosResponse) {
 
 export function createNetworkAxiosClient(
   electronSession: NetworkSession,
-  waitUntilConfigured: () => Promise<void>,
   defaults: CreateAxiosDefaults = {}
 ): AxiosInstance {
   const electronFetch: AxiosFetch = async (input, init) => {
-    await waitUntilConfigured()
     return electronSession.fetch(input instanceof URL ? input.toString() : input, init)
   }
 

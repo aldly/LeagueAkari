@@ -61,10 +61,6 @@
                         <td>{{ t('settings.debug.files.appData.description.part2') }}</td>
                       </tr>
                       <tr>
-                        <td>NewUpdates/</td>
-                        <td>{{ t('settings.debug.files.appData.description.part3') }}</td>
-                      </tr>
-                      <tr>
                         <td>AkariConfig/</td>
                         <td>{{ t('settings.debug.files.appData.description.part4') }}</td>
                       </tr>

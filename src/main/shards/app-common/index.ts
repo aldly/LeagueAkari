@@ -55,11 +55,6 @@ export class AppCommonMain implements IAkariShardInitDispose {
         },
         locale: { default: this._getSystemLocale(), schema: z.string() },
         theme: themeSetting,
-        streamerMode: { default: this.settings.streamerMode, schema: z.boolean() },
-        streamerModeUseAkariStyledName: {
-          default: this.settings.streamerModeUseAkariStyledName,
-          schema: z.boolean()
-        },
         preferredLolSource: {
           default: this.settings.preferredLolSource,
           schema: z.enum(['sgp', 'lcu'])
@@ -189,8 +184,6 @@ export class AppCommonMain implements IAkariShardInitDispose {
       'showFreeSoftwareDeclaration',
       'locale',
       'theme',
-      'streamerMode',
-      'streamerModeUseAkariStyledName',
       'preferredLolSource'
     ])
     this._mobxUtils.propSync(AppCommonMain.id, 'state', this.state, [

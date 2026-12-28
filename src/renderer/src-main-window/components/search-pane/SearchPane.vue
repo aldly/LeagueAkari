@@ -60,15 +60,14 @@
 </template>
 
 <script setup lang="ts">
-import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import {
   PeopleSearch24Regular as PeopleSearch24RegularIcon,
   SearchSettings20Regular as SearchSettings20RegularIcon
 } from '@vicons/fluent'
 import { useTranslation } from 'i18next-vue'
-import { NIcon, NModal, NTabPane, NTabs, useDialog } from 'naive-ui'
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { NIcon, NModal, NTabPane, NTabs } from 'naive-ui'
+import { nextTick, ref, useTemplateRef, watch } from 'vue'
 
 import type { NavigationTargetAddress } from '@renderer-shared/components/settings-navigation/targets'
 
@@ -85,20 +84,13 @@ const show = defineModel<boolean>('show', { default: false })
 const page = defineModel<SearchPanePage>('page', { default: 'settings' })
 
 const { t } = useTranslation()
-const dialog = useDialog()
-const appCommon = useAppCommonStore()
 const leagueClient = useLeagueClientStore()
 const summonerSearch = useTemplateRef<InstanceType<typeof SummonerSearch>>('summoner-search')
 const settingsSearch = useTemplateRef<InstanceType<typeof SettingsSearch>>('settings-search')
-const summonerWarningShown = ref(false)
 const modalEntered = ref(false)
 const searchTabStyle = { height: '44px', padding: '0 1px' }
 const searchPaneStyle = { padding: '0' }
 const searchTabsThemeOverrides = { tabGapSmallLine: '24px' }
-
-const requireSummonerConfirmation = computed(
-  () => appCommon.settings.streamerMode && !summonerWarningShown.value
-)
 
 const activateCurrentPage = () => {
   if (page.value === 'summoner' && leagueClient.isConnected) {
@@ -125,18 +117,6 @@ const handleNavigateToSummoner = (
   emit('navigateToSummoner', puuid, sgpServerId, setCurrent)
 }
 
-const selectSummonerPage = (confirmed: boolean) => {
-  if (!leagueClient.isConnected || (requireSummonerConfirmation.value && !confirmed)) {
-    return
-  }
-
-  if (confirmed) {
-    summonerWarningShown.value = true
-  }
-
-  page.value = 'summoner'
-}
-
 const handlePageUpdate = (value: string | number) => {
   if (value !== 'summoner' && value !== 'settings') {
     return
@@ -144,21 +124,9 @@ const handlePageUpdate = (value: string | number) => {
 
   if (value === 'settings') {
     page.value = value
-    return
+  } else if (leagueClient.isConnected) {
+    page.value = 'summoner'
   }
-
-  if (requireSummonerConfirmation.value) {
-    dialog.warning({
-      title: () => t('titlebar.search.streamerModeTitle'),
-      content: () => t('titlebar.search.streamerModeWarning'),
-      positiveText: t('titlebar.search.continue'),
-      negativeText: t('titlebar.search.cancel'),
-      onPositiveClick: () => selectSummonerPage(true)
-    })
-    return
-  }
-
-  selectSummonerPage(false)
 }
 
 watch(
@@ -170,12 +138,6 @@ watch(
   },
   { immediate: true }
 )
-
-watch([show, requireSummonerConfirmation], ([visible, confirmationRequired]) => {
-  if (visible && confirmationRequired && page.value === 'summoner') {
-    page.value = 'settings'
-  }
-})
 
 watch(show, (visible) => {
   if (visible) {
